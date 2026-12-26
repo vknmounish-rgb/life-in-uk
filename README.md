@@ -1,46 +1,24 @@
-# Life in UK Test
+# Life in the UK Practice
 
-A free, static Life in the UK practice-test website with 144 original practice questions. It uses original multiple-choice practice questions based on public information and common topics covered by the official handbook. It is independent and is not an official UK government service.
+A free, browser-based Life in the UK practice site. This is an independent study resource and is not affiliated with or endorsed by the Home Office.
 
 ## Features
+- 144 original practice questions across six study topics.
+- 24 randomly selected questions for a full mock test, with a 45-minute timer.
+- 75% practice target (18/24), matching the official published pass mark.
+- Answered questions are excluded from later sessions until the bank is exhausted. At the end of a cycle, a fresh cycle begins and previous scores remain saved.
+- Quick 10-question practice, topic practice, searchable bank, explanations, review, score history and local progress.
+- No account and no AI call for each question. Progress is stored in the browser.
 
-- Random tests of up to 24 unique questions.
-- 45-minute timer and 75% practice pass target.
-- Questions already answered are excluded from later tests for the current question-bank cycle.
-- Unanswered questions remain available. When fewer than 24 questions remain, the final set contains only the unseen questions instead of repeating answered ones.
-- Once every question in the bank has been answered, the user can start a fresh cycle.
-- Progress, active test answers and test history are saved in the browser's local storage.
-- Topic practice, results, answer explanations and progress summaries.
-- No server, account, API key or paid service required.
+## Automatic source checks
+- The site checks the public GOV.UK Content API (at most once every six hours per browser).
+- GitHub Actions checks the same official endpoint weekly and updates `data/source-status.json`.
+- A connected web monitor searches for official GOV.UK, Home Office and TSO changes each Monday at 08:00 Europe/London.
 
-## Run locally
+These checks verify official source freshness. They do not expose or copy live test questions. The Home Office does not publish the real exam question bank, so questions here are independently written practice questions, not official or leaked exam questions. If an official source changes, facts should be reviewed before practice questions are revised.
 
-Open `index.html` in a modern browser, or serve this folder with any static file server.
+## Publish
+The `deploy-pages.yml` workflow builds and deploys the root site to GitHub Pages whenever a commit is pushed to `main`. If Pages is not enabled for this repository, open **Settings → Pages** once and select **GitHub Actions** as the build and deployment source.
 
 ## Add more questions
-
-Edit `questions.js` and add objects to `window.LIFE_UK_QUESTIONS`. Each object must have:
-
-```js
-{
-  id: "unique-id",
-  topic: "British history",
-  q: "Question text?",
-  a: ["Option A", "Option B", "Option C", "Option D"],
-  c: 0,
-  e: "A short explanation of the correct answer."
-}
-```
-
-`c` is the zero-based index of the correct option. Keep IDs unique. The app will include new questions automatically.
-
-## Publish with GitHub Pages
-
-In the repository settings, open **Pages**, choose **Deploy from a branch**, select `main` and `/ (root)`, then save. GitHub Pages will publish the static site.
-
-## Official reference
-
-- [GOV.UK — Life in the UK Test](https://www.gov.uk/life-in-the-uk-test)
-- [GOV.UK — What happens at the test](https://www.gov.uk/life-in-the-uk-test/what-happens-test)
-
-The official test has 24 questions, 45 minutes and a 75% pass mark. Use the current official *Life in the United Kingdom: A Guide for New Residents* handbook as the main study source. The practice questions in this repository are independently written and are not reproduced official questions.
+The question bank is embedded in `index.html` in `window.LIFE_UK_QUESTIONS`. Add original questions with unique IDs, a topic name, a question, four options, the zero-based correct answer index and a short explanation. The app reads the array dynamically, so the interface does not need to change as the bank grows.
