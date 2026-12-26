@@ -490,7 +490,8 @@ window.LIFE_UK_QUESTIONS = [
     const labels={home:'Dashboard',test:'Practice session',results:'Your results',progress:'My progress',bank:'Question bank',sources:'Sources & updates'};$('topbar-page').textContent=labels[name]||'Dashboard';
     if(name==='progress')renderProgress();if(name==='bank')renderBank();window.scrollTo({top:0,behavior:'smooth'});
   }
-  function bindNavigation(){\n    const signOutButton=$('account-signout'); if(signOutButton) signOutButton.addEventListener('click',async()=>{if(!confirm('Sign out of your Life in the UK account?'))return;await window.LIFE_UK_AUTH.auth.signOut();sessionStorage.removeItem('lifeuk-user-id');window.location.replace('login.html');});
+  function bindNavigation(){
+    const signOutButton=$('account-signout'); if(signOutButton) signOutButton.addEventListener('click',async()=>{if(!confirm('Sign out of your Life in the UK account?'))return;await window.LIFE_UK_AUTH.auth.signOut();sessionStorage.removeItem('lifeuk-user-id');window.location.replace('login.html');});
     document.querySelectorAll('[data-view]').forEach(el=>el.addEventListener('click',()=>showView(el.dataset.view)));
     document.querySelectorAll('[data-action]').forEach(el=>el.addEventListener('click',()=>{
       const action=el.dataset.action;
