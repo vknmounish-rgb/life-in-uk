@@ -3,144 +3,104 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0d2444">
-  <meta name="description" content="Free Life in the UK practice tests with fresh random questions, progress tracking and explanations.">
-  <title>Life in UK Test — Practice for the real test</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230d2444'/%3E%3Cpath d='M20 22h60v56H20z' fill='none' stroke='%23fff' stroke-width='7'/%3E%3Cpath d='M34 50l11 11 23-25' fill='none' stroke='%236bd3aa' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#101d36">
+  <meta name="description" content="Free Life in the UK practice tests with 24 random questions, progress tracking and source-checked study questions.">
+  <title>Life in the UK — Practice with confidence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
-:root{--navy:#0d2444;--blue:#2257a5;--blue2:#316fce;--sky:#eaf2ff;--mint:#dff5eb;--green:#167d58;--ink:#15243a;--muted:#6f7d91;--line:#e4eaf1;--paper:#f7f9fc;--white:#fff;--gold:#f6edda;--shadow:0 18px 50px rgba(19,45,79,.08)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',Arial,sans-serif;-webkit-font-smoothing:antialiased}.app-shell{max-width:1240px;margin:auto;padding:0 42px}.topbar{height:86px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(215,225,237,.8)}.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}.brand-mark{width:43px;height:43px;border-radius:13px;background:var(--navy);color:#fff;display:grid;place-items:center;font:800 15px Manrope;letter-spacing:-1px;box-shadow:0 6px 14px #0d24442c}.brand-mark span{color:#8ed8bd}.brand-copy{display:grid;gap:3px}.brand-copy strong{font:800 14px Manrope;letter-spacing:-.3px}.brand-copy small{font-size:11px;color:var(--muted)}.topnav{display:flex;gap:34px;height:100%;align-items:center}.nav-link{height:100%;display:flex;align-items:center;text-decoration:none;color:#69788b;font-size:13px;font-weight:600;position:relative}.nav-link:hover,.nav-link.active{color:var(--navy)}.nav-link.active:after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:#2e70c8;border-radius:2px}.topbar-tag{font-size:11px;font-weight:700;color:#47715e;background:#e7f5ed;padding:9px 12px;border-radius:100px;display:flex;align-items:center;gap:8px}.live-dot{width:7px;height:7px;background:#27a36b;border-radius:50%;box-shadow:0 0 0 4px #27a36b1c}.view{display:none}.view.active{display:block}.hero{display:grid;grid-template-columns:1.02fr .98fr;gap:32px;align-items:center;padding:64px 0 54px;min-height:490px}.eyebrow{font-size:10px;letter-spacing:1.7px;font-weight:800;color:#3975bd;display:flex;align-items:center;gap:9px}.eyebrow-line{width:24px;height:1px;background:#3975bd}.hero h1,.page-heading h1,.results-wrap h1{font:800 clamp(42px,5vw,60px)/1.08 Manrope,sans-serif;letter-spacing:-2.8px;color:var(--navy);margin:20px 0 17px}.hero h1 em{font-style:normal;color:#2c70c6}.hero-lede{font-size:15px;line-height:1.8;color:#68788d;max-width:490px;margin:0}.hero-actions{display:flex;align-items:center;gap:13px;margin-top:27px}.btn{border:0;border-radius:11px;min-height:48px;padding:0 21px;font:700 13px 'DM Sans';cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:12px;transition:transform .18s,box-shadow .18s,background .18s}.btn:hover{transform:translateY(-2px)}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}.btn-primary{background:var(--navy);color:#fff;box-shadow:0 9px 18px #0d244425}.btn-primary:hover{background:#163761;box-shadow:0 12px 22px #0d244435}.btn-primary span{font-size:18px;font-weight:400}.btn-quiet{background:transparent;color:#47617e}.btn-quiet:hover{background:#edf2f8}.btn-outline{background:#fff;border:1px solid #d8e1ec;color:#49627f}.btn-small{min-height:38px;padding:0 14px;font-size:11px}.hero-note{margin-top:25px;font-size:11px;color:#8592a2;display:flex;align-items:center;gap:8px}.check-icon{display:grid;place-items:center;width:17px;height:17px;border-radius:50%;background:#e1f5eb;color:#21845d;font-size:10px;font-weight:800}.hero-art{height:390px;position:relative;display:grid;place-items:center}.art-orbit{position:absolute;border:1px solid #d7e4f4;border-radius:50%;transform:rotate(-22deg)}.orbit-one{width:470px;height:260px}.orbit-two{width:380px;height:310px;transform:rotate(35deg)}.art-card-main{position:relative;z-index:1;width:min(355px,90%);background:#fff;border:1px solid #e5ebf3;border-radius:18px;padding:23px 23px 18px;box-shadow:0 24px 55px rgba(20,52,90,.13);transform:rotate(-2deg)}.art-card-top{display:flex;justify-content:space-between;align-items:center}.mini-label{font-size:8px;font-weight:800;letter-spacing:1.4px;color:#8d9bad}.mini-chip{background:#eaf2ff;color:#346db5;border-radius:30px;padding:6px 9px;font-size:9px;font-weight:800}.art-progress{height:4px;border-radius:10px;background:#edf1f6;margin:18px 0 17px}.art-progress span{display:block;width:34%;height:100%;border-radius:10px;background:#3473c5}.art-question{font:700 15px/1.45 Manrope;color:#172b47;margin-bottom:13px}.art-option{height:37px;border:1px solid #e9eef4;border-radius:8px;margin-top:7px;padding:0 10px;display:flex;align-items:center;gap:10px;color:#718096;font-size:10px}.art-option i{width:19px;height:19px;display:grid;place-items:center;border-radius:6px;background:#f0f3f7;font-style:normal;font-weight:800;color:#6f7d90;font-size:9px}.art-option.chosen{background:#eef8f2;border-color:#bce5d0;color:#256e50}.art-option.chosen i{background:#d5f0e1;color:#20724e}.art-option.chosen b{margin-left:auto;color:#26865b}.art-foot{display:flex;justify-content:space-between;color:#91a0b1;font-size:9px;margin-top:15px}.art-timer{color:#55749a}.floating-stat{position:absolute;z-index:2;background:#fff;border:1px solid #e8eef5;border-radius:13px;padding:11px 14px;display:flex;gap:10px;align-items:center;box-shadow:0 12px 35px #1b416416}.floating-stat strong,.floating-stat small{display:block}.floating-stat strong{font:700 10px Manrope;color:#263c58}.floating-stat small{font-size:9px;color:#8b98a8;margin-top:3px}.stat-top{top:31px;right:1px}.stat-bottom{bottom:24px;left:-1px}.stat-icon{width:28px;height:28px;background:#eaf2ff;color:#3c70b4;border-radius:9px;display:grid;place-items:center;font-size:15px}.stat-icon.stat-green{background:#e5f6ee;color:#23825b}.art-spark{position:absolute;color:#6c9cd6}.spark-one{top:13px;left:60px;font-size:20px}.spark-two{bottom:40px;right:42px;font-size:24px}.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 0 67px}.stat-card{min-height:92px;background:#fff;border:1px solid #e8edf3;border-radius:13px;display:flex;align-items:center;gap:14px;padding:16px 18px;box-shadow:0 4px 14px #17395b08}.stat-card-icon{width:39px;height:39px;border-radius:11px;display:grid;place-items:center;font-size:17px}.stat-card-icon.blue{background:#edf3ff;color:#396fbb}.stat-card-icon.mint{background:#e8f7ef;color:#23865b}.stat-card-icon.gold{background:#fbf4e5;color:#ae8740}.stat-card-icon.violet{background:#f2effc;color:#8069b7}.stat-card strong{display:block;font:800 20px Manrope;color:var(--navy)}.stat-card span{display:block;font-size:10px;color:#8290a1;margin-top:4px}.section-block{padding-bottom:55px}.section-heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:21px}.section-heading h2{font:800 23px Manrope;color:var(--navy);letter-spacing:-.8px;margin:8px 0 0}.section-aside{font-size:10px;color:#8995a4;padding-bottom:3px}.topic-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.topic-card{background:#fff;border:1px solid #e6ecf3;border-radius:14px;padding:17px 18px;display:flex;align-items:center;gap:13px;text-align:left;cursor:pointer;transition:.18s;min-height:83px}.topic-card:hover{border-color:#9ab9e0;transform:translateY(-2px);box-shadow:var(--shadow)}.topic-symbol{width:39px;height:39px;flex:0 0 39px;border-radius:12px;display:grid;place-items:center;font-size:17px}.topic-info{min-width:0;flex:1}.topic-info strong{font:700 12px Manrope;color:#263d59;display:block}.topic-info span{font-size:10px;color:#8997a7;display:block;margin-top:4px}.topic-arrow{color:#91a2b5;font-size:17px}.how-strip{border-radius:15px;background:#eaf1fa;display:flex;align-items:center;gap:16px;padding:20px 24px;margin-bottom:64px}.how-icon{width:38px;height:38px;border-radius:12px;background:#fff;display:grid;place-items:center;color:#3a76bb;font-size:20px}.how-strip strong{font:700 12px Manrope;color:#23405f}.how-strip p{font-size:10px;color:#75879b;margin:5px 0 0}.text-link{color:#2f6fbb;font-size:11px;font-weight:800;text-decoration:none;white-space:nowrap}.text-link span{font-size:15px;margin-left:5px}.how-strip .text-link{margin-left:auto}.footer{border-top:1px solid #e3eaf2;min-height:70px;display:flex;justify-content:space-between;align-items:center;color:#96a1ae;font-size:10px}.footer-dot{padding:0 5px;color:#6e89a9}.test-header{height:88px;display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;border-bottom:1px solid var(--line)}.back-link{border:0;background:transparent;color:#667a91;font:600 12px 'DM Sans';cursor:pointer;text-align:left}.back-link:hover{color:#2257a5}.test-header-center{text-align:center}.test-header-center .eyebrow{justify-content:center;font-size:8px}.test-header-center strong{display:block;margin-top:5px;font:800 14px Manrope;color:var(--navy)}.timer-pill{justify-self:end;background:#fff;border:1px solid #e1e8f0;border-radius:100px;padding:9px 14px;color:#415a76;font:700 13px Manrope;display:flex;align-items:center;gap:8px}.timer-dot{width:7px;height:7px;background:#29a16b;border-radius:50%}.test-layout{display:grid;grid-template-columns:minmax(0,1fr) 265px;gap:24px;padding:34px 0 65px;max-width:1000px;margin:0 auto}.question-panel{background:#fff;border:1px solid #e7edf4;border-radius:17px;padding:29px 32px;box-shadow:0 10px 35px #17395b08;min-height:500px}.question-meta{display:flex;align-items:center;justify-content:space-between;font-size:9px;letter-spacing:1.3px;font-weight:800;color:#8291a2}.topic-pill{letter-spacing:0;background:#eff4fb;color:#4e76a8;border-radius:30px;padding:7px 11px;font-size:9px}.question-progress{height:5px;background:#edf1f6;border-radius:20px;margin:19px 0 26px}.question-progress span{display:block;height:100%;width:0;background:#3a75c2;border-radius:20px;transition:width .2s}.question-panel h2{font:800 23px/1.4 Manrope;letter-spacing:-.6px;color:var(--navy);margin:0;max-width:650px}.question-hint{font-size:11px;color:#8996a5;margin:10px 0 23px}.answer-list{display:grid;gap:10px}.answer-option{display:flex;align-items:center;gap:12px;border:1px solid #e5ebf2;background:#fff;border-radius:11px;padding:13px 15px;min-height:54px;cursor:pointer;text-align:left;color:#44566e;font:500 12px 'DM Sans';transition:.15s}.answer-option:hover{border-color:#9bb9de;background:#fafdff}.answer-option.selected{border-color:#3976c5;background:#f0f6ff;color:#1f4c82;box-shadow:0 0 0 2px #3976c510}.choice-letter{width:25px;height:25px;flex:0 0 25px;border-radius:7px;display:grid;place-items:center;background:#f0f3f7;color:#8290a1;font:800 10px Manrope}.selected .choice-letter{background:#dceafd;color:#2e68af}.question-footer{border-top:1px solid #edf1f6;margin-top:25px;padding-top:19px;display:flex;align-items:center;justify-content:space-between}.question-footer>span{font-size:10px;color:#8b98a8}.question-footer .btn{min-height:41px;font-size:11px}.test-sidebar{display:grid;align-content:start;gap:12px}.sidebar-card{background:#fff;border:1px solid #e7edf4;border-radius:14px;padding:19px}.sidebar-label{font-size:9px;font-weight:800;letter-spacing:1.2px;color:#8c9aaa}.side-number{margin:14px 0 11px;display:flex;align-items:baseline;gap:4px}.side-number strong{font:800 32px Manrope;color:var(--navy)}.side-number>span{font-size:13px;color:#9aa5b3}.side-progress{height:5px;border-radius:10px;background:#edf1f5}.side-progress span{display:block;height:100%;width:0;background:#3976c5;border-radius:10px}.sidebar-card p{font-size:10px;line-height:1.6;color:#8b98a8;margin:12px 0 0}.exam-card{background:#f0f6fd;border-color:#e1ebf7}.exam-card-icon{width:32px;height:32px;border-radius:10px;background:#fff;color:#3b75bb;display:grid;place-items:center;font-size:17px;margin-bottom:12px}.exam-card strong{font:700 12px Manrope;color:#294666}.exam-card p{color:#72859d}.sidebar-small{display:flex;gap:8px;padding:8px 4px;color:#8996a5;font-size:9px;line-height:1.5}.shield-icon{width:17px;height:17px;flex:0 0 17px;border-radius:50%;background:#e5f6ed;color:#21815a;display:grid;place-items:center;font-weight:800}.results-wrap{max-width:710px;margin:65px auto 80px;text-align:center}.results-icon{width:65px;height:65px;border-radius:21px;background:#e4f6ec;color:#23865b;display:grid;place-items:center;margin:0 auto 21px;font-size:30px}.results-wrap h1{font-size:38px;letter-spacing:-1.5px;margin:13px 0}.results-summary{color:#718096;font-size:13px;line-height:1.7}.score-card{display:flex;align-items:center;justify-content:center;gap:35px;padding:23px;background:#fff;border:1px solid #e7edf4;border-radius:16px;margin:27px auto 24px;max-width:520px;box-shadow:0 9px 30px #17395b08}.score-main,.score-detail{display:grid;gap:5px}.score-main strong{font:800 36px Manrope;color:var(--navy)}.score-main span,.score-detail span{font-size:10px;color:#8996a5}.score-detail strong{font:800 18px Manrope;color:#2d4e73}.score-divider{height:42px;width:1px;background:#e7edf3}.results-actions{display:flex;justify-content:center;gap:10px}.review-list{margin:35px 0;text-align:left;display:grid;gap:10px}.review-item{padding:17px;background:#fff;border:1px solid #e6edf4;border-radius:12px}.review-item strong{font:700 12px/1.5 Manrope;color:#27415f}.review-item p{font-size:11px;line-height:1.6;color:#7b899a;margin:8px 0 0}.review-badge{font-size:9px;font-weight:800;padding:5px 8px;border-radius:50px;margin-bottom:8px;display:inline-block}.review-badge.correct{background:#e5f5ec;color:#277c58}.review-badge.incorrect{background:#fff0ed;color:#b75e4f}.page-heading{padding:55px 0 27px}.page-heading h1{font-size:42px;margin:13px 0 10px}.page-heading p{max-width:650px;color:#748297;font-size:13px;line-height:1.75;margin:0}.progress-overview{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-bottom:50px}.progress-tile{background:#fff;border:1px solid #e6edf4;border-radius:14px;padding:20px}.progress-tile strong{font:800 27px Manrope;color:var(--navy);display:block}.progress-tile span{font-size:10px;color:#8996a5;display:block;margin-top:5px}.progress-heading{margin-bottom:17px}.topic-progress-list{display:grid;gap:10px;margin-bottom:15px}.topic-progress{background:#fff;border:1px solid #e7edf3;border-radius:12px;padding:16px 18px;display:grid;grid-template-columns:180px 1fr 75px;align-items:center;gap:18px}.topic-progress strong{font:700 11px Manrope;color:#38516d}.topic-progress .track{height:6px;background:#edf1f5;border-radius:10px}.topic-progress .track span{display:block;height:100%;background:#4a83ca;border-radius:10px}.topic-progress small{text-align:right;color:#8291a2;font-size:10px}.reset-warning{font-size:10px;color:#97a2af;margin:0 0 65px}.about-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:15px 0 25px}.about-card{background:#fff;border:1px solid #e6edf4;border-radius:14px;padding:20px}.about-icon{height:38px;min-width:38px;width:max-content;border-radius:10px;background:#edf4fd;color:#326bb2;padding:0 10px;display:grid;place-items:center;font:800 15px Manrope}.about-card h3{font:800 13px Manrope;color:#263e5b;margin:15px 0 6px}.about-card p{font-size:11px;color:#8190a2;line-height:1.65;margin:0}.about-note{background:#fff;border:1px solid #e5ecf3;border-radius:14px;padding:22px;margin-bottom:15px}.about-note>strong{font:800 12px Manrope;color:var(--navy)}.about-note p{font-size:11px;line-height:1.8;color:#718196}.source-row{background:#f0f5fb;border-radius:12px;padding:17px 20px;display:flex;align-items:center;justify-content:space-between;margin-bottom:65px}.source-row strong,.source-row span{display:block}.source-row strong{font:700 11px Manrope;color:#2f4b6d}.source-row span{font-size:10px;color:#8492a3;margin-top:5px}.source-row a{font-size:10px;font-weight:800;color:#326eb8;text-decoration:none}.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;padding:12px 18px;background:#122a49;color:#fff;border-radius:10px;font-size:11px;box-shadow:0 10px 30px #0d244433;transition:.2s;z-index:20}.toast.show{opacity:1;transform:translate(-50%,0)}.confirm-dialog{border:0;border-radius:18px;padding:0;width:min(430px,calc(100% - 30px));box-shadow:0 25px 80px #0c254855}.confirm-dialog::backdrop{background:#0c1d33a8;backdrop-filter:blur(3px)}.confirm-dialog form{padding:27px;text-align:center}.dialog-mark{width:36px;height:36px;border-radius:12px;background:#edf3fc;color:#356fb8;display:grid;place-items:center;margin:0 auto 12px;font-weight:800}.confirm-dialog h3{font:800 18px Manrope;color:var(--navy);margin:0 0 8px}.confirm-dialog p{font-size:11px;line-height:1.7;color:#7a899b}.dialog-actions{display:flex;justify-content:center;gap:8px;margin-top:20px}.dialog-actions .btn{min-height:40px;font-size:11px}
-@media(max-width:900px){.app-shell{padding:0 25px}.hero{grid-template-columns:1fr 1fr;gap:10px}.hero h1{font-size:48px}.hero-art{transform:scale(.92)}.stats-grid{gap:9px}.stat-card{padding:13px 12px}.test-layout{grid-template-columns:minmax(0,1fr) 220px}.question-panel{padding:25px}}
-@media(max-width:680px){.app-shell{padding:0 18px}.topbar{height:72px}.brand-copy small,.topbar-tag{display:none}.topnav{gap:18px}.nav-link{font-size:11px}.hero{display:block;padding:48px 0 28px}.hero h1{font-size:48px}.hero-lede{font-size:13px}.hero-art{height:330px;margin-top:12px;transform:scale(.88)}.stats-grid{grid-template-columns:repeat(2,1fr);margin-bottom:45px}.stat-card{min-height:80px}.section-heading{display:block}.section-aside{display:block;margin-top:8px}.topic-grid{grid-template-columns:1fr 1fr}.topic-card{padding:12px;gap:9px}.topic-symbol{width:33px;height:33px;flex-basis:33px}.topic-info strong{font-size:10px}.topic-info span{font-size:9px}.how-strip{align-items:flex-start;flex-wrap:wrap;padding:17px}.how-strip .text-link{margin-left:54px}.footer{gap:8px;align-items:flex-start;justify-content:center;flex-direction:column;padding:17px 0}.test-header{height:76px;grid-template-columns:1fr 1.2fr 1fr}.test-header-center strong{font-size:11px}.test-header-center .eyebrow{font-size:7px}.back-link{font-size:10px}.timer-pill{padding:8px 10px;font-size:11px}.test-layout{display:block;padding-top:19px}.question-panel{padding:21px 18px;min-height:0}.question-panel h2{font-size:20px}.test-sidebar{display:none}.question-footer{gap:8px}.question-footer>span{font-size:9px}.question-footer .btn{padding:0 13px}.results-wrap{margin:45px auto 65px}.results-wrap h1{font-size:30px}.score-card{gap:15px;padding:18px}.score-main strong{font-size:30px}.score-detail strong{font-size:15px}.page-heading{padding:43px 0 23px}.page-heading h1{font-size:35px}.progress-overview{gap:8px}.progress-tile{padding:14px}.progress-tile strong{font-size:22px}.progress-tile span{font-size:9px}.topic-progress{grid-template-columns:1fr 65px;gap:8px}.topic-progress .track{grid-column:1/2;grid-row:2}.topic-progress small{grid-column:2;grid-row:1/3}.progress-heading{display:flex;align-items:end}.progress-heading .btn{font-size:9px}.about-grid{grid-template-columns:1fr}.source-row{gap:10px}.source-row a{white-space:nowrap}}
-@media(max-width:400px){.topnav{gap:11px}.nav-link{font-size:10px}.hero h1{font-size:43px}.hero-art{margin-left:-20px;margin-right:-20px;transform:scale(.82)}.topic-grid{grid-template-columns:1fr}.results-actions{flex-direction:column}.results-actions .btn{width:100%}}
+:root{--navy:#101d36;--navy2:#172947;--blue:#3e73d3;--blue2:#6e96e8;--ink:#17243b;--muted:#748198;--line:#e7ebf3;--paper:#f6f8fc;--white:#fff;--green:#17865c;--amber:#b47b2e;--shadow:0 16px 45px rgba(22,43,80,.07);--radius:18px}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:14px 'DM Sans',sans-serif;-webkit-font-smoothing:antialiased}.app-shell{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:254px;background:linear-gradient(180deg,#101d36 0%,#152641 100%);color:#fff;padding:28px 19px 17px;display:flex;flex-direction:column;z-index:20}.brand{display:flex;align-items:center;gap:12px;padding:0 6px 34px;text-decoration:none;color:#fff}.brand-mark{width:43px;height:43px;border:1px solid #435574;border-radius:13px;background:linear-gradient(145deg,#243d65,#172945);display:grid;place-content:center;text-align:center;line-height:1;font:800 13px Manrope;box-shadow:0 8px 24px #080f1f55}.brand-mark span{color:#fff}.brand-mark b{font-size:9px;color:#87b7ff;letter-spacing:1px}.brand-copy{display:grid;gap:5px}.brand-copy strong{font:800 14px Manrope;letter-spacing:-.4px}.brand-copy small{font-size:8px;letter-spacing:1.5px;color:#8494b0;font-weight:700}.side-label{padding:0 11px 11px;font-size:8px;letter-spacing:1.8px;color:#8190a9;font-weight:800}.side-nav{display:grid;gap:5px}.nav-item{border:0;background:transparent;color:#aab7cb;text-align:left;padding:12px 12px;border-radius:10px;display:flex;align-items:center;gap:12px;font:600 12px 'DM Sans';cursor:pointer;transition:.18s}.nav-item:hover{background:#ffffff0b;color:#fff}.nav-item.active{color:#fff;background:linear-gradient(90deg,#315da3,#294b80);box-shadow:0 8px 20px #0a173366}.nav-ico{width:19px;text-align:center;font-size:17px;color:#90a7c9}.nav-item.active .nav-ico{color:#b5d1ff}.nav-count{margin-left:auto;color:#93a9c7;font-size:10px}.nav-live{width:6px;height:6px;border-radius:50%;background:#57d49a;margin-left:auto;box-shadow:0 0 0 4px #57d49a17}.side-spacer{flex:1}.side-exam-card{padding:17px 15px;background:linear-gradient(145deg,#203a60,#172b49);border:1px solid #32496c;border-radius:15px;margin:0 1px 18px;box-shadow:0 10px 28px #08142635}.side-exam-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}.side-exam-icon{width:27px;height:27px;border-radius:8px;background:#ffffff13;display:grid;place-items:center;color:#a7caff}.live-label{font-size:8px;letter-spacing:1px;color:#b7c5d8;font-weight:800}.live-label i,.source-watch-active i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#50d39a;margin-right:5px;box-shadow:0 0 0 3px #50d39a1b}.side-exam-card strong{font:700 13px Manrope}.side-exam-card p{font-size:10px;line-height:1.6;color:#a5b5ca;margin:8px 0 14px}.side-start{width:100%;height:35px;border:0;border-radius:8px;background:#fff;color:#203b60;font:700 10px 'DM Sans';display:flex;align-items:center;justify-content:space-between;padding:0 12px;cursor:pointer}.side-start span{font-size:15px}.sidebar-bottom{border-top:1px solid #ffffff18;padding:16px 3px 0;display:flex;align-items:center;gap:10px}.avatar-mini{width:30px;height:30px;border-radius:9px;background:#33598c;display:grid;place-items:center;font:800 9px Manrope;color:#d8e7ff}.sidebar-bottom>span:nth-child(2){display:grid;gap:4px;flex:1}.sidebar-bottom strong{font-size:10px;color:#e4eaf4}.sidebar-bottom small{font-size:8px;color:#8092ad}.privacy-dot{width:7px;height:7px;border-radius:50%;background:#55c896}.main-area{margin-left:254px;min-height:100vh;padding:0 43px;max-width:calc(100% - 254px)}.topbar{height:84px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e7ebf2}.topbar-left,.topbar-right{display:flex;align-items:center;gap:15px}.breadcrumb{font-size:8px;letter-spacing:1.5px;color:#9aa5b5;font-weight:800}.breadcrumb span{padding:0 6px;color:#c7cfda}.breadcrumb b{color:#4d607c}.topbar-date{font:700 12px Manrope;color:#1d304f;margin-top:5px}.topbar-right{gap:12px}.source-indicator{display:flex;align-items:center;gap:8px;font-size:9px;color:#64748a;background:#fff;border:1px solid var(--line);border-radius:30px;padding:8px 12px}.source-pulse{width:6px;height:6px;background:#3cae7c;border-radius:50%;box-shadow:0 0 0 4px #3cae7c1c}.icon-button,.mobile-menu{border:1px solid var(--line);width:34px;height:34px;border-radius:10px;background:#fff;color:#61738d;cursor:pointer}.mobile-menu{display:none}.view{display:none;padding:31px 0 0;animation:fadeIn .25s ease}.view.active{display:block}@keyframes fadeIn{from{opacity:.25;transform:translateY(4px)}to{opacity:1;transform:none}}.welcome-row{display:grid;grid-template-columns:1.02fr .98fr;gap:26px;align-items:center;padding:17px 0 31px;min-height:324px}.eyebrow{display:flex;align-items:center;gap:8px;color:#5479b7;font-size:8px;font-weight:800;letter-spacing:1.7px}.eyebrow-dot{width:6px;height:6px;border-radius:50%;background:#4f86da;box-shadow:0 0 0 4px #4f86da18}.welcome-row h1,.page-intro h1,.test-heading h1,.results-wrap h1{font:800 clamp(34px,4vw,47px)/1.12 Manrope;letter-spacing:-2px;color:var(--navy);margin:17px 0 13px}.welcome-row h1 em,.page-intro h1 em{font-style:normal;color:#497ddd}.welcome-copy{max-width:440px;font-size:12px;line-height:1.8;color:#75839a;margin:0}.welcome-actions{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}.btn{border:0;border-radius:10px;min-height:43px;padding:0 17px;font:700 10px 'DM Sans';display:inline-flex;align-items:center;justify-content:center;gap:13px;cursor:pointer;transition:transform .17s,box-shadow .17s,background .17s}.btn:hover{transform:translateY(-2px)}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}.btn-primary{color:#fff;background:linear-gradient(110deg,#315fae,#4c80d9);box-shadow:0 8px 18px #3d71c52b}.btn-primary:hover{box-shadow:0 11px 22px #3d71c53d}.btn-primary span{font-size:15px;font-weight:400}.btn-secondary{border:1px solid #dfe6f0;background:#fff;color:#385276}.btn-secondary:hover{background:#f6f9fe;border-color:#b9cce8}.btn-ghost{background:transparent;color:#738198}.btn-ghost:hover{background:#f1f4f9}.btn-danger-soft{background:#fff2f0;color:#b3514c;border:1px solid #f2d9d6}.welcome-trust{display:flex;align-items:center;gap:7px;margin-top:17px;color:#8a96a8;font-size:9px}.welcome-trust span{width:15px;height:15px;background:#e4f5ec;color:#16875b;border-radius:50%;display:grid;place-items:center;font-size:9px;font-weight:800}.hero-visual{height:280px;position:relative;display:grid;place-items:center;overflow:visible}.hero-orbit{position:absolute;border:1px solid #dce5f4;border-radius:50%;transform:rotate(-23deg)}.orbit-a{width:390px;height:235px}.orbit-b{width:320px;height:275px;transform:rotate(31deg)}.visual-glow{position:absolute;width:230px;height:190px;background:#dceaff;filter:blur(45px);opacity:.8}.practice-preview{z-index:2;width:min(300px,88%);padding:17px 18px 13px;border:1px solid #e7edf7;border-radius:15px;background:#fff;box-shadow:0 22px 55px #172d501b;transform:rotate(-2deg)}.preview-top,.preview-bottom{display:flex;justify-content:space-between;align-items:center}.preview-tag{font-size:7px;letter-spacing:1.4px;font-weight:800;color:#8e9bb0}.preview-count{font:800 13px Manrope;color:#243c62}.preview-count small{font-size:9px;color:#99a6b6}.preview-progress{height:4px;border-radius:10px;background:#edf1f6;margin:13px 0}.preview-progress i{display:block;width:33%;height:100%;background:#4e7ed1;border-radius:10px}.preview-question{font:700 12px/1.4 Manrope;color:#1d304e;margin-bottom:11px}.preview-choice{height:29px;border:1px solid #e9eef5;border-radius:7px;display:flex;align-items:center;gap:8px;padding:0 8px;margin-top:6px;color:#77859a;font-size:8px}.preview-choice>span{width:17px;height:17px;border-radius:5px;background:#f1f4f8;display:grid;place-items:center;font-weight:800;color:#8491a4}.preview-choice.chosen{background:#eef8f3;border-color:#c3e7d2;color:#26764f}.preview-choice.chosen>span{background:#d8f0e2;color:#1b8458}.preview-choice b{margin-left:auto;color:#17865c}.preview-bottom{margin-top:13px;font-size:7px;letter-spacing:1px;color:#a1aabb}.preview-bottom span+span{color:#5777a6;font-weight:700;letter-spacing:0}.float-pill{position:absolute;z-index:3;background:#fff;border:1px solid #e8edf5;border-radius:11px;padding:9px 12px;display:flex;align-items:center;gap:8px;box-shadow:0 12px 28px #172d5017}.float-top{top:22px;right:-3px}.float-bottom{bottom:20px;left:0}.float-icon{width:25px;height:25px;border-radius:8px;display:grid;place-items:center}.float-icon.blue{background:#eaf1ff;color:#4d79c5}.float-icon.green{background:#e7f7ee;color:#1d8a5e}.float-pill b,.float-pill small{display:block}.float-pill b{font:700 9px Manrope;color:#334b6d}.float-pill small{font-size:7px;color:#929eb0;margin-top:3px}.metrics-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 39px}.metric-card{min-height:93px;background:#fff;border:1px solid #e9edf4;border-radius:13px;padding:16px 14px;display:flex;align-items:center;gap:12px;position:relative;overflow:hidden;box-shadow:0 4px 14px #152a4a06}.metric-icon{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:15px;flex:0 0 34px}.icon-blue{background:#edf3ff;color:#4c77c4}.icon-green{background:#e8f7ef;color:#20865b}.icon-amber{background:#fbf4e8;color:#ac813e}.icon-violet{background:#f2effd;color:#7f6ac0}.metric-meta{display:grid;gap:3px;min-width:0}.metric-meta>span{font-size:7px;font-weight:800;letter-spacing:1.1px;color:#99a4b4}.metric-meta strong{font:800 21px Manrope;color:#1a2f4e;letter-spacing:-.8px}.metric-meta small{font-size:8px;color:#8d99a9;white-space:nowrap}.metric-spark{margin-left:auto;font-size:14px;align-self:flex-start}.blue-spark{color:#7c9dd7}.green-spark{color:#62b28c}.amber-spark{color:#d0a763}.violet-spark{color:#a394d2}.section-block{margin:0 0 38px}.section-heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:16px}.section-kicker{font-size:7px;letter-spacing:1.4px;font-weight:800;color:#7691b9}.section-heading h2,.panel-heading h2{font:800 20px Manrope;letter-spacing:-.7px;color:#172b49;margin:7px 0 4px}.section-heading p,.panel-heading p{margin:0;font-size:9px;color:#8a96a8}.text-button{border:0;background:transparent;color:#4a76b8;font:700 9px 'DM Sans';cursor:pointer;padding:8px 0}.text-button span{font-size:13px;margin-left:7px}.session-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.session-card{position:relative;min-height:160px;background:#fff;border:1px solid #e7ecf4;border-radius:14px;padding:15px 16px;display:flex;flex-direction:column;text-align:left;cursor:pointer;transition:.18s;overflow:hidden}.session-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#c5d6ee}.featured-session{background:linear-gradient(135deg,#182f53,#254a80);border-color:#254a80;color:#fff}.featured-session:after{content:'✦';position:absolute;font-size:120px;right:-5px;bottom:-46px;color:#ffffff09}.session-symbol{width:30px;height:30px;border-radius:9px;background:#ffffff1c;display:grid;place-items:center;color:#c8dcff;font-size:16px;margin-bottom:11px}.symbol-soft-blue{background:#edf3ff;color:#4d78c3}.symbol-soft-green{background:#eaf7f0;color:#26875f}.session-chip{position:absolute;top:20px;right:14px;font-size:6px;letter-spacing:1px;font-weight:800;color:#b9d0f5}.muted-chip{color:#97a4b6}.session-card strong{font:700 12px Manrope;color:inherit}.session-card small{font-size:8px;color:#93a4bd;margin-top:5px}.session-card:not(.featured-session) small{color:#8996a8}.session-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:14px;font-size:8px;color:#a9c4ed;font-weight:700}.session-card:not(.featured-session) .session-bottom{color:#5579b5}.session-bottom b{font-size:13px}.topic-total{font-size:7px;font-weight:800;letter-spacing:1px;color:#8c9bb1;background:#fff;border:1px solid #e8edf4;border-radius:20px;padding:7px 10px}.topic-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.topic-card{display:flex;align-items:center;gap:10px;text-align:left;border:1px solid #e8edf4;background:#fff;border-radius:12px;padding:12px;min-height:65px;cursor:pointer;transition:.18s}.topic-card:hover{border-color:#b9cce8;box-shadow:0 10px 24px #172f5010;transform:translateY(-2px)}.topic-icon{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:15px;flex:0 0 34px}.topic-copy{flex:1;min-width:0}.topic-copy strong{display:block;font:700 9px Manrope;color:#304563}.topic-copy small{display:block;font-size:7px;color:#9aa5b4;margin-top:4px}.topic-progress{font-size:7px;color:#9ba7b8;font-weight:700}.topic-arrow{color:#a2afbf;font-size:14px}.info-strip{display:flex;align-items:center;gap:11px;padding:13px 15px;border:1px solid #e5ebf3;background:#eef3fa;border-radius:12px;margin:0 0 27px}.info-strip-mark{width:23px;height:23px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#507cbf;font:800 11px Georgia;flex:0 0 23px}.info-strip>div:nth-child(2){flex:1}.info-strip strong{font:700 9px Manrope;color:#3d5678}.info-strip p{font-size:8px;color:#8392a8;margin:4px 0 0}.info-strip>a{font-size:8px;color:#4c78bd;text-decoration:none;font-weight:700;white-space:nowrap}.main-footer{border-top:1px solid #e7ebf2;min-height:58px;display:flex;justify-content:space-between;align-items:center;color:#a0aaba;font-size:8px;margin-top:8px}.main-footer i{font-style:normal;color:#708bb4;padding:0 4px}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,18px);background:#172b49;color:#fff;border-radius:10px;padding:11px 16px;font-size:10px;box-shadow:0 10px 30px #10213d30;opacity:0;pointer-events:none;transition:.22s;z-index:50;max-width:90vw}.toast.show{opacity:1;transform:translate(-50%,0)}.modal{border:0;border-radius:18px;padding:27px;width:min(420px,calc(100vw - 30px));box-shadow:0 24px 80px #0d1c3555}.modal::backdrop{background:#0d1b32a8;backdrop-filter:blur(4px)}.modal-mark{width:34px;height:34px;border-radius:11px;background:#edf3ff;color:#4777c6;display:grid;place-items:center;font:800 18px Manrope}.modal h3{font:800 17px Manrope;color:#152b4b;margin:17px 0 8px}.modal p{font-size:10px;line-height:1.7;color:#8190a4}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.view:not(#view-home){min-height:calc(100vh - 145px)}.page-intro{padding:14px 0 23px}.page-intro h1{font-size:39px;margin:13px 0 8px}.page-intro p{font-size:10px;color:#8290a4;margin:0}.test-topline{height:52px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e6ebf3}.back-button{border:0;background:transparent;color:#657894;font:700 9px 'DM Sans';cursor:pointer}.test-session-label{font-size:8px;letter-spacing:1.5px;color:#6e83a3;font-weight:800;display:flex;align-items:center;gap:7px}.timer-box{display:grid;text-align:right;gap:2px}.timer-box span{font-size:6px;letter-spacing:1.2px;color:#9aa7b8;font-weight:800}.timer-box strong{font:800 17px Manrope;color:#273f63}.test-heading{display:flex;align-items:end;justify-content:space-between;padding:24px 0 20px}.test-heading h1{font-size:27px;letter-spacing:-1px;margin:7px 0}.test-heading p{font-size:9px;color:#8a97a9;margin:0}.test-progress-card{width:185px;background:#fff;border:1px solid #e8edf4;border-radius:11px;padding:11px 12px}.test-progress-numbers{display:flex;justify-content:space-between;align-items:center}.test-progress-numbers span{font-size:6px;letter-spacing:1px;color:#9ba7b7;font-weight:800}.test-progress-numbers strong{font:800 12px Manrope;color:#314e79}.test-progress-numbers small{font-size:8px;color:#9aa6b5}.progress-track{height:4px;background:#eff2f7;border-radius:10px;margin:9px 0 7px}.progress-track i{display:block;height:100%;width:0;background:#4b7ed2;border-radius:10px;transition:width .2s}.test-progress-card>small{font-size:7px;color:#95a1b2}.question-layout{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:15px;max-width:1000px;margin:0 auto 40px}.question-card,.aside-card,.panel{background:#fff;border:1px solid #e8edf4;border-radius:15px;box-shadow:0 5px 20px #172f5007}.question-card{padding:24px 25px;min-height:410px}.question-card-top{display:flex;justify-content:space-between;align-items:center}.question-index{font-size:7px;letter-spacing:1.4px;color:#8b9ab0;font-weight:800}.topic-tag{font-size:7px;background:#edf3fc;color:#547bb7;border-radius:20px;padding:6px 9px}.question-card h2{font:800 20px/1.4 Manrope;letter-spacing:-.5px;color:#182d4c;margin:25px 0 7px;max-width:640px}.question-instruction{font-size:9px;color:#98a4b3;margin:0 0 18px}.answer-list{display:grid;gap:8px}.answer-option{width:100%;display:flex;align-items:center;gap:11px;text-align:left;min-height:47px;padding:9px 11px;border:1px solid #e7ecf3;background:#fff;border-radius:9px;color:#4c5f7b;font:500 9px 'DM Sans';cursor:pointer;transition:.15s}.answer-option:hover{border-color:#9bb9e2;background:#fafcff}.answer-option.selected{border-color:#5b8bd3;background:#eff5ff;color:#254f89;box-shadow:0 0 0 2px #4d82d311}.choice-letter{width:24px;height:24px;flex:0 0 24px;border-radius:7px;background:#f0f3f7;display:grid;place-items:center;color:#8592a4;font:800 9px Manrope}.answer-option.selected .choice-letter{background:#dceaff;color:#366bb1}.question-card-foot{border-top:1px solid #edf0f5;margin-top:21px;padding-top:14px;display:flex;align-items:center;justify-content:space-between}.question-card-foot>span{font-size:8px;color:#9aa6b5}.question-actions{display:flex;gap:6px}.question-actions .btn{min-height:35px;font-size:8px;padding:0 12px}.question-aside{display:grid;align-content:start;gap:10px}.aside-card{padding:16px}.aside-label{font-size:7px;letter-spacing:1.2px;color:#8e9bb0;font-weight:800}.score-target{display:flex;align-items:baseline;gap:4px;margin:9px 0}.score-target strong{font:800 28px Manrope;color:#1f3658}.score-target span{font-size:9px;color:#98a4b5}.target-bar{height:5px;border-radius:10px;background:#edf1f6}.target-bar i{display:block;width:75%;height:100%;background:#50ad84;border-radius:10px}.aside-card p{font-size:8px;line-height:1.6;color:#8896a9;margin:10px 0 0}.aside-tip{background:#eff5fc;border-color:#e3ebf5}.tip-icon{width:26px;height:26px;border-radius:8px;background:#fff;color:#5e87c5;display:grid;place-items:center;margin-bottom:10px}.aside-tip strong{font:700 9px Manrope;color:#395475}.aside-tip p{color:#7589a3}.aside-foot{display:flex;gap:7px;color:#98a4b4;font-size:7px;line-height:1.6;padding:5px 3px}.results-wrap{max-width:720px;margin:38px auto 55px;text-align:center}.results-icon{width:55px;height:55px;border-radius:18px;background:#e6f6ed;color:#218b5e;display:grid;place-items:center;font-size:25px;margin:0 auto 19px}.centered{justify-content:center}.results-wrap h1{font-size:33px;margin:12px 0 7px}.results-subtitle{font-size:10px;line-height:1.7;color:#8190a4;max-width:500px;margin:0 auto}.results-score-card{display:flex;align-items:center;justify-content:center;gap:36px;background:#fff;border:1px solid #e8edf4;border-radius:16px;padding:23px;margin:25px 0 19px}.result-main-score{display:grid;gap:4px}.result-main-score strong{font:800 38px Manrope;color:#1a3152;letter-spacing:-2px}.result-main-score span,.result-fact span{font-size:7px;color:#9ba7b6;letter-spacing:1.2px;font-weight:800}.result-divider{height:38px;width:1px;background:#e8edf4}.result-fact{display:grid;gap:6px;text-align:left}.result-fact strong{font:800 16px Manrope;color:#304a6f}.result-fact span{letter-spacing:.2px;font-weight:500}.results-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}.review-list{margin-top:25px;text-align:left;display:grid;gap:9px}.review-item{background:#fff;border:1px solid #e7ecf3;border-radius:12px;padding:14px}.review-badge{display:inline-block;border-radius:20px;padding:5px 8px;font-size:7px;font-weight:800;margin-bottom:8px}.review-badge.correct{color:#19845a;background:#e8f7ef}.review-badge.incorrect{color:#ae514e;background:#fff0ef}.review-item strong{display:block;font:700 10px/1.5 Manrope;color:#273e61}.review-item p{font-size:8px;line-height:1.7;color:#8290a3;margin:7px 0 0}.progress-overview{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-bottom:16px}.progress-tile{padding:16px;background:#fff;border:1px solid #e8edf4;border-radius:13px}.progress-tile strong{display:block;font:800 21px Manrope;color:#223d63}.progress-tile span{font-size:8px;color:#8d9bad}.progress-columns{display:grid;grid-template-columns:1fr 1fr;gap:13px}.panel{padding:17px}.panel-heading{margin-bottom:17px}.panel-heading h2{font-size:15px;margin-bottom:0}.topic-progress-list{display:grid;gap:14px}.topic-progress-row{display:grid;grid-template-columns:140px 1fr 38px;align-items:center;gap:9px}.topic-progress-row strong{font-size:8px;color:#526780}.track{height:6px;border-radius:10px;background:#edf1f6;overflow:hidden}.track span{display:block;height:100%;border-radius:10px;background:linear-gradient(90deg,#4b79ca,#7ea4e3)}.topic-progress-row small{text-align:right;font-size:7px;color:#94a1b2}.history-list{display:grid;gap:8px}.history-item{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #f0f2f6;padding:8px 0}.history-item:last-child{border:0}.history-item strong{font-size:8px;color:#455b78}.history-item small{display:block;font-size:7px;color:#9ba7b6;margin-top:4px}.history-score{font:800 11px Manrope;color:#2f5c9c}.empty-state{padding:20px;text-align:center;color:#9aa6b5;font-size:9px}.progress-controls{display:flex;align-items:center;justify-content:space-between;margin:15px 0 30px;padding:14px 15px;border:1px solid #e8edf4;background:#fff;border-radius:12px}.progress-controls strong{font:700 9px Manrope;color:#4d5f78}.progress-controls p{font-size:7px;color:#9aa6b5;margin:4px 0 0}.progress-controls .btn{min-height:34px;font-size:8px}.bank-toolbar{display:flex;align-items:center;gap:9px;margin-bottom:13px;flex-wrap:wrap}.search-field{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #e5eaf2;border-radius:9px;padding:0 10px;height:37px;flex:1;min-width:190px}.search-field span{font-size:18px;color:#8d9ab0}.search-field input{border:0;outline:0;background:transparent;width:100%;font:9px 'DM Sans';color:#314a6c}.bank-toolbar select{height:37px;border:1px solid #e5eaf2;background:#fff;border-radius:9px;padding:0 10px;font:9px 'DM Sans';color:#596e8c}.bank-count{font-size:8px;color:#8d9aab;margin-left:auto}.bank-list{display:grid;gap:8px;margin-bottom:30px}.bank-question{padding:13px 15px;border:1px solid #e7ecf3;background:#fff;border-radius:11px}.bank-question-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.bank-question-top span{font-size:7px;color:#6585b8;background:#eef4fd;padding:5px 8px;border-radius:20px}.bank-question-top small{font-size:7px;color:#9aa6b6}.bank-question strong{display:block;font:700 9px/1.5 Manrope;color:#344c6e;margin:9px 0 4px}.bank-question p{font-size:8px;color:#8593a6;line-height:1.6;margin:0}.source-status-card{display:flex;align-items:center;gap:15px;padding:19px;border:1px solid #e4ebf4;background:linear-gradient(110deg,#edf4fc,#fff);border-radius:15px;margin-bottom:14px}.source-status-symbol{width:43px;height:43px;border-radius:13px;background:#fff;color:#5280c7;display:grid;place-items:center;font-size:21px;box-shadow:0 5px 15px #1a365514;flex:0 0 43px}.source-status-copy{flex:1}.source-status-copy h2{font:800 14px Manrope;color:#203858;margin:5px 0}.source-status-copy p{font-size:8px;color:#7d8ca2;margin:0 0 5px}.source-status-copy small{font-size:7px;color:#a0aabb}.source-status-card .btn{min-height:34px;font-size:8px}.source-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}.source-card{padding:16px;background:#fff;border:1px solid #e8edf4;border-radius:13px;min-height:180px}.source-card-icon{width:29px;height:29px;border-radius:9px;background:#f0f4fb;display:grid;place-items:center;font-size:14px;margin-bottom:13px}.source-label{display:block;font-size:6px;letter-spacing:1px;color:#8294b0;font-weight:800}.source-card h3{font:700 11px Manrope;color:#2b4263;margin:7px 0}.source-card p{font-size:8px;line-height:1.65;color:#8996a9;min-height:42px}.source-card a{font-size:8px;color:#4c79bd;text-decoration:none;font-weight:700}.source-watch-active{font-size:8px;color:#218b60;font-weight:700}.source-watch-active i{margin-right:5px}.source-note{margin:13px 0 30px;padding:15px 17px;border:1px solid #e8edf4;background:#fff;border-radius:12px}.source-note strong{font:700 9px Manrope;color:#425b7e}.source-note p{font-size:8px;line-height:1.7;color:#8794a6;margin:6px 0 0}
+@media(max-width:1120px){.main-area{padding:0 27px}.metrics-grid{grid-template-columns:repeat(2,1fr)}.welcome-row{gap:10px}.topic-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:820px){.sidebar{transform:translateX(-100%);transition:transform .22s;box-shadow:10px 0 30px #0b1c3530}.sidebar.open{transform:translateX(0)}.main-area{margin-left:0;max-width:100%;padding:0 22px}.mobile-menu{display:inline-grid;place-items:center}.topbar{height:70px}.welcome-row{grid-template-columns:1fr;padding-top:22px}.hero-visual{height:270px}.question-layout{grid-template-columns:1fr}.question-aside{grid-template-columns:1fr 1fr}.aside-foot{grid-column:1/-1}.source-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.main-area{padding:0 14px}.topbar-right .source-indicator{max-width:135px;font-size:7px;padding:7px 9px}.welcome-row h1,.page-intro h1{font-size:34px}.welcome-copy{font-size:11px}.float-top{right:-1px}.float-bottom{left:-1px}.metrics-grid{gap:7px}.metric-card{padding:11px 9px;gap:7px;min-height:78px}.metric-icon{width:28px;height:28px;flex-basis:28px;font-size:12px}.metric-meta>span{font-size:6px}.metric-meta strong{font-size:18px}.metric-meta small{font-size:7px;white-space:normal}.session-grid{grid-template-columns:1fr}.session-card{min-height:125px}.topic-grid{grid-template-columns:1fr}.section-heading h2{font-size:17px}.section-heading p{max-width:210px;line-height:1.5}.info-strip{align-items:flex-start;flex-wrap:wrap}.info-strip>a{margin-left:34px}.main-footer{gap:8px;align-items:flex-start;padding:13px 0;line-height:1.5}.test-heading{align-items:flex-start;gap:10px;flex-direction:column}.test-progress-card{width:100%}.question-card{padding:18px 14px}.question-card h2{font-size:17px}.question-card-foot{align-items:flex-start;gap:10px;flex-direction:column}.question-actions{width:100%;justify-content:flex-end}.question-aside{grid-template-columns:1fr}.aside-foot{grid-column:auto}.progress-overview{gap:6px}.progress-tile{padding:11px}.progress-tile strong{font-size:17px}.progress-tile span{font-size:7px}.progress-columns{grid-template-columns:1fr}.source-grid{grid-template-columns:1fr}.source-status-card{align-items:flex-start;flex-wrap:wrap}.source-status-card .btn{margin-left:58px}.results-score-card{gap:17px;padding:17px}.result-main-score strong{font-size:32px}.result-fact strong{font-size:13px}.results-actions .btn{flex:1}.topic-progress-row{grid-template-columns:105px 1fr 34px}.bank-toolbar{align-items:stretch}.bank-toolbar select{flex:1}.bank-count{align-self:center}.test-topline{gap:9px}.test-session-label{display:none}}
 
   </style>
-
 </head>
 <body>
   <div class="app-shell">
-    <header class="topbar">
-      <a class="brand" href="#home" aria-label="Life in UK Test home">
-        <span class="brand-mark">L<span>UK</span></span>
-        <span class="brand-copy"><strong>Life in UK Test</strong><small>Practice with confidence</small></span>
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#home" aria-label="Life in the UK home">
+        <span class="brand-mark"><span>LI</span><b>UK</b></span>
+        <span class="brand-copy"><strong>Life in the UK</strong><small>PREPARE WITH CONFIDENCE</small></span>
       </a>
-      <nav class="topnav" aria-label="Main navigation">
-        <a href="#home" class="nav-link active" data-nav="home">Home</a>
-        <a href="#progress" class="nav-link" data-nav="progress">My progress</a>
-        <a href="#about" class="nav-link" data-nav="about">About the test</a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="home"><span class="nav-ico">⌂</span> Dashboard</button>
+        <button class="nav-item" data-view="bank"><span class="nav-ico">▤</span> Question bank <span class="nav-count" id="nav-bank-count">144</span></button>
+        <button class="nav-item" data-view="progress"><span class="nav-ico">◔</span> My progress</button>
+        <button class="nav-item" data-view="sources"><span class="nav-ico">◎</span> Sources & updates <span class="nav-live"></span></button>
       </nav>
-      <div class="topbar-tag"><span class="live-dot"></span> Free practice</div>
-    </header>
+      <div class="side-spacer"></div>
+      <div class="side-exam-card">
+        <div class="side-exam-top"><span class="side-exam-icon">✦</span><span class="live-label"><i></i> PRACTICE MODE</span></div>
+        <strong>Ready for the real test?</strong>
+        <p>Build your knowledge one focused session at a time.</p>
+        <button class="side-start" data-action="start-test">Start a test <span>↗</span></button>
+      </div>
+      <div class="sidebar-bottom">
+        <span class="avatar-mini">UK</span>
+        <span><strong>Guest learner</strong><small>Progress saved on this device</small></span>
+        <span class="privacy-dot" title="Local device storage"></span>
+      </div>
+    </aside>
 
-    <main>
-      <section id="home-view" class="view active">
-        <section class="hero">
-          <div class="hero-copy">
-            <div class="eyebrow"><span class="eyebrow-line"></span> YOUR UK KNOWLEDGE, ONE QUESTION AT A TIME</div>
-            <h1>Feel ready for<br><em>Life in the UK.</em></h1>
-            <p class="hero-lede">Build your confidence with fresh practice questions, realistic timed tests and clear explanations. Your answered questions are remembered, so you can keep moving forward.</p>
-            <div class="hero-actions">
-              <button class="btn btn-primary" id="start-test">Start a random test <span aria-hidden="true">→</span></button>
-              <button class="btn btn-quiet" id="browse-topics">Explore topics</button>
-            </div>
-            <div class="hero-note"><span class="check-icon">✓</span> No account needed. Your progress is saved on this device.</div>
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu" id="mobile-menu" aria-label="Open menu">☰</button>
+          <div><div class="breadcrumb">LEARNING SPACE <span>/</span> <b id="topbar-page">Dashboard</b></div><div class="topbar-date" id="today-label">Your next step starts here.</div></div>
+        </div>
+        <div class="topbar-right">
+          <div class="source-indicator" id="source-indicator"><span class="source-pulse"></span><span>Checking official source…</span></div>
+          <button class="icon-button" data-view="sources" aria-label="View source updates" title="Source updates">↗</button>
+        </div>
+      </header>
+
+      <section class="view active" id="view-home">
+        <div class="welcome-row"><div><div class="eyebrow"><span class="eyebrow-dot"></span> YOUR PERSONAL STUDY DASHBOARD</div><h1>Make every answer<br><em>move you forward.</em></h1><p class="welcome-copy">Build the knowledge and confidence to take your Life in the UK test. Every new session brings questions you have not answered before.</p><div class="welcome-actions"><button class="btn btn-primary" data-action="start-test">Start 24-question test <span>→</span></button><button class="btn btn-secondary" data-view="bank">Explore question bank <span>↗</span></button></div><div class="welcome-trust"><span>✓</span> No account. No subscription. No AI tokens used during practice.</div></div>
+          <div class="hero-visual" aria-label="Example of a practice question">
+            <div class="hero-orbit orbit-a"></div><div class="hero-orbit orbit-b"></div>
+            <div class="visual-glow"></div>
+            <div class="practice-preview"><div class="preview-top"><span class="preview-tag">SAMPLE QUESTION</span><span class="preview-count">08 <small>/ 24</small></span></div><div class="preview-progress"><i></i></div><div class="preview-question">Which document limited the power of the monarch in 1215?</div><div class="preview-choice"><span>A</span> Bill of Rights</div><div class="preview-choice chosen"><span>B</span> Magna Carta <b>✓</b></div><div class="preview-choice"><span>C</span> Domesday Book</div><div class="preview-choice"><span>D</span> Act of Union</div><div class="preview-bottom"><span>YOUR KNOWLEDGE, BUILT DAILY</span><span>◷ 32:14</span></div></div>
+            <div class="float-pill float-top"><span class="float-icon blue">✦</span><span><b>Fresh questions</b><small>Every new round</small></span></div><div class="float-pill float-bottom"><span class="float-icon green">✓</span><span><b>Progress saved</b><small>Pick up any time</small></span></div>
           </div>
-          <div class="hero-art" aria-hidden="true">
-            <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
-            <div class="art-card art-card-main">
-              <div class="art-card-top"><span class="mini-label">PRACTICE SESSION</span><span class="mini-chip">24 Qs</span></div>
-              <div class="art-progress"><span></span></div>
-              <div class="art-question">Which document limited the power of the monarch in 1215?</div>
-              <div class="art-option"><i>A</i> The Bill of Rights</div>
-              <div class="art-option chosen"><i>B</i> Magna Carta <b>✓</b></div>
-              <div class="art-option"><i>C</i> The Domesday Book</div>
-              <div class="art-foot"><span>Question 08 of 24</span><span class="art-timer">◷ 32:14</span></div>
-            </div>
-            <div class="floating-stat stat-top"><span class="stat-icon">✦</span><span><strong>Fresh questions</strong><small>Every new round</small></span></div>
-            <div class="floating-stat stat-bottom"><span class="stat-icon stat-green">✓</span><span><strong>Progress saved</strong><small>Pick up where you left off</small></span></div>
-            <div class="art-spark spark-one">✳</div><div class="art-spark spark-two">✦</div>
-          </div>
+        </div>
+
+        <div class="metrics-grid">
+          <article class="metric-card"><div class="metric-icon icon-blue">▤</div><div class="metric-meta"><span>QUESTION BANK</span><strong id="stat-total">144</strong><small>Original practice questions</small></div><span class="metric-spark blue-spark">↗</span></article>
+          <article class="metric-card"><div class="metric-icon icon-green">✓</div><div class="metric-meta"><span>COMPLETED</span><strong id="stat-answered">0</strong><small>Unique questions answered</small></div><span class="metric-spark green-spark">↗</span></article>
+          <article class="metric-card"><div class="metric-icon icon-amber">◷</div><div class="metric-meta"><span>STILL TO EXPLORE</span><strong id="stat-remaining">144</strong><small>Fresh questions available</small></div><span class="metric-spark amber-spark">↗</span></article>
+          <article class="metric-card"><div class="metric-icon icon-violet">★</div><div class="metric-meta"><span>PERSONAL BEST</span><strong id="stat-best">—</strong><small>Your highest test score</small></div><span class="metric-spark violet-spark">↗</span></article>
+        </div>
+
+        <section class="section-block"><div class="section-heading"><div><div class="section-kicker">PICK UP WHERE YOU LEFT OFF</div><h2>Choose your next session</h2><p>Practice the full format or focus on one subject area.</p></div><button class="text-button" data-view="bank">View all questions <span>→</span></button></div>
+          <div class="session-grid"><button class="session-card featured-session" data-action="start-test"><span class="session-symbol">◷</span><span class="session-chip">REAL TEST FORMAT</span><strong>Full mock test</strong><small>24 random questions · 45 minutes</small><span class="session-bottom">Start practice <b>↗</b></span></button><button class="session-card" data-action="quick-practice"><span class="session-symbol symbol-soft-blue">⚡</span><span class="session-chip muted-chip">QUICK SESSION</span><strong>10-question warm-up</strong><small>A shorter session to build momentum.</small><span class="session-bottom">Start warm-up <b>↗</b></span></button><button class="session-card" data-view="progress"><span class="session-symbol symbol-soft-green">◔</span><span class="session-chip muted-chip">YOUR LEARNING</span><strong>Track your progress</strong><small>See your scores and subject strengths.</small><span class="session-bottom">View progress <b>↗</b></span></button></div>
         </section>
 
-        <section class="stats-grid" aria-label="Your question progress">
-          <article class="stat-card"><div class="stat-card-icon blue">▤</div><div><strong id="stat-total">—</strong><span>Questions in bank</span></div></article>
-          <article class="stat-card"><div class="stat-card-icon mint">✓</div><div><strong id="stat-answered">0</strong><span>Questions answered</span></div></article>
-          <article class="stat-card"><div class="stat-card-icon gold">◷</div><div><strong id="stat-remaining">—</strong><span>Fresh questions left</span></div></article>
-          <article class="stat-card"><div class="stat-card-icon violet">★</div><div><strong id="stat-best">—</strong><span>Best test score</span></div></article>
-        </section>
-
-        <section class="section-block" id="topics-section">
-          <div class="section-heading"><div><div class="eyebrow">STUDY YOUR WAY</div><h2>Choose a topic to practise</h2></div><span class="section-aside">Questions you answer are added to your completed list.</span></div>
-          <div class="topic-grid" id="topic-grid"></div>
-        </section>
-
-        <section class="how-strip">
-          <div class="how-icon">◎</div>
-          <div><strong>Designed around the real test format</strong><p>24 multiple-choice questions · 45 minutes · 18 correct answers to reach 75%.</p></div>
-          <a href="#about" class="text-link">How it works <span>→</span></a>
-        </section>
+        <section class="section-block topics-section"><div class="section-heading"><div><div class="section-kicker">STUDY BY SUBJECT</div><h2>Explore the six topic areas</h2><p>Focus your revision where it matters most.</p></div><div class="topic-total" id="topic-total">6 TOPICS</div></div><div class="topic-grid" id="topic-grid"></div></section>
+        <div class="info-strip"><div class="info-strip-mark">i</div><div><strong>Practice resource, not the official exam</strong><p>Questions are independently written for learning. The real test is based on the official Guide for New Residents.</p></div><a href="https://www.gov.uk/life-in-the-uk-test" target="_blank" rel="noopener noreferrer">Official guidance ↗</a></div>
       </section>
 
-      <section id="test-view" class="view">
-        <div class="test-header">
-          <button class="back-link" id="leave-test">← Back to home</button>
-          <div class="test-header-center"><span class="eyebrow">RANDOM PRACTICE TEST</span><strong id="test-title">Your practice test</strong></div>
-          <div class="timer-pill"><span class="timer-dot"></span><span id="timer">45:00</span></div>
-        </div>
-        <div class="test-layout">
-          <section class="question-panel">
-            <div class="question-meta"><span id="question-number">QUESTION 1 OF 24</span><span class="topic-pill" id="question-topic">History</span></div>
-            <div class="question-progress"><span id="question-progress-fill"></span></div>
-            <h2 id="question-text">Loading question…</h2>
-            <p class="question-hint">Choose one answer, then select <strong>Save answer</strong> to continue.</p>
-            <div class="answer-list" id="answer-list"></div>
-            <div class="question-footer"><span id="answered-in-test">0 answered in this test</span><button class="btn btn-primary" id="save-answer" disabled>Save answer <span>→</span></button></div>
-          </section>
-          <aside class="test-sidebar">
-            <div class="sidebar-card"><span class="sidebar-label">TEST PROGRESS</span><div class="side-number"><strong id="side-count">1</strong><span>/ <span id="side-total">24</span></span></div><div class="side-progress"><span id="side-progress-fill"></span></div><p id="side-progress-text">Keep going — you’ve got this.</p></div>
-            <div class="sidebar-card exam-card"><div class="exam-card-icon">◷</div><strong>45 minutes</strong><p>That’s the time allowed in the official test. The timer starts when you begin.</p></div>
-            <div class="sidebar-small"><span class="shield-icon">✓</span><span>Your answers are saved automatically on this device.</span></div>
-          </aside>
-        </div>
+      <section class="view" id="view-test">
+        <div class="test-topline"><button class="back-button" data-action="leave-test">← Back to dashboard</button><div class="test-session-label"><span class="eyebrow-dot"></span> PRACTICE SESSION</div><div class="timer-box"><span>TIME LEFT</span><strong id="timer">45:00</strong></div></div>
+        <div class="test-heading"><div><div class="section-kicker" id="test-mode-label">FULL MOCK TEST</div><h1 id="test-title">Your practice test</h1><p id="test-subtitle">Work at your own pace. Your answer is saved on this device.</p></div><div class="test-progress-card"><div class="test-progress-numbers"><span>SESSION PROGRESS</span><strong id="test-progress-text">01 <small>/ 24</small></strong></div><div class="progress-track"><i id="test-progress-fill"></i></div><small id="test-answered-count">0 answers saved</small></div></div>
+        <div class="question-layout"><article class="question-card"><div class="question-card-top"><span class="question-index" id="question-number">QUESTION 01 OF 24</span><span class="topic-tag" id="question-topic">British history</span></div><h2 id="question-text">Question appears here</h2><p class="question-instruction" id="question-instruction">Choose one answer.</p><div class="answer-list" id="answer-list"></div><div class="question-card-foot"><span id="question-hint">Select an answer to continue.</span><div class="question-actions"><button class="btn btn-ghost" id="skip-question">Skip</button><button class="btn btn-primary" id="save-answer" disabled>Save answer <span>→</span></button></div></div></article><aside class="question-aside"><div class="aside-card"><span class="aside-label">YOUR SCORE TARGET</span><div class="score-target"><strong>18</strong><span>/ 24</span></div><div class="target-bar"><i></i></div><p>You need 18 correct answers (75%) to meet the official pass mark.</p></div><div class="aside-card aside-tip"><span class="tip-icon">✦</span><strong>Study tip</strong><p>Read each explanation after your test. Understanding the fact is more useful than memorising one answer.</p></div><div class="aside-foot"><span>🔒</span> Your test progress stays in this browser.</div></aside></div>
       </section>
 
-      <section id="results-view" class="view">
-        <div class="results-wrap">
-          <div class="results-icon" id="results-icon">✓</div>
-          <div class="eyebrow">TEST COMPLETE</div>
-          <h1 id="results-title">Well done for finishing.</h1>
-          <p id="results-summary" class="results-summary">Here is how you did.</p>
-          <div class="score-card"><div class="score-main"><strong id="score-percent">0%</strong><span>your score</span></div><div class="score-divider"></div><div class="score-detail"><strong id="score-fraction">0 / 24</strong><span>correct answers</span></div><div class="score-detail"><strong id="score-pass">Not yet</strong><span>75% target</span></div></div>
-          <div class="results-actions"><button class="btn btn-primary" id="new-test">Start next random test <span>→</span></button><button class="btn btn-quiet" id="review-answers">Review answers</button></div>
-          <div class="review-list" id="review-list" hidden></div>
-        </div>
-      </section>
+      <section class="view" id="view-results"><div class="results-wrap"><div class="results-icon" id="results-icon">✓</div><div class="eyebrow centered"><span class="eyebrow-dot"></span> SESSION COMPLETE</div><h1 id="results-title">Well done.</h1><p class="results-subtitle" id="results-summary">Your results appear here.</p><div class="results-score-card"><div class="result-main-score"><strong id="score-percent">0%</strong><span>YOUR SCORE</span></div><div class="result-divider"></div><div class="result-fact"><strong id="score-fraction">0 / 24</strong><span>Correct answers</span></div><div class="result-fact"><strong id="score-pass">—</strong><span>Practice target</span></div></div><div class="results-actions"><button class="btn btn-primary" id="new-test">Start next test →</button><button class="btn btn-secondary" id="review-answers">Review answers</button><button class="btn btn-ghost" data-view="progress">View progress</button></div><div class="review-list" id="review-list" hidden></div></div></section>
 
-      <section id="progress-view" class="view">
-        <div class="page-heading"><div class="eyebrow">YOUR LEARNING JOURNEY</div><h1>My progress</h1><p>Every answer you save is remembered here. A question will not appear in a future test again until the question bank starts a new cycle.</p></div>
-        <div class="progress-overview" id="progress-overview"></div>
-        <div class="section-heading progress-heading"><div><div class="eyebrow">QUESTION BANK</div><h2>Completed by topic</h2></div><button class="btn btn-outline btn-small" id="reset-progress">Reset my progress</button></div>
-        <div id="topic-progress-list" class="topic-progress-list"></div>
-        <p class="reset-warning">Resetting clears saved answers and test history on this device.</p>
-      </section>
+      <section class="view" id="view-progress"><div class="page-intro"><div class="eyebrow"><span class="eyebrow-dot"></span> YOUR LEARNING JOURNEY</div><h1>Progress that <em>adds up.</em></h1><p>See what you have covered, how you are scoring and where to focus next.</p></div><div class="progress-overview" id="progress-overview"></div><div class="progress-columns"><article class="panel"><div class="panel-heading"><div><span class="section-kicker">SUBJECT BREAKDOWN</span><h2>Topic mastery</h2></div></div><div id="topic-progress-list" class="topic-progress-list"></div></article><article class="panel"><div class="panel-heading"><div><span class="section-kicker">RECENT SESSIONS</span><h2>Test history</h2></div></div><div id="history-list" class="history-list"></div></article></div><div class="progress-controls"><div><strong>Reset learning data</strong><p>Clears your answered questions and test history on this device.</p></div><button class="btn btn-danger-soft" id="reset-progress">Reset my progress</button></div></section>
 
-      <section id="about-view" class="view">
-        <div class="page-heading"><div class="eyebrow">KNOW WHAT TO EXPECT</div><h1>About the Life in the UK test</h1><p>This practice site helps you revise using original study questions based on public information and the themes covered by the official handbook.</p></div>
-        <div class="about-grid">
-          <article class="about-card"><span class="about-icon">24</span><h3>24 questions</h3><p>The official test has 24 multiple-choice questions.</p></article>
-          <article class="about-card"><span class="about-icon">45′</span><h3>45 minutes</h3><p>You have 45 minutes to complete the official test.</p></article>
-          <article class="about-card"><span class="about-icon">75%</span><h3>Pass mark</h3><p>You need at least 18 correct answers out of 24.</p></article>
-        </div>
-        <div class="about-note"><strong>Important</strong><p>This is an independent practice tool, not an official government test and not a source of official test questions. The practice bank is original and can be expanded over time. The real test is based on the current official <em>Life in the United Kingdom: A Guide for New Residents</em> handbook, so use that handbook as your main study source.</p><a class="text-link" href="https://www.gov.uk/life-in-the-uk-test" target="_blank" rel="noopener">Official GOV.UK test information ↗</a></div>
-        <div class="source-row"><div><strong>Official preparation information</strong><span>GOV.UK — Life in the UK Test</span></div><a href="https://www.gov.uk/life-in-the-uk-test" target="_blank" rel="noopener">Open GOV.UK ↗</a></div>
-      </section>
+      <section class="view" id="view-bank"><div class="page-intro"><div class="eyebrow"><span class="eyebrow-dot"></span> LEARN THE FACTS</div><h1>Question <em>bank.</em></h1><p>Browse the practice bank, search a subject and review explanations.</p></div><div class="bank-toolbar"><div class="search-field"><span>⌕</span><input id="bank-search" type="search" placeholder="Search questions or topics…" autocomplete="off"></div><select id="bank-topic" aria-label="Filter by topic"><option value="all">All topics</option></select><span class="bank-count" id="bank-count">144 questions</span></div><div id="bank-list" class="bank-list"></div></section>
+
+      <section class="view" id="view-sources"><div class="page-intro"><div class="eyebrow"><span class="eyebrow-dot"></span> SOURCE QUALITY & FRESHNESS</div><h1>Stay <em>up to date.</em></h1><p>We check official public sources for changes that could affect your preparation.</p></div><div class="source-status-card"><div class="source-status-symbol">◎</div><div class="source-status-copy"><div class="section-kicker">OFFICIAL SOURCE CHECK</div><h2 id="source-status-title">Checking GOV.UK…</h2><p id="source-status-description">Connecting to the public GOV.UK content API.</p><small id="source-last-checked">Source metadata has not been checked yet.</small></div><button class="btn btn-secondary" id="refresh-sources">Check now ↻</button></div><div class="source-grid"><article class="source-card"><span class="source-card-icon">🏛</span><span class="source-label">GOVERNMENT GUIDANCE</span><h3>Life in the UK Test</h3><p>The official format, booking guidance and preparation instructions.</p><a href="https://www.gov.uk/life-in-the-uk-test" target="_blank" rel="noopener noreferrer">Open GOV.UK ↗</a></article><article class="source-card"><span class="source-card-icon">📘</span><span class="source-label">OFFICIAL HANDBOOK</span><h3>Guide for New Residents</h3><p>The only study source used for the real test. Published by TSO for the Home Office.</p><a href="https://www.officiallifeintheuk.co.uk/shop" target="_blank" rel="noopener noreferrer">Official guide and shop ↗</a></article><article class="source-card"><span class="source-card-icon">🔎</span><span class="source-label">WEEKLY WEB WATCH</span><h3>Official update monitor</h3><p>A connected web monitor searches for changes from GOV.UK, the Home Office and TSO every Monday at 08:00 UK time.</p><span class="source-watch-active"><i></i> Monitor active</span></article></div><div class="source-note"><strong>Why we do not auto-copy web questions</strong><p>The Home Office does not publish its live test question bank. We write original practice questions and check source changes before changing facts. This avoids copying copyrighted question banks or presenting unverified online answers as official.</p></div></section>
+
+      <footer class="main-footer"><span>Life in the UK Practice <i>·</i> Independent learning resource</span><span>Built for learning. Always check the official handbook.</span></footer>
     </main>
-
-    <footer class="footer"><span>Life in UK Test <span class="footer-dot">·</span> Independent practice resource</span><span>Made for learning. Always check the current official handbook.</span></footer>
   </div>
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <dialog id="leave-dialog" class="confirm-dialog"><form method="dialog"><div class="dialog-mark">?</div><h3>Leave this test?</h3><p>Your saved answers and timer will be kept. You can continue this test from the home page.</p><div class="dialog-actions"><button class="btn btn-quiet" value="cancel">Stay here</button><button class="btn btn-primary" value="leave">Leave test</button></div></form></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog id="leave-dialog" class="modal"><form method="dialog"><div class="modal-mark">?</div><h3>Leave this session?</h3><p>Your saved answers and timer will be kept. Continue this test later from the dashboard.</p><div class="modal-actions"><button class="btn btn-secondary" value="cancel">Stay here</button><button class="btn btn-primary" value="leave">Leave test</button></div></form></dialog>
   <script>
 /* Original practice questions. Add new objects to this array to grow the question bank. */
 window.LIFE_UK_QUESTIONS = [
@@ -307,293 +267,266 @@ window.LIFE_UK_QUESTIONS = [
 (() => {
   'use strict';
   const QUESTIONS = Array.isArray(window.LIFE_UK_QUESTIONS) ? window.LIFE_UK_QUESTIONS : [];
-  const STORAGE_KEY = 'life-in-uk-test-progress-v1';
+  const STORAGE_KEY = 'life-uk-practice-v2';
   const PASS_MARK = 18;
   const TEST_MINUTES = 45;
   const TOPICS = [
-    {name:'UK nations & places',icon:'⌖',tint:'#eaf2ff',color:'#3974bc',desc:'Countries, capitals and geography'},
-    {name:'Government & law',icon:'⚖',tint:'#eaf6f0',color:'#31815e',desc:'Parliament, voting and the law'},
-    {name:'British history',icon:'◷',tint:'#fbf2e4',color:'#a77c35',desc:'Key people, events and dates'},
-    {name:'Culture & traditions',icon:'✦',tint:'#f2effc',color:'#8068b5',desc:'Literature, festivals and sport'},
-    {name:'Science & inventions',icon:'⌘',tint:'#e8f5f8',color:'#38839a',desc:'Discoveries and inventors'},
-    {name:'Everyday life & society',icon:'♡',tint:'#fcefee',color:'#b26964',desc:'Public services and daily life'}
+    {name:'UK nations & places',icon:'⌖',tint:'#edf3ff',color:'#4877c6',desc:'Countries, capitals and geography'},
+    {name:'Government & law',icon:'⚖',tint:'#eaf7f0',color:'#23865c',desc:'Parliament, voting and the law'},
+    {name:'British history',icon:'◷',tint:'#fbf4e8',color:'#b18442',desc:'People, events and key dates'},
+    {name:'Culture & traditions',icon:'✦',tint:'#f3effd',color:'#826cb9',desc:'Literature, festivals and sport'},
+    {name:'Science & inventions',icon:'⌘',tint:'#eaf5f8',color:'#3d8498',desc:'Discoveries and inventors'},
+    {name:'Everyday life & society',icon:'♡',tint:'#fbefee',color:'#b46e69',desc:'Public services and daily life'}
   ];
   const $ = id => document.getElementById(id);
-  const clone = value => JSON.parse(JSON.stringify(value));
-  const blankState = () => ({answeredIds:[],history:[],activeTest:null,cycles:0,bestScore:null});
+  const blankState = () => ({answeredIds:[],history:[],activeTest:null,cycles:0,bestScore:null,lastReview:[]});
   let state = loadState();
   let selectedAnswer = null;
-  let toastTimer = null;
   let timerInterval = null;
+  let toastTimeout = null;
+  let sourceInfo = null;
 
   function loadState() {
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
       if (!saved || !Array.isArray(saved.answeredIds)) return blankState();
-      return {...blankState(),...saved,history:Array.isArray(saved.history)?saved.history:[]};
+      return {...blankState(), ...saved, history:Array.isArray(saved.history)?saved.history:[]};
     } catch { return blankState(); }
   }
   function saveState() {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
-    catch { showToast('Your browser could not save progress. Check storage settings.'); }
+    catch { toast('Your browser could not save progress. Check its storage settings.'); }
     renderStats();
   }
+  function toast(message) {
+    const node = $('toast'); node.textContent = message; node.classList.add('show');
+    clearTimeout(toastTimeout); toastTimeout = setTimeout(() => node.classList.remove('show'), 3000);
+  }
+  function shuffle(items) {
+    const result = items.slice();
+    for (let i=result.length-1;i>0;i--) { const j=Math.floor(Math.random()*(i+1)); [result[i],result[j]]=[result[j],result[i]]; }
+    return result;
+  }
   function unseenQuestions(topic = null) {
-    const answered = new Set(state.answeredIds);
-    return QUESTIONS.filter(q => !answered.has(q.id) && (!topic || q.topic === topic));
+    const used = new Set(state.answeredIds);
+    return QUESTIONS.filter(q => !used.has(q.id) && (!topic || q.topic===topic));
   }
-  function shuffle(list) {
-    const copy = list.slice();
-    for (let i=copy.length-1;i>0;i--) {
-      const j = Math.floor(Math.random() * (i+1));
-      [copy[i],copy[j]] = [copy[j],copy[i]];
-    }
-    return copy;
-  }
-  function makeTest(topic = null) {
+  function startTest(topic = null, count = 24) {
+    if (!QUESTIONS.length) { toast('The question bank could not load. Refresh the page and try again.'); return; }
     let pool = unseenQuestions(topic);
-    if (pool.length === 0) {
-      if (topic) { showToast('You have answered every question in this topic. Choose another topic or reset your progress.'); return; }
-      if (!confirm('You have answered every question in the bank. Start a fresh cycle? Your previous test history will stay, but the questions will become available again.')) return;
+    if (!pool.length) {
+      if (topic && unseenQuestions().length) {
+        toast('You have answered every fresh question in this topic. Try another topic or a random test; answered questions will not repeat.');
+        return;
+      }
       state.answeredIds = [];
       state.cycles += 1;
       saveState();
-      pool = QUESTIONS.slice();
+      pool = QUESTIONS.filter(q => !topic || q.topic===topic);
+      toast(`You completed the question bank. Cycle ${state.cycles+1} has started; previous results are kept.`);
     }
-    const selected = shuffle(pool).slice(0, Math.min(24, pool.length));
-    const startTime = Date.now();
-    state.activeTest = {
-      ids:selected.map(q=>q.id),
-      answers:{},
-      currentIndex:0,
-      startedAt:startTime,
-      deadline:startTime + TEST_MINUTES*60*1000,
-      topic:topic || null
-    };
-    saveState();
-    showView('test');
-    renderQuestion();
-    startTimer();
+    const selected = shuffle(pool).slice(0, Math.min(count, pool.length));
+    const now = Date.now();
+    state.activeTest = {ids:selected.map(q=>q.id),answers:{},currentIndex:0,startedAt:now,deadline:now+TEST_MINUTES*60*1000,topic:topic||null,mode:count===10?'quick':'mock'};
+    saveState(); showView('test'); renderQuestion(); startTimer();
   }
-  function getActiveQuestion() {
-    const test = state.activeTest;
-    if (!test) return null;
-    const id = test.ids[test.currentIndex];
+  function activeQuestion() {
+    if (!state.activeTest) return null;
+    const id = state.activeTest.ids[state.activeTest.currentIndex];
     return QUESTIONS.find(q=>q.id===id) || null;
   }
   function renderQuestion() {
-    const test = state.activeTest;
-    if (!test) { showView('home'); return; }
-    const q = getActiveQuestion();
-    if (!q) { finishTest(true); return; }
-    selectedAnswer = Object.prototype.hasOwnProperty.call(test.answers,q.id) ? test.answers[q.id] : null;
-    const total = test.ids.length;
-    const answered = Object.keys(test.answers).length;
-    $('test-title').textContent = test.topic ? `${test.topic} practice` : 'Your random practice test';
-    $('question-number').textContent = `QUESTION ${test.currentIndex+1} OF ${total}`;
-    $('question-topic').textContent = q.topic;
-    $('question-progress-fill').style.width = `${((test.currentIndex+1)/total)*100}%`;
-    $('question-text').textContent = q.q;
-    $('answered-in-test').textContent = `${answered} answered in this test`;
-    $('side-count').textContent = test.currentIndex+1;
-    $('side-total').textContent = total;
-    $('side-progress-fill').style.width = `${(answered/total)*100}%`;
-    $('side-progress-text').textContent = `${answered} of ${total} answers saved.`;
-    $('answer-list').innerHTML = '';
-    q.a.forEach((answer,index)=>{
-      const button = document.createElement('button');
-      button.type='button';
-      button.className='answer-option'+(selectedAnswer===index?' selected':'');
-      button.innerHTML = `<span class="choice-letter">${String.fromCharCode(65+index)}</span><span></span>`;
-      button.querySelector('span:last-child').textContent = answer;
-      button.setAttribute('aria-pressed',selectedAnswer===index?'true':'false');
-      button.addEventListener('click',()=>{
-        selectedAnswer=index;
-        [...$('answer-list').children].forEach((el,i)=>{
-          el.classList.toggle('selected',i===index);
-          el.setAttribute('aria-pressed',i===index?'true':'false');
-        });
-        $('save-answer').disabled=false;
-        $('save-answer').textContent='Save answer →';
-      });
-      $('answer-list').appendChild(button);
-    });
+    const test=state.activeTest; if(!test){showView('home');return;}
+    const q=activeQuestion(); if(!q){finishTest(true);return;}
+    selectedAnswer=Object.prototype.hasOwnProperty.call(test.answers,q.id)?test.answers[q.id]:null;
+    const total=test.ids.length, saved=Object.keys(test.answers).length, index=test.currentIndex;
+    $('test-mode-label').textContent=test.mode==='quick'?'QUICK PRACTICE':'FULL MOCK TEST';
+    $('test-title').textContent=test.topic?`${test.topic} practice`:(test.mode==='quick'?'10-question warm-up':'Your random practice test');
+    $('test-subtitle').textContent=test.ids.length===24?'24 fresh questions selected from your unanswered question bank.':'Final fresh set: every question shown is still unanswered.';
+    $('question-number').textContent=`QUESTION ${String(index+1).padStart(2,'0')} OF ${total}`;
+    $('question-topic').textContent=q.topic;
+    $('question-text').textContent=q.q;
+    $('test-progress-text').innerHTML=`${String(index+1).padStart(2,'0')} <small>/ ${total}</small>`;
+    $('test-progress-fill').style.width=`${(saved/total)*100}%`;
+    $('test-answered-count').textContent=`${saved} of ${total} answers saved`;
+    $('question-hint').textContent=selectedAnswer===null?'Select an answer to continue.':'Answer selected. Save it to move on.';
     $('save-answer').disabled=selectedAnswer===null;
-    $('save-answer').textContent = test.currentIndex === total-1 ? 'Finish test ✓' : 'Save answer →';
-    if (selectedAnswer!==null) $('save-answer').disabled=false;
+    $('save-answer').innerHTML=index===total-1?'Finish test <span>✓</span>':'Save answer <span>→</span>';
+    $('skip-question').textContent=index===total-1?'Finish without answer':'Skip';
+    const list=$('answer-list'); list.innerHTML='';
+    q.a.forEach((answer,i)=>{
+      const button=document.createElement('button'); button.type='button'; button.className='answer-option'+(selectedAnswer===i?' selected':'');
+      button.setAttribute('aria-pressed',selectedAnswer===i?'true':'false');
+      const letter=document.createElement('span'); letter.className='choice-letter'; letter.textContent=String.fromCharCode(65+i);
+      const label=document.createElement('span'); label.textContent=answer; button.append(letter,label);
+      button.addEventListener('click',()=>{
+        selectedAnswer=i;
+        [...list.children].forEach((child,n)=>{child.classList.toggle('selected',n===i);child.setAttribute('aria-pressed',n===i?'true':'false');});
+        $('save-answer').disabled=false; $('question-hint').textContent='Answer selected. Save it to move on.';
+      });
+      list.appendChild(button);
+    });
   }
   function saveAnswer() {
-    const test = state.activeTest;
-    const q = getActiveQuestion();
-    if (!test || !q || selectedAnswer===null) return;
+    const test=state.activeTest, q=activeQuestion();
+    if(!test||!q||selectedAnswer===null)return;
     test.answers[q.id]=selectedAnswer;
-    if (!state.answeredIds.includes(q.id)) state.answeredIds.push(q.id);
-    const next = test.ids.findIndex((id,index)=>index>test.currentIndex && !Object.prototype.hasOwnProperty.call(test.answers,id));
-    if (next>=0) test.currentIndex=next;
-    else {
-      const remaining = test.ids.findIndex(id=>!Object.prototype.hasOwnProperty.call(test.answers,id));
-      if (remaining>=0) test.currentIndex=remaining;
-      else {
-        saveState();
-        finishTest(false);
-        return;
-      }
-    }
-    saveState();
-    renderQuestion();
+    if(!state.answeredIds.includes(q.id))state.answeredIds.push(q.id);
+    const next=test.ids.findIndex((id,i)=>i>test.currentIndex&&!Object.prototype.hasOwnProperty.call(test.answers,id));
+    if(next>=0)test.currentIndex=next;
+    else {const remaining=test.ids.findIndex(id=>!Object.prototype.hasOwnProperty.call(test.answers,id));if(remaining>=0)test.currentIndex=remaining;}
+    selectedAnswer=null; saveState();
+    if(Object.keys(test.answers).length===test.ids.length)finishTest(false);else renderQuestion();
   }
-  function startTimer() {
-    clearInterval(timerInterval);
-    updateTimer();
-    timerInterval=setInterval(updateTimer,1000);
+  function skipQuestion() {
+    const test=state.activeTest;if(!test)return;
+    const next=test.ids.findIndex((id,i)=>i>test.currentIndex&&!Object.prototype.hasOwnProperty.call(test.answers,id));
+    if(next>=0){test.currentIndex=next;selectedAnswer=null;renderQuestion();return;}
+    const left=test.ids.findIndex(id=>!Object.prototype.hasOwnProperty.call(test.answers,id));
+    if(left>=0){test.currentIndex=left;selectedAnswer=null;renderQuestion();return;}
+    finishTest(false);
   }
-  function updateTimer() {
-    const test=state.activeTest;
-    if (!test) { clearInterval(timerInterval); return; }
-    const ms=Math.max(0,test.deadline-Date.now());
-    const seconds=Math.floor(ms/1000);
-    const mm=String(Math.floor(seconds/60)).padStart(2,'0');
-    const ss=String(seconds%60).padStart(2,'0');
-    $('timer').textContent=`${mm}:${ss}`;
-    $('timer').style.color=seconds<300?'#bd6359':'';
-    if (ms<=0) finishTest(true);
+  function startTimer(){clearInterval(timerInterval);updateTimer();timerInterval=setInterval(updateTimer,1000);}
+  function updateTimer(){
+    const test=state.activeTest;if(!test){clearInterval(timerInterval);return;}
+    const seconds=Math.max(0,Math.floor((test.deadline-Date.now())/1000));
+    $('timer').textContent=`${String(Math.floor(seconds/60)).padStart(2,'0')}:${String(seconds%60).padStart(2,'0')}`;
+    $('timer').style.color=seconds<300?'#bd625d':'';
+    if(seconds<=0)finishTest(true);
   }
-  function finishTest(timedOut) {
-    const test=state.activeTest;
-    if (!test) return;
-    clearInterval(timerInterval);
-    const answeredIds=test.ids.filter(id=>Object.prototype.hasOwnProperty.call(test.answers,id));
-    const correct=answeredIds.filter(id=>{
-      const q=QUESTIONS.find(item=>item.id===id);
-      return q && q.c===test.answers[id];
-    }).length;
-    const total=test.ids.length;
-    const percent=answeredIds.length?Math.round(correct/answeredIds.length*100):0;
-    const passed=answeredIds.length===total && correct>=Math.ceil(total*.75);
-    const attempt={date:new Date().toISOString(),total,answered:answeredIds.length,correct,percent,passed,topic:test.topic,timedOut};
-    state.history.push(attempt);
+  function finishTest(timedOut){
+    const test=state.activeTest;if(!test)return;clearInterval(timerInterval);
+    const answered=test.ids.filter(id=>Object.prototype.hasOwnProperty.call(test.answers,id));
+    const correct=answered.filter(id=>{const q=QUESTIONS.find(item=>item.id===id);return q&&q.c===test.answers[id];}).length;
+    const percent=answered.length?Math.round(correct/answered.length*100):0;
+    const passed=answered.length===test.ids.length&&test.ids.length===24&&correct>=PASS_MARK;
+    state.history.unshift({date:new Date().toISOString(),total:test.ids.length,answered:answered.length,correct,percent,passed,topic:test.topic,timedOut});
     state.bestScore=state.bestScore===null?percent:Math.max(state.bestScore,percent);
-    const review= test.ids.map(id=>{
-      const q=QUESTIONS.find(item=>item.id===id);
-      return q?{question:q,selected:Object.prototype.hasOwnProperty.call(test.answers,id)?test.answers[id]:null}:null;
-    }).filter(Boolean);
-    state.lastReview=review;
-    state.activeTest=null;
-    saveState();
+    state.lastReview=test.ids.map(id=>{const q=QUESTIONS.find(item=>item.id===id);return q?{question:q,selected:Object.prototype.hasOwnProperty.call(test.answers,id)?test.answers[id]:null}:null;}).filter(Boolean);
+    state.activeTest=null;saveState();
     $('results-icon').textContent=passed?'✓':(timedOut?'◷':'↗');
-    $('results-title').textContent=passed?'Great work — you reached the target.': 'Good effort. Keep building your knowledge.';
-    $('results-summary').textContent=timedOut?'Time is up. Review the answers you completed and keep practising.':`You answered ${answeredIds.length} of ${total} questions. ${passed?'You met the 75% practice target.':'Aim for at least 75% (18 correct in a full 24-question test).'} Questions you answered have been added to your completed list.`;
-    $('score-percent').textContent=`${percent}%`;
-    $('score-fraction').textContent=`${correct} / ${answeredIds.length}`;
-    $('score-pass').textContent=passed?'Passed':'Not yet';
-    $('review-list').hidden=true;
-    $('review-list').innerHTML='';
-    showView('results');
-    $('new-test').textContent=unseenQuestions().length?'Start next random test →':'Start a fresh cycle →';
+    $('results-title').textContent=passed?'You reached the pass target.': 'Good work. Keep building your score.';
+    $('results-summary').textContent=timedOut?'Time is up. Review the answers you completed and keep practising.':`You answered ${answered.length} of ${test.ids.length} questions. ${passed?'You met the 75% practice target.':'Aim for 18 correct in a full 24-question practice test.'} Answered questions will not appear again until the bank cycle resets.`;
+    $('score-percent').textContent=`${percent}%`; $('score-fraction').textContent=`${correct} / ${answered.length}`; $('score-pass').textContent=passed?'Target reached':'Keep practising';
+    $('review-list').hidden=true;$('review-list').innerHTML='';showView('results');$('new-test').textContent=unseenQuestions().length?'Start next test →':'Start a fresh cycle →';
   }
-  function renderReview() {
-    const list=$('review-list');
-    if (!state.lastReview?.length) return;
-    list.hidden=false;
-    list.innerHTML='';
+  function renderReview(){
+    const list=$('review-list');if(!state.lastReview?.length)return;list.hidden=false;list.innerHTML='';
     state.lastReview.forEach((item,index)=>{
-      const q=item.question;
-      const correct=item.selected===q.c;
-      const card=document.createElement('article');
-      card.className='review-item';
-      const badge=document.createElement('span');
-      badge.className='review-badge '+(correct?'correct':'incorrect');
-      badge.textContent=item.selected===null?'Not answered':(correct?'Correct':'Incorrect');
-      const title=document.createElement('strong'); title.textContent=`${index+1}. ${q.q}`;
-      const answer=document.createElement('p');
-      answer.textContent=`Your answer: ${item.selected===null?'Not answered':q.a[item.selected]}. Correct answer: ${q.a[q.c]}. ${q.e}`;
-      card.append(badge,title,answer); list.appendChild(card);
-    });
-    list.scrollIntoView({behavior:'smooth',block:'start'});
+      const q=item.question,correct=item.selected===q.c,card=document.createElement('article');card.className='review-item';
+      const badge=document.createElement('span');badge.className='review-badge '+(item.selected===null?'incorrect':correct?'correct':'incorrect');badge.textContent=item.selected===null?'Not answered':correct?'Correct':'Incorrect';
+      const title=document.createElement('strong');title.textContent=`${index+1}. ${q.q}`;
+      const answer=document.createElement('p');answer.textContent=`Your answer: ${item.selected===null?'Not answered':q.a[item.selected]}. Correct answer: ${q.a[q.c]}. ${q.e}`;
+      card.append(badge,title,answer);list.appendChild(card);
+    });list.scrollIntoView({behavior:'smooth',block:'start'});
   }
-  function renderStats() {
-    const total=QUESTIONS.length;
-    $('stat-total').textContent=total;
-    $('stat-answered').textContent=state.answeredIds.length;
-    $('stat-remaining').textContent=Math.max(0,total-state.answeredIds.length);
-    $('stat-best').textContent=state.bestScore===null?'—':`${state.bestScore}%`;
+  function renderStats(){
+    const total=QUESTIONS.length,used=state.answeredIds.length;
+    $('stat-total').textContent=total;$('stat-answered').textContent=used;$('stat-remaining').textContent=Math.max(0,total-used);$('stat-best').textContent=state.bestScore===null?'—':`${state.bestScore}%`;$('nav-bank-count').textContent=total;
   }
-  function renderTopics() {
-    $('topic-grid').innerHTML='';
+  function renderTopics(){
+    const grid=$('topic-grid');grid.innerHTML='';
     TOPICS.forEach(topic=>{
-      const total=QUESTIONS.filter(q=>q.topic===topic.name).length;
-      const answered=QUESTIONS.filter(q=>q.topic===topic.name && state.answeredIds.includes(q.id)).length;
-      const card=document.createElement('button');
-      card.className='topic-card'; card.type='button';
-      card.innerHTML=`<span class="topic-symbol" style="background:${topic.tint};color:${topic.color}">${topic.icon}</span><span class="topic-info"><strong>${topic.name}</strong><span>${total-answered} fresh · ${topic.desc}</span></span><span class="topic-arrow">›</span>`;
-      card.addEventListener('click',()=>makeTest(topic.name));
-      $('topic-grid').appendChild(card);
+      const all=QUESTIONS.filter(q=>q.topic===topic.name),done=all.filter(q=>state.answeredIds.includes(q.id)).length;
+      const button=document.createElement('button');button.type='button';button.className='topic-card';
+      const icon=document.createElement('span');icon.className='topic-icon';icon.style.background=topic.tint;icon.style.color=topic.color;icon.textContent=topic.icon;
+      const copy=document.createElement('span');copy.className='topic-copy';const strong=document.createElement('strong');strong.textContent=topic.name;const small=document.createElement('small');small.textContent=topic.desc;copy.append(strong,small);
+      const count=document.createElement('span');count.className='topic-progress';count.textContent=`${all.length-done} left`;
+      const arrow=document.createElement('span');arrow.className='topic-arrow';arrow.textContent='›';button.append(icon,copy,count,arrow);button.addEventListener('click',()=>startTest(topic.name,24));grid.appendChild(button);
     });
   }
-  function renderProgress() {
-    const total=QUESTIONS.length;
-    const used=state.answeredIds.length;
-    const attempts=state.history.length;
-    const acc=state.history.length?Math.round(state.history.reduce((sum,h)=>sum+h.percent,0)/state.history.length):0;
-    $('progress-overview').innerHTML=`<article class="progress-tile"><strong>${used} / ${total}</strong><span>Unique questions answered</span></article><article class="progress-tile"><strong>${attempts}</strong><span>Tests completed</span></article><article class="progress-tile"><strong>${attempts?acc+'%':'—'}</strong><span>Average test score</span></article>`;
-    $('topic-progress-list').innerHTML='';
-    TOPICS.forEach(topic=>{
-      const all=QUESTIONS.filter(q=>q.topic===topic.name);
-      const done=all.filter(q=>state.answeredIds.includes(q.id)).length;
-      const row=document.createElement('div'); row.className='topic-progress';
-      row.innerHTML=`<strong>${topic.name}</strong><div class="track"><span style="width:${all.length?done/all.length*100:0}%"></span></div><small>${done} / ${all.length}</small>`;
-      $('topic-progress-list').appendChild(row);
-    });
+  function renderProgress(){
+    const used=state.answeredIds.length,attempts=state.history.length,avg=attempts?Math.round(state.history.reduce((a,h)=>a+h.percent,0)/attempts):0;
+    $('progress-overview').innerHTML=`<article class="progress-tile"><strong>${used} / ${QUESTIONS.length}</strong><span>Unique questions answered</span></article><article class="progress-tile"><strong>${attempts}</strong><span>Practice sessions completed</span></article><article class="progress-tile"><strong>${attempts?avg+'%':'—'}</strong><span>Average test score</span></article>`;
+    const topicList=$('topic-progress-list');topicList.innerHTML='';
+    TOPICS.forEach(topic=>{const all=QUESTIONS.filter(q=>q.topic===topic.name),done=all.filter(q=>state.answeredIds.includes(q.id)).length,row=document.createElement('div');row.className='topic-progress-row';row.innerHTML=`<strong>${topic.name}</strong><div class="track"><span style="width:${all.length?done/all.length*100:0}%"></span></div><small>${done}/${all.length}</small>`;topicList.appendChild(row);});
+    const history=$('history-list');history.innerHTML='';
+    if(!attempts){history.innerHTML='<div class="empty-state">Your completed sessions will appear here.</div>';return;}
+    state.history.slice(0,8).forEach(h=>{const row=document.createElement('div');row.className='history-item';const left=document.createElement('span');const title=document.createElement('strong');title.textContent=h.topic||'Random practice test';const date=document.createElement('small');date.textContent=new Date(h.date).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'});left.append(title,date);const score=document.createElement('span');score.className='history-score';score.textContent=`${h.percent}%`;row.append(left,score);history.appendChild(row);});
   }
-  function showView(name) {
-    document.querySelectorAll('.view').forEach(view=>view.classList.remove('active'));
-    const view=$(name+'-view'); if(view) view.classList.add('active');
-    document.querySelectorAll('.nav-link').forEach(link=>link.classList.toggle('active',link.dataset.nav===name));
-    if(name==='progress') renderProgress();
-    if(name==='home') { renderTopics(); renderStats(); }
-    window.scrollTo({top:0,behavior:'smooth'});
+  function renderBank(){
+    const search=$('bank-search').value.trim().toLowerCase(),topic=$('bank-topic').value;
+    const results=QUESTIONS.filter(q=>(topic==='all'||q.topic===topic)&&(!search||`${q.q} ${q.topic} ${q.a.join(' ')} ${q.e}`.toLowerCase().includes(search)));
+    $('bank-count').textContent=`${results.length} of ${QUESTIONS.length} questions`;
+    const list=$('bank-list');list.innerHTML='';
+    results.slice(0,100).forEach((q,index)=>{const card=document.createElement('article');card.className='bank-question';const top=document.createElement('div');top.className='bank-question-top';const tag=document.createElement('span');tag.textContent=q.topic;const status=document.createElement('small');status.textContent=state.answeredIds.includes(q.id)?'Already answered':'Not answered yet';top.append(tag,status);const title=document.createElement('strong');title.textContent=`${index+1}. ${q.q}`;const answer=document.createElement('p');answer.textContent=`Answer: ${q.a[q.c]}. ${q.e}`;card.append(top,title,answer);list.appendChild(card);});
+    if(results.length>100){const note=document.createElement('div');note.className='empty-state';note.textContent='Showing the first 100 matches. Refine your search to see more.';list.appendChild(note);}
+    if(!results.length)list.innerHTML='<div class="empty-state">No questions match that search.</div>';
   }
-  function showToast(message) {
-    const toast=$('toast'); toast.textContent=message; toast.classList.add('show');
-    clearTimeout(toastTimer); toastTimer=setTimeout(()=>toast.classList.remove('show'),3000);
+  function showView(name){
+    if(state.activeTest&&name!=='test'){toast('Finish or leave your active session before changing pages.');return;}
+    document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));const view=$(`view-${name}`);if(view)view.classList.add('active');
+    document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.view===name));
+    const labels={home:'Dashboard',test:'Practice session',results:'Your results',progress:'My progress',bank:'Question bank',sources:'Sources & updates'};$('topbar-page').textContent=labels[name]||'Dashboard';
+    if(name==='progress')renderProgress();if(name==='bank')renderBank();window.scrollTo({top:0,behavior:'smooth'});
   }
-
-  $('start-test').addEventListener('click',()=>{
-    if (state.activeTest) { showView('test'); renderQuestion(); startTimer(); }
-    else makeTest();
-  });
-  $('browse-topics').addEventListener('click',()=>$('topics-section').scrollIntoView({behavior:'smooth'}));
-  $('save-answer').addEventListener('click',saveAnswer);
-  $('leave-test').addEventListener('click',()=>{
-    const dialog=$('leave-dialog');
-    if (typeof dialog.showModal==='function') dialog.showModal();
-    else if (confirm('Leave this test? Your progress is saved.')) showView('home');
-  });
-  $('leave-dialog').addEventListener('close',()=>{ if ($('leave-dialog').returnValue==='leave') showView('home'); });
-  $('new-test').addEventListener('click',()=>{ if (state.activeTest) return; makeTest(); });
-  $('review-answers').addEventListener('click',renderReview);
-  $('reset-progress').addEventListener('click',()=>{
-    if (!confirm('Reset all saved progress, answered questions and test history on this device? This cannot be undone.')) return;
-    state=blankState(); saveState(); renderProgress(); renderTopics(); showToast('Your progress has been reset.');
-  });
-  document.querySelectorAll('.nav-link').forEach(link=>link.addEventListener('click',event=>{
-    event.preventDefault();
-    const name=link.dataset.nav;
-    if (state.activeTest && name!=='test') {
-      $('leave-dialog').showModal?.();
-      return;
+  function bindNavigation(){
+    document.querySelectorAll('[data-view]').forEach(el=>el.addEventListener('click',()=>showView(el.dataset.view)));
+    document.querySelectorAll('[data-action]').forEach(el=>el.addEventListener('click',()=>{
+      const action=el.dataset.action;
+      if(action==='start-test')startTest(null,24);
+      if(action==='quick-practice')startTest(null,10);
+      if(action==='leave-test'){
+        const dialog=$('leave-dialog');if(typeof dialog.showModal==='function')dialog.showModal();else if(confirm('Leave this session? Your progress is saved.'))showView('home');
+      }
+    }));
+    $('leave-dialog').addEventListener('close',()=>{if($('leave-dialog').returnValue==='leave')showView('home');});
+    $('mobile-menu').addEventListener('click',()=>$('sidebar').classList.toggle('open'));
+    document.querySelectorAll('.nav-item').forEach(el=>el.addEventListener('click',()=>$('sidebar').classList.remove('open')));
+    $('save-answer').addEventListener('click',saveAnswer);$('skip-question').addEventListener('click',skipQuestion);$('new-test').addEventListener('click',()=>startTest(null,24));$('review-answers').addEventListener('click',renderReview);
+    $('bank-search').addEventListener('input',renderBank);$('bank-topic').addEventListener('change',renderBank);
+    $('reset-progress').addEventListener('click',()=>{if(!confirm('Reset all answered questions, test history and progress on this device?'))return;state=blankState();saveState();renderTopics();renderProgress();toast('Your learning data has been reset.');});
+    $('refresh-sources').addEventListener('click',()=>refreshSources(true));
+    document.addEventListener('visibilitychange',()=>{if(document.hidden&&state.activeTest)saveState();});
+  }
+  async function refreshSources(force=false){
+    const saved=JSON.parse(localStorage.getItem('life-uk-source-check')||'null');
+    if(!saved){
+      try{
+        const statusResponse=await fetch('./data/source-status.json',{cache:'no-store'});
+        if(statusResponse.ok){
+          const status=await statusResponse.json();
+          const fallback={checkedAt:status.checkedAt?Date.parse(status.checkedAt):null,sourceUpdatedAt:status.publicUpdatedAt||status.sourceUpdatedAt||null,apiUpdatedAt:status.apiUpdatedAt||null,title:status.title||'Life in the UK Test',staticStatus:true};
+          if(fallback.checkedAt)showSourceInfo(fallback);
+        }
+      }catch{/* Static fallback is optional; live practice remains available. */}
     }
-    showView(name);
-  }));
-  window.addEventListener('beforeunload',()=>{ if(state.activeTest) saveState(); });
-
-  if (state.activeTest) {
-    const test=state.activeTest;
-    const valid=test.ids.every(id=>QUESTIONS.some(q=>q.id===id));
-    if (!valid || !test.ids.length) state.activeTest=null;
-    else { showView('test'); renderQuestion(); startTimer(); }
+    if(!force&&saved&&Date.now()-saved.checkedAt<6*60*60*1000){showSourceInfo(saved);return;}
+    $('source-indicator').innerHTML='<span class="source-pulse"></span><span>Checking official source…</span>';
+    try{
+      const response=await fetch('https://www.gov.uk/api/content/life-in-the-uk-test',{headers:{'Accept':'application/json'},cache:'no-store'});
+      if(!response.ok)throw new Error(`GOV.UK returned ${response.status}`);
+      const data=await response.json();
+      const info={checkedAt:Date.now(),sourceUpdatedAt:data.public_updated_at||null,apiUpdatedAt:data.updated_at||null,title:data.title||'Life in the UK Test',url:'https://www.gov.uk/life-in-the-uk-test'};
+      localStorage.setItem('life-uk-source-check',JSON.stringify(info));showSourceInfo(info);
+    }catch(error){
+      const fallback= saved || {checkedAt:null,sourceUpdatedAt:null,title:'Life in the UK Test',url:'https://www.gov.uk/life-in-the-uk-test',error:true};
+      fallback.error=true;showSourceInfo(fallback);if(force)toast('Could not reach GOV.UK right now. The practice bank still works offline.');
+    }
   }
-  renderTopics(); renderStats();
+  function showSourceInfo(info){
+    sourceInfo=info;
+    const checked=info.checkedAt?new Date(info.checkedAt).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'}):'Not checked in this browser yet';
+    const updated=info.sourceUpdatedAt?new Date(info.sourceUpdatedAt).toLocaleDateString('en-GB',{dateStyle:'long'}):'not provided';
+    const apiUpdated=info.apiUpdatedAt?new Date(info.apiUpdatedAt).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'}):null;
+    if($('source-status-title')){
+      $('source-status-title').textContent=info.error?'Live check unavailable':info.staticStatus?'Latest scheduled source check':'Official source reachable';
+      $('source-status-description').textContent=info.error?'Could not reach GOV.UK just now. The scheduled source check or saved question bank remains available.':`GOV.UK last public update: ${updated}.${apiUpdated?' API record updated: '+apiUpdated+'.':''}`;
+      $('source-last-checked').textContent=`${info.staticStatus?'Latest scheduled check':'Checked from this browser'}: ${checked}`;
+    }
+    $('source-indicator').innerHTML=info.error?'<span class="source-pulse" style="background:#d7a14a"></span><span>Offline fallback</span>':'<span class="source-pulse"></span><span>Official source reachable</span>';
+  }
+  function init(){
+    if(!QUESTIONS.length){toast('Question bank failed to load. Please refresh.');return;}
+    const topics=$('bank-topic');TOPICS.forEach(t=>{const opt=document.createElement('option');opt.value=t.name;opt.textContent=t.name;topics.appendChild(opt);});
+    $('today-label').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+    $('topic-total').textContent=`${TOPICS.length} TOPICS`;
+    renderStats();renderTopics();bindNavigation();
+    if(state.activeTest){const test=state.activeTest,valid=test.ids.every(id=>QUESTIONS.some(q=>q.id===id));if(valid&&test.ids.length){if(test.deadline<=Date.now())finishTest(true);else{showView('test');renderQuestion();startTimer();}}else{state.activeTest=null;saveState();}}
+    refreshSources(false);
+  }
+  window.addEventListener('beforeunload',()=>{if(state.activeTest)saveState();});
+  document.addEventListener('DOMContentLoaded',init);
 })();
 
   </script>
