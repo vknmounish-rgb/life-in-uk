@@ -1,27 +1,601 @@
 <!doctype html>
 <html lang="en-GB">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0d2444">
-<meta name="description" content="Free Life in the UK practice tests with random questions, progress tracking and explanations.">
-<title>Life in the UK Test</title>
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f4f7fb;color:#17304e;font:16px system-ui,sans-serif}.loading{padding:28px;text-align:center}.spinner{width:30px;height:30px;margin:0 auto 16px;border:3px solid #dce6f1;border-top-color:#2763a8;border-radius:50%;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d2444">
+  <meta name="description" content="Free Life in the UK practice tests with fresh random questions, progress tracking and explanations.">
+  <title>Life in UK Test — Practice for the real test</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230d2444'/%3E%3Cpath d='M20 22h60v56H20z' fill='none' stroke='%23fff' stroke-width='7'/%3E%3Cpath d='M34 50l11 11 23-25' fill='none' stroke='%236bd3aa' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--navy:#0d2444;--blue:#2257a5;--blue2:#316fce;--sky:#eaf2ff;--mint:#dff5eb;--green:#167d58;--ink:#15243a;--muted:#6f7d91;--line:#e4eaf1;--paper:#f7f9fc;--white:#fff;--gold:#f6edda;--shadow:0 18px 50px rgba(19,45,79,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',Arial,sans-serif;-webkit-font-smoothing:antialiased}.app-shell{max-width:1240px;margin:auto;padding:0 42px}.topbar{height:86px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(215,225,237,.8)}.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}.brand-mark{width:43px;height:43px;border-radius:13px;background:var(--navy);color:#fff;display:grid;place-items:center;font:800 15px Manrope;letter-spacing:-1px;box-shadow:0 6px 14px #0d24442c}.brand-mark span{color:#8ed8bd}.brand-copy{display:grid;gap:3px}.brand-copy strong{font:800 14px Manrope;letter-spacing:-.3px}.brand-copy small{font-size:11px;color:var(--muted)}.topnav{display:flex;gap:34px;height:100%;align-items:center}.nav-link{height:100%;display:flex;align-items:center;text-decoration:none;color:#69788b;font-size:13px;font-weight:600;position:relative}.nav-link:hover,.nav-link.active{color:var(--navy)}.nav-link.active:after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:#2e70c8;border-radius:2px}.topbar-tag{font-size:11px;font-weight:700;color:#47715e;background:#e7f5ed;padding:9px 12px;border-radius:100px;display:flex;align-items:center;gap:8px}.live-dot{width:7px;height:7px;background:#27a36b;border-radius:50%;box-shadow:0 0 0 4px #27a36b1c}.view{display:none}.view.active{display:block}.hero{display:grid;grid-template-columns:1.02fr .98fr;gap:32px;align-items:center;padding:64px 0 54px;min-height:490px}.eyebrow{font-size:10px;letter-spacing:1.7px;font-weight:800;color:#3975bd;display:flex;align-items:center;gap:9px}.eyebrow-line{width:24px;height:1px;background:#3975bd}.hero h1,.page-heading h1,.results-wrap h1{font:800 clamp(42px,5vw,60px)/1.08 Manrope,sans-serif;letter-spacing:-2.8px;color:var(--navy);margin:20px 0 17px}.hero h1 em{font-style:normal;color:#2c70c6}.hero-lede{font-size:15px;line-height:1.8;color:#68788d;max-width:490px;margin:0}.hero-actions{display:flex;align-items:center;gap:13px;margin-top:27px}.btn{border:0;border-radius:11px;min-height:48px;padding:0 21px;font:700 13px 'DM Sans';cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:12px;transition:transform .18s,box-shadow .18s,background .18s}.btn:hover{transform:translateY(-2px)}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}.btn-primary{background:var(--navy);color:#fff;box-shadow:0 9px 18px #0d244425}.btn-primary:hover{background:#163761;box-shadow:0 12px 22px #0d244435}.btn-primary span{font-size:18px;font-weight:400}.btn-quiet{background:transparent;color:#47617e}.btn-quiet:hover{background:#edf2f8}.btn-outline{background:#fff;border:1px solid #d8e1ec;color:#49627f}.btn-small{min-height:38px;padding:0 14px;font-size:11px}.hero-note{margin-top:25px;font-size:11px;color:#8592a2;display:flex;align-items:center;gap:8px}.check-icon{display:grid;place-items:center;width:17px;height:17px;border-radius:50%;background:#e1f5eb;color:#21845d;font-size:10px;font-weight:800}.hero-art{height:390px;position:relative;display:grid;place-items:center}.art-orbit{position:absolute;border:1px solid #d7e4f4;border-radius:50%;transform:rotate(-22deg)}.orbit-one{width:470px;height:260px}.orbit-two{width:380px;height:310px;transform:rotate(35deg)}.art-card-main{position:relative;z-index:1;width:min(355px,90%);background:#fff;border:1px solid #e5ebf3;border-radius:18px;padding:23px 23px 18px;box-shadow:0 24px 55px rgba(20,52,90,.13);transform:rotate(-2deg)}.art-card-top{display:flex;justify-content:space-between;align-items:center}.mini-label{font-size:8px;font-weight:800;letter-spacing:1.4px;color:#8d9bad}.mini-chip{background:#eaf2ff;color:#346db5;border-radius:30px;padding:6px 9px;font-size:9px;font-weight:800}.art-progress{height:4px;border-radius:10px;background:#edf1f6;margin:18px 0 17px}.art-progress span{display:block;width:34%;height:100%;border-radius:10px;background:#3473c5}.art-question{font:700 15px/1.45 Manrope;color:#172b47;margin-bottom:13px}.art-option{height:37px;border:1px solid #e9eef4;border-radius:8px;margin-top:7px;padding:0 10px;display:flex;align-items:center;gap:10px;color:#718096;font-size:10px}.art-option i{width:19px;height:19px;display:grid;place-items:center;border-radius:6px;background:#f0f3f7;font-style:normal;font-weight:800;color:#6f7d90;font-size:9px}.art-option.chosen{background:#eef8f2;border-color:#bce5d0;color:#256e50}.art-option.chosen i{background:#d5f0e1;color:#20724e}.art-option.chosen b{margin-left:auto;color:#26865b}.art-foot{display:flex;justify-content:space-between;color:#91a0b1;font-size:9px;margin-top:15px}.art-timer{color:#55749a}.floating-stat{position:absolute;z-index:2;background:#fff;border:1px solid #e8eef5;border-radius:13px;padding:11px 14px;display:flex;gap:10px;align-items:center;box-shadow:0 12px 35px #1b416416}.floating-stat strong,.floating-stat small{display:block}.floating-stat strong{font:700 10px Manrope;color:#263c58}.floating-stat small{font-size:9px;color:#8b98a8;margin-top:3px}.stat-top{top:31px;right:1px}.stat-bottom{bottom:24px;left:-1px}.stat-icon{width:28px;height:28px;background:#eaf2ff;color:#3c70b4;border-radius:9px;display:grid;place-items:center;font-size:15px}.stat-icon.stat-green{background:#e5f6ee;color:#23825b}.art-spark{position:absolute;color:#6c9cd6}.spark-one{top:13px;left:60px;font-size:20px}.spark-two{bottom:40px;right:42px;font-size:24px}.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 0 67px}.stat-card{min-height:92px;background:#fff;border:1px solid #e8edf3;border-radius:13px;display:flex;align-items:center;gap:14px;padding:16px 18px;box-shadow:0 4px 14px #17395b08}.stat-card-icon{width:39px;height:39px;border-radius:11px;display:grid;place-items:center;font-size:17px}.stat-card-icon.blue{background:#edf3ff;color:#396fbb}.stat-card-icon.mint{background:#e8f7ef;color:#23865b}.stat-card-icon.gold{background:#fbf4e5;color:#ae8740}.stat-card-icon.violet{background:#f2effc;color:#8069b7}.stat-card strong{display:block;font:800 20px Manrope;color:var(--navy)}.stat-card span{display:block;font-size:10px;color:#8290a1;margin-top:4px}.section-block{padding-bottom:55px}.section-heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:21px}.section-heading h2{font:800 23px Manrope;color:var(--navy);letter-spacing:-.8px;margin:8px 0 0}.section-aside{font-size:10px;color:#8995a4;padding-bottom:3px}.topic-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.topic-card{background:#fff;border:1px solid #e6ecf3;border-radius:14px;padding:17px 18px;display:flex;align-items:center;gap:13px;text-align:left;cursor:pointer;transition:.18s;min-height:83px}.topic-card:hover{border-color:#9ab9e0;transform:translateY(-2px);box-shadow:var(--shadow)}.topic-symbol{width:39px;height:39px;flex:0 0 39px;border-radius:12px;display:grid;place-items:center;font-size:17px}.topic-info{min-width:0;flex:1}.topic-info strong{font:700 12px Manrope;color:#263d59;display:block}.topic-info span{font-size:10px;color:#8997a7;display:block;margin-top:4px}.topic-arrow{color:#91a2b5;font-size:17px}.how-strip{border-radius:15px;background:#eaf1fa;display:flex;align-items:center;gap:16px;padding:20px 24px;margin-bottom:64px}.how-icon{width:38px;height:38px;border-radius:12px;background:#fff;display:grid;place-items:center;color:#3a76bb;font-size:20px}.how-strip strong{font:700 12px Manrope;color:#23405f}.how-strip p{font-size:10px;color:#75879b;margin:5px 0 0}.text-link{color:#2f6fbb;font-size:11px;font-weight:800;text-decoration:none;white-space:nowrap}.text-link span{font-size:15px;margin-left:5px}.how-strip .text-link{margin-left:auto}.footer{border-top:1px solid #e3eaf2;min-height:70px;display:flex;justify-content:space-between;align-items:center;color:#96a1ae;font-size:10px}.footer-dot{padding:0 5px;color:#6e89a9}.test-header{height:88px;display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;border-bottom:1px solid var(--line)}.back-link{border:0;background:transparent;color:#667a91;font:600 12px 'DM Sans';cursor:pointer;text-align:left}.back-link:hover{color:#2257a5}.test-header-center{text-align:center}.test-header-center .eyebrow{justify-content:center;font-size:8px}.test-header-center strong{display:block;margin-top:5px;font:800 14px Manrope;color:var(--navy)}.timer-pill{justify-self:end;background:#fff;border:1px solid #e1e8f0;border-radius:100px;padding:9px 14px;color:#415a76;font:700 13px Manrope;display:flex;align-items:center;gap:8px}.timer-dot{width:7px;height:7px;background:#29a16b;border-radius:50%}.test-layout{display:grid;grid-template-columns:minmax(0,1fr) 265px;gap:24px;padding:34px 0 65px;max-width:1000px;margin:0 auto}.question-panel{background:#fff;border:1px solid #e7edf4;border-radius:17px;padding:29px 32px;box-shadow:0 10px 35px #17395b08;min-height:500px}.question-meta{display:flex;align-items:center;justify-content:space-between;font-size:9px;letter-spacing:1.3px;font-weight:800;color:#8291a2}.topic-pill{letter-spacing:0;background:#eff4fb;color:#4e76a8;border-radius:30px;padding:7px 11px;font-size:9px}.question-progress{height:5px;background:#edf1f6;border-radius:20px;margin:19px 0 26px}.question-progress span{display:block;height:100%;width:0;background:#3a75c2;border-radius:20px;transition:width .2s}.question-panel h2{font:800 23px/1.4 Manrope;letter-spacing:-.6px;color:var(--navy);margin:0;max-width:650px}.question-hint{font-size:11px;color:#8996a5;margin:10px 0 23px}.answer-list{display:grid;gap:10px}.answer-option{display:flex;align-items:center;gap:12px;border:1px solid #e5ebf2;background:#fff;border-radius:11px;padding:13px 15px;min-height:54px;cursor:pointer;text-align:left;color:#44566e;font:500 12px 'DM Sans';transition:.15s}.answer-option:hover{border-color:#9bb9de;background:#fafdff}.answer-option.selected{border-color:#3976c5;background:#f0f6ff;color:#1f4c82;box-shadow:0 0 0 2px #3976c510}.choice-letter{width:25px;height:25px;flex:0 0 25px;border-radius:7px;display:grid;place-items:center;background:#f0f3f7;color:#8290a1;font:800 10px Manrope}.selected .choice-letter{background:#dceafd;color:#2e68af}.question-footer{border-top:1px solid #edf1f6;margin-top:25px;padding-top:19px;display:flex;align-items:center;justify-content:space-between}.question-footer>span{font-size:10px;color:#8b98a8}.question-footer .btn{min-height:41px;font-size:11px}.test-sidebar{display:grid;align-content:start;gap:12px}.sidebar-card{background:#fff;border:1px solid #e7edf4;border-radius:14px;padding:19px}.sidebar-label{font-size:9px;font-weight:800;letter-spacing:1.2px;color:#8c9aaa}.side-number{margin:14px 0 11px;display:flex;align-items:baseline;gap:4px}.side-number strong{font:800 32px Manrope;color:var(--navy)}.side-number>span{font-size:13px;color:#9aa5b3}.side-progress{height:5px;border-radius:10px;background:#edf1f5}.side-progress span{display:block;height:100%;width:0;background:#3976c5;border-radius:10px}.sidebar-card p{font-size:10px;line-height:1.6;color:#8b98a8;margin:12px 0 0}.exam-card{background:#f0f6fd;border-color:#e1ebf7}.exam-card-icon{width:32px;height:32px;border-radius:10px;background:#fff;color:#3b75bb;display:grid;place-items:center;font-size:17px;margin-bottom:12px}.exam-card strong{font:700 12px Manrope;color:#294666}.exam-card p{color:#72859d}.sidebar-small{display:flex;gap:8px;padding:8px 4px;color:#8996a5;font-size:9px;line-height:1.5}.shield-icon{width:17px;height:17px;flex:0 0 17px;border-radius:50%;background:#e5f6ed;color:#21815a;display:grid;place-items:center;font-weight:800}.results-wrap{max-width:710px;margin:65px auto 80px;text-align:center}.results-icon{width:65px;height:65px;border-radius:21px;background:#e4f6ec;color:#23865b;display:grid;place-items:center;margin:0 auto 21px;font-size:30px}.results-wrap h1{font-size:38px;letter-spacing:-1.5px;margin:13px 0}.results-summary{color:#718096;font-size:13px;line-height:1.7}.score-card{display:flex;align-items:center;justify-content:center;gap:35px;padding:23px;background:#fff;border:1px solid #e7edf4;border-radius:16px;margin:27px auto 24px;max-width:520px;box-shadow:0 9px 30px #17395b08}.score-main,.score-detail{display:grid;gap:5px}.score-main strong{font:800 36px Manrope;color:var(--navy)}.score-main span,.score-detail span{font-size:10px;color:#8996a5}.score-detail strong{font:800 18px Manrope;color:#2d4e73}.score-divider{height:42px;width:1px;background:#e7edf3}.results-actions{display:flex;justify-content:center;gap:10px}.review-list{margin:35px 0;text-align:left;display:grid;gap:10px}.review-item{padding:17px;background:#fff;border:1px solid #e6edf4;border-radius:12px}.review-item strong{font:700 12px/1.5 Manrope;color:#27415f}.review-item p{font-size:11px;line-height:1.6;color:#7b899a;margin:8px 0 0}.review-badge{font-size:9px;font-weight:800;padding:5px 8px;border-radius:50px;margin-bottom:8px;display:inline-block}.review-badge.correct{background:#e5f5ec;color:#277c58}.review-badge.incorrect{background:#fff0ed;color:#b75e4f}.page-heading{padding:55px 0 27px}.page-heading h1{font-size:42px;margin:13px 0 10px}.page-heading p{max-width:650px;color:#748297;font-size:13px;line-height:1.75;margin:0}.progress-overview{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-bottom:50px}.progress-tile{background:#fff;border:1px solid #e6edf4;border-radius:14px;padding:20px}.progress-tile strong{font:800 27px Manrope;color:var(--navy);display:block}.progress-tile span{font-size:10px;color:#8996a5;display:block;margin-top:5px}.progress-heading{margin-bottom:17px}.topic-progress-list{display:grid;gap:10px;margin-bottom:15px}.topic-progress{background:#fff;border:1px solid #e7edf3;border-radius:12px;padding:16px 18px;display:grid;grid-template-columns:180px 1fr 75px;align-items:center;gap:18px}.topic-progress strong{font:700 11px Manrope;color:#38516d}.topic-progress .track{height:6px;background:#edf1f5;border-radius:10px}.topic-progress .track span{display:block;height:100%;background:#4a83ca;border-radius:10px}.topic-progress small{text-align:right;color:#8291a2;font-size:10px}.reset-warning{font-size:10px;color:#97a2af;margin:0 0 65px}.about-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:15px 0 25px}.about-card{background:#fff;border:1px solid #e6edf4;border-radius:14px;padding:20px}.about-icon{height:38px;min-width:38px;width:max-content;border-radius:10px;background:#edf4fd;color:#326bb2;padding:0 10px;display:grid;place-items:center;font:800 15px Manrope}.about-card h3{font:800 13px Manrope;color:#263e5b;margin:15px 0 6px}.about-card p{font-size:11px;color:#8190a2;line-height:1.65;margin:0}.about-note{background:#fff;border:1px solid #e5ecf3;border-radius:14px;padding:22px;margin-bottom:15px}.about-note>strong{font:800 12px Manrope;color:var(--navy)}.about-note p{font-size:11px;line-height:1.8;color:#718196}.source-row{background:#f0f5fb;border-radius:12px;padding:17px 20px;display:flex;align-items:center;justify-content:space-between;margin-bottom:65px}.source-row strong,.source-row span{display:block}.source-row strong{font:700 11px Manrope;color:#2f4b6d}.source-row span{font-size:10px;color:#8492a3;margin-top:5px}.source-row a{font-size:10px;font-weight:800;color:#326eb8;text-decoration:none}.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;padding:12px 18px;background:#122a49;color:#fff;border-radius:10px;font-size:11px;box-shadow:0 10px 30px #0d244433;transition:.2s;z-index:20}.toast.show{opacity:1;transform:translate(-50%,0)}.confirm-dialog{border:0;border-radius:18px;padding:0;width:min(430px,calc(100% - 30px));box-shadow:0 25px 80px #0c254855}.confirm-dialog::backdrop{background:#0c1d33a8;backdrop-filter:blur(3px)}.confirm-dialog form{padding:27px;text-align:center}.dialog-mark{width:36px;height:36px;border-radius:12px;background:#edf3fc;color:#356fb8;display:grid;place-items:center;margin:0 auto 12px;font-weight:800}.confirm-dialog h3{font:800 18px Manrope;color:var(--navy);margin:0 0 8px}.confirm-dialog p{font-size:11px;line-height:1.7;color:#7a899b}.dialog-actions{display:flex;justify-content:center;gap:8px;margin-top:20px}.dialog-actions .btn{min-height:40px;font-size:11px}
+@media(max-width:900px){.app-shell{padding:0 25px}.hero{grid-template-columns:1fr 1fr;gap:10px}.hero h1{font-size:48px}.hero-art{transform:scale(.92)}.stats-grid{gap:9px}.stat-card{padding:13px 12px}.test-layout{grid-template-columns:minmax(0,1fr) 220px}.question-panel{padding:25px}}
+@media(max-width:680px){.app-shell{padding:0 18px}.topbar{height:72px}.brand-copy small,.topbar-tag{display:none}.topnav{gap:18px}.nav-link{font-size:11px}.hero{display:block;padding:48px 0 28px}.hero h1{font-size:48px}.hero-lede{font-size:13px}.hero-art{height:330px;margin-top:12px;transform:scale(.88)}.stats-grid{grid-template-columns:repeat(2,1fr);margin-bottom:45px}.stat-card{min-height:80px}.section-heading{display:block}.section-aside{display:block;margin-top:8px}.topic-grid{grid-template-columns:1fr 1fr}.topic-card{padding:12px;gap:9px}.topic-symbol{width:33px;height:33px;flex-basis:33px}.topic-info strong{font-size:10px}.topic-info span{font-size:9px}.how-strip{align-items:flex-start;flex-wrap:wrap;padding:17px}.how-strip .text-link{margin-left:54px}.footer{gap:8px;align-items:flex-start;justify-content:center;flex-direction:column;padding:17px 0}.test-header{height:76px;grid-template-columns:1fr 1.2fr 1fr}.test-header-center strong{font-size:11px}.test-header-center .eyebrow{font-size:7px}.back-link{font-size:10px}.timer-pill{padding:8px 10px;font-size:11px}.test-layout{display:block;padding-top:19px}.question-panel{padding:21px 18px;min-height:0}.question-panel h2{font-size:20px}.test-sidebar{display:none}.question-footer{gap:8px}.question-footer>span{font-size:9px}.question-footer .btn{padding:0 13px}.results-wrap{margin:45px auto 65px}.results-wrap h1{font-size:30px}.score-card{gap:15px;padding:18px}.score-main strong{font-size:30px}.score-detail strong{font-size:15px}.page-heading{padding:43px 0 23px}.page-heading h1{font-size:35px}.progress-overview{gap:8px}.progress-tile{padding:14px}.progress-tile strong{font-size:22px}.progress-tile span{font-size:9px}.topic-progress{grid-template-columns:1fr 65px;gap:8px}.topic-progress .track{grid-column:1/2;grid-row:2}.topic-progress small{grid-column:2;grid-row:1/3}.progress-heading{display:flex;align-items:end}.progress-heading .btn{font-size:9px}.about-grid{grid-template-columns:1fr}.source-row{gap:10px}.source-row a{white-space:nowrap}}
+@media(max-width:400px){.topnav{gap:11px}.nav-link{font-size:10px}.hero h1{font-size:43px}.hero-art{margin-left:-20px;margin-right:-20px;transform:scale(.82)}.topic-grid{grid-template-columns:1fr}.results-actions{flex-direction:column}.results-actions .btn{width:100%}}
+
+  </style>
+
 </head>
-<body><div class="loading"><div class="spinner"></div><strong>Loading your practice test…</strong></div>
-<script>
-(async()=>{
-  try {
-    if(!('DecompressionStream' in window)) throw new Error('This browser does not support compressed pages. Please use a recent version of Chrome, Edge, Firefox or Safari.');
-    const encoded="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";
-    const binary=atob(encoded);
-    const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
-    const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
-    const page=await new Response(stream).text();
-    document.open(); document.write(page); document.close();
-  } catch(error) {
-    document.querySelector('.loading').innerHTML='<strong>Unable to load the practice test.</strong><p></p>';
-    document.querySelector('.loading p').textContent=error.message;
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="Life in UK Test home">
+        <span class="brand-mark">L<span>UK</span></span>
+        <span class="brand-copy"><strong>Life in UK Test</strong><small>Practice with confidence</small></span>
+      </a>
+      <nav class="topnav" aria-label="Main navigation">
+        <a href="#home" class="nav-link active" data-nav="home">Home</a>
+        <a href="#progress" class="nav-link" data-nav="progress">My progress</a>
+        <a href="#about" class="nav-link" data-nav="about">About the test</a>
+      </nav>
+      <div class="topbar-tag"><span class="live-dot"></span> Free practice</div>
+    </header>
+
+    <main>
+      <section id="home-view" class="view active">
+        <section class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-line"></span> YOUR UK KNOWLEDGE, ONE QUESTION AT A TIME</div>
+            <h1>Feel ready for<br><em>Life in the UK.</em></h1>
+            <p class="hero-lede">Build your confidence with fresh practice questions, realistic timed tests and clear explanations. Your answered questions are remembered, so you can keep moving forward.</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" id="start-test">Start a random test <span aria-hidden="true">→</span></button>
+              <button class="btn btn-quiet" id="browse-topics">Explore topics</button>
+            </div>
+            <div class="hero-note"><span class="check-icon">✓</span> No account needed. Your progress is saved on this device.</div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+            <div class="art-card art-card-main">
+              <div class="art-card-top"><span class="mini-label">PRACTICE SESSION</span><span class="mini-chip">24 Qs</span></div>
+              <div class="art-progress"><span></span></div>
+              <div class="art-question">Which document limited the power of the monarch in 1215?</div>
+              <div class="art-option"><i>A</i> The Bill of Rights</div>
+              <div class="art-option chosen"><i>B</i> Magna Carta <b>✓</b></div>
+              <div class="art-option"><i>C</i> The Domesday Book</div>
+              <div class="art-foot"><span>Question 08 of 24</span><span class="art-timer">◷ 32:14</span></div>
+            </div>
+            <div class="floating-stat stat-top"><span class="stat-icon">✦</span><span><strong>Fresh questions</strong><small>Every new round</small></span></div>
+            <div class="floating-stat stat-bottom"><span class="stat-icon stat-green">✓</span><span><strong>Progress saved</strong><small>Pick up where you left off</small></span></div>
+            <div class="art-spark spark-one">✳</div><div class="art-spark spark-two">✦</div>
+          </div>
+        </section>
+
+        <section class="stats-grid" aria-label="Your question progress">
+          <article class="stat-card"><div class="stat-card-icon blue">▤</div><div><strong id="stat-total">—</strong><span>Questions in bank</span></div></article>
+          <article class="stat-card"><div class="stat-card-icon mint">✓</div><div><strong id="stat-answered">0</strong><span>Questions answered</span></div></article>
+          <article class="stat-card"><div class="stat-card-icon gold">◷</div><div><strong id="stat-remaining">—</strong><span>Fresh questions left</span></div></article>
+          <article class="stat-card"><div class="stat-card-icon violet">★</div><div><strong id="stat-best">—</strong><span>Best test score</span></div></article>
+        </section>
+
+        <section class="section-block" id="topics-section">
+          <div class="section-heading"><div><div class="eyebrow">STUDY YOUR WAY</div><h2>Choose a topic to practise</h2></div><span class="section-aside">Questions you answer are added to your completed list.</span></div>
+          <div class="topic-grid" id="topic-grid"></div>
+        </section>
+
+        <section class="how-strip">
+          <div class="how-icon">◎</div>
+          <div><strong>Designed around the real test format</strong><p>24 multiple-choice questions · 45 minutes · 18 correct answers to reach 75%.</p></div>
+          <a href="#about" class="text-link">How it works <span>→</span></a>
+        </section>
+      </section>
+
+      <section id="test-view" class="view">
+        <div class="test-header">
+          <button class="back-link" id="leave-test">← Back to home</button>
+          <div class="test-header-center"><span class="eyebrow">RANDOM PRACTICE TEST</span><strong id="test-title">Your practice test</strong></div>
+          <div class="timer-pill"><span class="timer-dot"></span><span id="timer">45:00</span></div>
+        </div>
+        <div class="test-layout">
+          <section class="question-panel">
+            <div class="question-meta"><span id="question-number">QUESTION 1 OF 24</span><span class="topic-pill" id="question-topic">History</span></div>
+            <div class="question-progress"><span id="question-progress-fill"></span></div>
+            <h2 id="question-text">Loading question…</h2>
+            <p class="question-hint">Choose one answer, then select <strong>Save answer</strong> to continue.</p>
+            <div class="answer-list" id="answer-list"></div>
+            <div class="question-footer"><span id="answered-in-test">0 answered in this test</span><button class="btn btn-primary" id="save-answer" disabled>Save answer <span>→</span></button></div>
+          </section>
+          <aside class="test-sidebar">
+            <div class="sidebar-card"><span class="sidebar-label">TEST PROGRESS</span><div class="side-number"><strong id="side-count">1</strong><span>/ <span id="side-total">24</span></span></div><div class="side-progress"><span id="side-progress-fill"></span></div><p id="side-progress-text">Keep going — you’ve got this.</p></div>
+            <div class="sidebar-card exam-card"><div class="exam-card-icon">◷</div><strong>45 minutes</strong><p>That’s the time allowed in the official test. The timer starts when you begin.</p></div>
+            <div class="sidebar-small"><span class="shield-icon">✓</span><span>Your answers are saved automatically on this device.</span></div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="results-view" class="view">
+        <div class="results-wrap">
+          <div class="results-icon" id="results-icon">✓</div>
+          <div class="eyebrow">TEST COMPLETE</div>
+          <h1 id="results-title">Well done for finishing.</h1>
+          <p id="results-summary" class="results-summary">Here is how you did.</p>
+          <div class="score-card"><div class="score-main"><strong id="score-percent">0%</strong><span>your score</span></div><div class="score-divider"></div><div class="score-detail"><strong id="score-fraction">0 / 24</strong><span>correct answers</span></div><div class="score-detail"><strong id="score-pass">Not yet</strong><span>75% target</span></div></div>
+          <div class="results-actions"><button class="btn btn-primary" id="new-test">Start next random test <span>→</span></button><button class="btn btn-quiet" id="review-answers">Review answers</button></div>
+          <div class="review-list" id="review-list" hidden></div>
+        </div>
+      </section>
+
+      <section id="progress-view" class="view">
+        <div class="page-heading"><div class="eyebrow">YOUR LEARNING JOURNEY</div><h1>My progress</h1><p>Every answer you save is remembered here. A question will not appear in a future test again until the question bank starts a new cycle.</p></div>
+        <div class="progress-overview" id="progress-overview"></div>
+        <div class="section-heading progress-heading"><div><div class="eyebrow">QUESTION BANK</div><h2>Completed by topic</h2></div><button class="btn btn-outline btn-small" id="reset-progress">Reset my progress</button></div>
+        <div id="topic-progress-list" class="topic-progress-list"></div>
+        <p class="reset-warning">Resetting clears saved answers and test history on this device.</p>
+      </section>
+
+      <section id="about-view" class="view">
+        <div class="page-heading"><div class="eyebrow">KNOW WHAT TO EXPECT</div><h1>About the Life in the UK test</h1><p>This practice site helps you revise using original study questions based on public information and the themes covered by the official handbook.</p></div>
+        <div class="about-grid">
+          <article class="about-card"><span class="about-icon">24</span><h3>24 questions</h3><p>The official test has 24 multiple-choice questions.</p></article>
+          <article class="about-card"><span class="about-icon">45′</span><h3>45 minutes</h3><p>You have 45 minutes to complete the official test.</p></article>
+          <article class="about-card"><span class="about-icon">75%</span><h3>Pass mark</h3><p>You need at least 18 correct answers out of 24.</p></article>
+        </div>
+        <div class="about-note"><strong>Important</strong><p>This is an independent practice tool, not an official government test and not a source of official test questions. The practice bank is original and can be expanded over time. The real test is based on the current official <em>Life in the United Kingdom: A Guide for New Residents</em> handbook, so use that handbook as your main study source.</p><a class="text-link" href="https://www.gov.uk/life-in-the-uk-test" target="_blank" rel="noopener">Official GOV.UK test information ↗</a></div>
+        <div class="source-row"><div><strong>Official preparation information</strong><span>GOV.UK — Life in the UK Test</span></div><a href="https://www.gov.uk/life-in-the-uk-test" target="_blank" rel="noopener">Open GOV.UK ↗</a></div>
+      </section>
+    </main>
+
+    <footer class="footer"><span>Life in UK Test <span class="footer-dot">·</span> Independent practice resource</span><span>Made for learning. Always check the current official handbook.</span></footer>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <dialog id="leave-dialog" class="confirm-dialog"><form method="dialog"><div class="dialog-mark">?</div><h3>Leave this test?</h3><p>Your saved answers and timer will be kept. You can continue this test from the home page.</p><div class="dialog-actions"><button class="btn btn-quiet" value="cancel">Stay here</button><button class="btn btn-primary" value="leave">Leave test</button></div></form></dialog>
+  <script>
+/* Original practice questions. Add new objects to this array to grow the question bank. */
+window.LIFE_UK_QUESTIONS = [
+  // UK nations and places
+  {id:"geo-001",topic:"UK nations & places",q:"Which four countries make up the United Kingdom?",a:["England, Scotland, Wales and Northern Ireland","England, Scotland, Wales and the Republic of Ireland","England, Wales, Cornwall and Scotland","Great Britain, Ireland, Jersey and Guernsey"],c:0,e:"The United Kingdom is made up of England, Scotland, Wales and Northern Ireland."},
+  {id:"geo-002",topic:"UK nations & places",q:"What is the capital city of Scotland?",a:["Aberdeen","Glasgow","Edinburgh","Inverness"],c:2,e:"Edinburgh is Scotland's capital. Glasgow is its largest city."},
+  {id:"geo-003",topic:"UK nations & places",q:"What is the capital city of Wales?",a:["Swansea","Cardiff","Newport","Bangor"],c:1,e:"Cardiff is the capital city of Wales."},
+  {id:"geo-004",topic:"UK nations & places",q:"What is the capital city of Northern Ireland?",a:["Derry/Londonderry","Armagh","Belfast","Lisburn"],c:2,e:"Belfast is the capital city of Northern Ireland."},
+  {id:"geo-005",topic:"UK nations & places",q:"Which is the capital city of England?",a:["Manchester","Birmingham","York","London"],c:3,e:"London is the capital city of England and the United Kingdom."},
+  {id:"geo-006",topic:"UK nations & places",q:"Which is the highest mountain in the United Kingdom?",a:["Scafell Pike","Ben Nevis","Snowdon/Yr Wyddfa","Slieve Donard"],c:1,e:"Ben Nevis, in Scotland, is the highest mountain in the UK."},
+  {id:"geo-007",topic:"UK nations & places",q:"In which part of the UK is Ben Nevis?",a:["Wales","Northern Ireland","Scotland","England"],c:2,e:"Ben Nevis is in the Scottish Highlands, near Fort William."},
+  {id:"geo-008",topic:"UK nations & places",q:"Which sea lies to the east of England?",a:["Irish Sea","North Sea","Celtic Sea","Atlantic Ocean"],c:1,e:"The North Sea lies to the east of Great Britain."},
+  {id:"geo-009",topic:"UK nations & places",q:"Which body of water separates Great Britain from Ireland?",a:["English Channel","North Sea","Irish Sea","Bristol Channel"],c:2,e:"The Irish Sea lies between Great Britain and Ireland."},
+  {id:"geo-010",topic:"UK nations & places",q:"Which river flows through London?",a:["River Severn","River Thames","River Mersey","River Tyne"],c:1,e:"The River Thames flows through London and passes many well-known landmarks."},
+  {id:"geo-011",topic:"UK nations & places",q:"Which is the largest country in the United Kingdom by area?",a:["Wales","Northern Ireland","Scotland","England"],c:3,e:"England is the largest of the four UK countries by land area."},
+  {id:"geo-012",topic:"UK nations & places",q:"What is the name of the traditional flag of the United Kingdom?",a:["The Red Dragon","The Union Flag","The Saltire","The Cross of St David"],c:1,e:"The Union Flag, often called the Union Jack, is the flag of the United Kingdom."},
+  {id:"geo-013",topic:"UK nations & places",q:"What is the national symbol shown on the Welsh flag?",a:["A red dragon","A golden harp","A thistle","A white rose"],c:0,e:"The Welsh flag features a red dragon on a white and green background."},
+  {id:"geo-014",topic:"UK nations & places",q:"Which flower is traditionally associated with Scotland?",a:["Rose","Daffodil","Thistle","Shamrock"],c:2,e:"The thistle is a traditional national symbol of Scotland."},
+  {id:"geo-015",topic:"UK nations & places",q:"Which flower is commonly associated with England?",a:["Red rose","Thistle","Daffodil","Flax"],c:0,e:"The red rose is a traditional symbol of England."},
+  {id:"geo-016",topic:"UK nations & places",q:"Which flower is commonly associated with Wales?",a:["Shamrock","Daffodil","Thistle","Heather"],c:1,e:"The daffodil is one of the best-known symbols associated with Wales."},
+  {id:"geo-017",topic:"UK nations & places",q:"Which island group lies off the north coast of Scotland?",a:["Isle of Wight","Shetland Islands","Isles of Scilly","Channel Islands"],c:1,e:"The Shetland Islands lie to the north-east of mainland Scotland."},
+  {id:"geo-018",topic:"UK nations & places",q:"Where is the Lake District National Park?",a:["North-west England","South Wales","Eastern Scotland","Northern Ireland"],c:0,e:"The Lake District is in Cumbria in north-west England."},
+  {id:"geo-019",topic:"UK nations & places",q:"Which city is often called the birthplace of the Industrial Revolution?",a:["Bath","Manchester","Oxford","Canterbury"],c:1,e:"Manchester and the surrounding region became major centres of the Industrial Revolution."},
+  {id:"geo-020",topic:"UK nations & places",q:"Which country in the UK has the capital city of Cardiff?",a:["England","Scotland","Wales","Northern Ireland"],c:2,e:"Cardiff is the capital of Wales."},
+
+  // Government and law
+  {id:"gov-001",topic:"Government & law",q:"What are the two Houses of the UK Parliament?",a:["The Commons and the Lords","The Senate and the Assembly","The Cabinet and the Council","The Commons and the Cabinet"],c:0,e:"The UK Parliament has the House of Commons and the House of Lords, alongside the monarch's constitutional role."},
+  {id:"gov-002",topic:"Government & law",q:"Which House of Parliament is made up of elected Members of Parliament (MPs)?",a:["House of Lords","House of Commons","Privy Council","Supreme Court"],c:1,e:"Members of Parliament are elected to the House of Commons."},
+  {id:"gov-003",topic:"Government & law",q:"What is the main role of the Prime Minister?",a:["To lead the UK government","To lead the Supreme Court","To appoint every local councillor","To command the police in each town"],c:0,e:"The Prime Minister leads the UK government and chairs the Cabinet."},
+  {id:"gov-004",topic:"Government & law",q:"Where does the UK Parliament meet?",a:["Buckingham Palace","Holyrood Palace","The Palace of Westminster","Windsor Castle"],c:2,e:"The Houses of Parliament meet at the Palace of Westminster in London."},
+  {id:"gov-005",topic:"Government & law",q:"How often must a UK general election normally take place at most?",a:["Every three years","Every five years","Every seven years","Every ten years"],c:1,e:"A UK Parliament normally lasts no more than five years, although an election can happen earlier."},
+  {id:"gov-006",topic:"Government & law",q:"At what age can people vote in UK Parliamentary general elections?",a:["16","17","18","21"],c:2,e:"The voting age for UK Parliamentary general elections is 18."},
+  {id:"gov-007",topic:"Government & law",q:"What is the name for the area represented by an MP?",a:["A borough court","A constituency","A county council","A ward office"],c:1,e:"An MP represents a constituency in the House of Commons."},
+  {id:"gov-008",topic:"Government & law",q:"What is the main purpose of a secret ballot?",a:["To let people vote more than once","To keep each person's vote private","To allow the government to change votes","To publish every voter's choice"],c:1,e:"A secret ballot protects the privacy of each person's vote."},
+  {id:"gov-009",topic:"Government & law",q:"What is the Cabinet?",a:["A group of senior government ministers","A committee of judges","The elected members of the House of Lords","A group of local mayors"],c:0,e:"The Cabinet is made up of the Prime Minister and senior ministers who lead government departments."},
+  {id:"gov-010",topic:"Government & law",q:"Which institution is responsible for interpreting and applying the law in court cases?",a:["The courts","The Cabinet Office","The Bank of England","The Electoral Commission"],c:0,e:"Courts hear cases and apply the law. They are independent of the government."},
+  {id:"gov-011",topic:"Government & law",q:"What is the highest court in the UK?",a:["Crown Court","High Court","UK Supreme Court","Magistrates' Court"],c:2,e:"The UK Supreme Court is the final court of appeal for most civil cases and for criminal cases from England, Wales and Northern Ireland."},
+  {id:"gov-012",topic:"Government & law",q:"What is the role of a jury in a criminal trial?",a:["To write new laws","To decide the facts and reach a verdict","To choose the judge","To set government policy"],c:1,e:"A jury considers the evidence and decides whether the defendant is guilty or not guilty."},
+  {id:"gov-013",topic:"Government & law",q:"Which principle means that everyone, including the government, must obey the law?",a:["Rule of law","Royal prerogative","Cabinet secrecy","Collective responsibility"],c:0,e:"The rule of law means that everyone is subject to the law and it should be applied fairly."},
+  {id:"gov-014",topic:"Government & law",q:"Which level of government is mainly responsible for services such as local rubbish collection?",a:["The United Nations","Local councils","The Supreme Court","The monarchy"],c:1,e:"Local councils provide many local services, including waste collection and local planning."},
+  {id:"gov-015",topic:"Government & law",q:"Which UK country has its own Parliament in Edinburgh?",a:["Wales","Scotland","Northern Ireland","England"],c:1,e:"Scotland has a devolved Parliament at Holyrood in Edinburgh."},
+  {id:"gov-016",topic:"Government & law",q:"Where does the Welsh Parliament (Senedd) meet?",a:["Cardiff","Swansea","Newport","Wrexham"],c:0,e:"The Senedd is in Cardiff, the capital of Wales."},
+  {id:"gov-017",topic:"Government & law",q:"What is the name of Northern Ireland's devolved legislature?",a:["The Senedd","The Scottish Parliament","The Northern Ireland Assembly","The Greater London Authority"],c:2,e:"Northern Ireland's devolved legislature is the Northern Ireland Assembly at Stormont."},
+  {id:"gov-018",topic:"Government & law",q:"What is the purpose of the police?",a:["To make laws in Parliament","To help prevent and investigate crime and keep the public safe","To decide court verdicts","To collect income tax"],c:1,e:"The police help prevent and investigate crime, protect people and maintain public safety."},
+  {id:"gov-019",topic:"Government & law",q:"Which number can be used to contact emergency services in the UK?",a:["101 only","111 only","999 or 112","911 only"],c:2,e:"999 and 112 are the UK emergency numbers for police, fire, ambulance and coastguard services."},
+  {id:"gov-020",topic:"Government & law",q:"What is one important responsibility of people living in the UK?",a:["Obeying the law","Voting in every election","Joining a political party","Owning a home"],c:0,e:"Everyone living in the UK is expected to obey the law."},
+
+  // History
+  {id:"his-001",topic:"British history",q:"Which prehistoric monument in Wiltshire is famous for its large standing stones?",a:["Hadrian's Wall","Stonehenge","The White Tower","The Angel of the North"],c:1,e:"Stonehenge is a prehistoric stone monument in Wiltshire."},
+  {id:"his-002",topic:"British history",q:"In which year did the Roman conquest of Britain begin?",a:["AD 43","AD 1066","AD 1215","AD 410"],c:0,e:"The Roman invasion under Emperor Claudius began in AD 43."},
+  {id:"his-003",topic:"British history",q:"Which Roman emperor is associated with the wall built across northern England?",a:["Augustus","Nero","Hadrian","Constantine"],c:2,e:"Hadrian's Wall was built in the second century under Emperor Hadrian."},
+  {id:"his-004",topic:"British history",q:"Which group settled in parts of Britain after the Romans left?",a:["The Anglo-Saxons","The Normans","The Tudors","The Stuarts"],c:0,e:"Angles, Saxons and Jutes settled in parts of Britain from the fifth century onwards."},
+  {id:"his-005",topic:"British history",q:"Which people carried out raids and settlements in Britain from the late eighth century?",a:["The Vikings","The Romans","The Normans","The Victorians"],c:0,e:"Viking raids began in Britain in the late eighth century, followed by settlement in some areas."},
+  {id:"his-006",topic:"British history",q:"In which year was the Battle of Hastings fought?",a:["1016","1066","1215","1485"],c:1,e:"The Battle of Hastings took place in 1066, when William, Duke of Normandy, defeated King Harold II."},
+  {id:"his-007",topic:"British history",q:"Who became king after winning the Battle of Hastings?",a:["Henry VIII","William the Conqueror","Alfred the Great","Richard III"],c:1,e:"William of Normandy became King William I, known as William the Conqueror."},
+  {id:"his-008",topic:"British history",q:"What was the Domesday Book?",a:["A record of land and property in England","A book of medieval laws from Scotland","A list of kings of Wales","A record of Roman roads"],c:0,e:"The Domesday Book, ordered by William I and completed in 1086, recorded land, property and resources."},
+  {id:"his-009",topic:"British history",q:"In which year was Magna Carta agreed?",a:["1066","1215","1348","1534"],c:1,e:"Magna Carta was sealed by King John in 1215. It became an important symbol of limits on royal power."},
+  {id:"his-010",topic:"British history",q:"Which disease caused the Black Death in medieval Europe?",a:["Influenza","Bubonic plague","Smallpox","Cholera"],c:1,e:"The Black Death was a devastating outbreak of plague that reached England in 1348."},
+  {id:"his-011",topic:"British history",q:"Which royal house won the Battle of Bosworth in 1485?",a:["York","Lancaster","Tudor","Stuart"],c:2,e:"Henry Tudor defeated Richard III at Bosworth in 1485 and became Henry VII."},
+  {id:"his-012",topic:"British history",q:"Which English king broke with the Church of Rome and established royal authority over the Church of England?",a:["Henry VII","Henry VIII","James I","Charles II"],c:1,e:"Henry VIII broke with Rome during the 1530s and made the monarch head of the Church of England."},
+  {id:"his-013",topic:"British history",q:"Who was the English monarch when the Spanish Armada was defeated in 1588?",a:["Mary I","Elizabeth I","Victoria","Anne"],c:1,e:"Elizabeth I was queen when the Spanish Armada attempted to invade England in 1588."},
+  {id:"his-014",topic:"British history",q:"What was the Spanish Armada?",a:["A Spanish fleet sent to invade England","A Scottish army in France","A trade agreement with Spain","A group of English explorers"],c:0,e:"The Spanish Armada was a large fleet sent by Philip II of Spain in 1588."},
+  {id:"his-015",topic:"British history",q:"Which conflict took place in England between supporters of the king and Parliament in the 1640s?",a:["The Crimean War","The English Civil War","The Seven Years' War","The Boer War"],c:1,e:"The English Civil War began in 1642 and was fought between Royalists and Parliamentarians."},
+  {id:"his-016",topic:"British history",q:"Which English king was executed in 1649?",a:["Charles I","Charles II","James II","George I"],c:0,e:"Charles I was executed in 1649 after the English Civil War."},
+  {id:"his-017",topic:"British history",q:"What happened in 1660 in England?",a:["The Roman invasion began","The monarchy was restored","Magna Carta was signed","The Great Fire of London began"],c:1,e:"The monarchy was restored in 1660, when Charles II returned to the throne."},
+  {id:"his-018",topic:"British history",q:"What is the name given to the change of monarch in 1688, when James II was replaced by William and Mary?",a:["The Reformation","The Glorious Revolution","The Restoration","The Industrial Revolution"],c:1,e:"The Glorious Revolution of 1688 brought William and Mary to the throne."},
+  {id:"his-019",topic:"British history",q:"Which document set out important limits on the monarch's powers in 1689?",a:["The Bill of Rights","The Domesday Book","The Act of Union","The Reform Act"],c:0,e:"The Bill of Rights 1689 confirmed the rights of Parliament and limits on the monarch."},
+  {id:"his-020",topic:"British history",q:"Which two countries joined in 1707 to form the Kingdom of Great Britain?",a:["England and Wales","England and Scotland","Scotland and Ireland","Wales and Ireland"],c:1,e:"The Acts of Union 1707 united the Kingdoms of England and Scotland as Great Britain."},
+  {id:"his-021",topic:"British history",q:"In which century did the Industrial Revolution begin in Britain?",a:["15th century","16th century","18th century","20th century"],c:2,e:"The Industrial Revolution began in Britain in the eighteenth century and transformed industry and society."},
+  {id:"his-022",topic:"British history",q:"Which engineer is strongly associated with the development of the steam engine during the Industrial Revolution?",a:["James Watt","Isaac Newton","Alexander Fleming","Tim Berners-Lee"],c:0,e:"James Watt made major improvements to the steam engine in the eighteenth century."},
+  {id:"his-023",topic:"British history",q:"Which act abolished the British slave trade in 1807?",a:["The Reform Act","The Slave Trade Act","The Bill of Rights","The Act of Union"],c:1,e:"The Slave Trade Act 1807 abolished the slave trade in the British Empire, although slavery itself continued for a time."},
+  {id:"his-024",topic:"British history",q:"In which year was slavery abolished in most of the British Empire?",a:["1707","1807","1833","1918"],c:2,e:"The Slavery Abolition Act 1833 provided for the abolition of slavery across most of the British Empire."},
+  {id:"his-025",topic:"British history",q:"Which monarch's reign gave its name to the Victorian era?",a:["Elizabeth I","Queen Victoria","Queen Anne","Queen Mary II"],c:1,e:"The Victorian era is named after Queen Victoria, who reigned from 1837 to 1901."},
+  {id:"his-026",topic:"British history",q:"When did the First World War take place?",a:["1901–1905","1914–1918","1929–1933","1939–1945"],c:1,e:"The First World War lasted from 1914 to 1918."},
+  {id:"his-027",topic:"British history",q:"When did the Second World War take place?",a:["1914–1918","1920–1924","1939–1945","1948–1952"],c:2,e:"The Second World War lasted from 1939 to 1945."},
+  {id:"his-028",topic:"British history",q:"What does VE Day commemorate?",a:["The end of the First World War","Victory in Europe at the end of the Second World War","The start of the Blitz","The founding of the United Nations"],c:1,e:"VE Day marks the end of the Second World War in Europe; it is commemorated on 8 May."},
+  {id:"his-029",topic:"British history",q:"In which year was the National Health Service (NHS) established?",a:["1918","1939","1948","1965"],c:2,e:"The NHS was launched in 1948, providing healthcare based on need rather than ability to pay."},
+  {id:"his-030",topic:"British history",q:"Which important change happened in 1998 through the Good Friday Agreement?",a:["The creation of the UK","A political agreement supporting peace in Northern Ireland","The abolition of Parliament","The beginning of the First World War"],c:1,e:"The 1998 Good Friday Agreement established a framework for power-sharing and helped support peace in Northern Ireland."},
+
+  // Culture and traditions
+  {id:"cul-001",topic:"Culture & traditions",q:"Who wrote the plays Romeo and Juliet and Hamlet?",a:["Charles Dickens","William Shakespeare","Jane Austen","Robert Burns"],c:1,e:"William Shakespeare was an English playwright and poet, born in Stratford-upon-Avon."},
+  {id:"cul-002",topic:"Culture & traditions",q:"Which author wrote Pride and Prejudice?",a:["Jane Austen","Mary Shelley","Agatha Christie","Virginia Woolf"],c:0,e:"Jane Austen wrote Pride and Prejudice, published in 1813."},
+  {id:"cul-003",topic:"Culture & traditions",q:"Who wrote Oliver Twist and A Christmas Carol?",a:["Thomas Hardy","Charles Dickens","George Orwell","J.R.R. Tolkien"],c:1,e:"Charles Dickens wrote both Oliver Twist and A Christmas Carol."},
+  {id:"cul-004",topic:"Culture & traditions",q:"Which Scottish poet is celebrated on Burns Night?",a:["Walter Scott","Robert Burns","Robert Louis Stevenson","John Barbour"],c:1,e:"Robert Burns, Scotland's national poet, is celebrated on Burns Night on 25 January."},
+  {id:"cul-005",topic:"Culture & traditions",q:"On what date is St David's Day celebrated in Wales?",a:["1 March","17 March","23 April","30 November"],c:0,e:"St David's Day, the national day of Wales, is celebrated on 1 March."},
+  {id:"cul-006",topic:"Culture & traditions",q:"On what date is St George's Day celebrated in England?",a:["1 March","17 March","23 April","30 November"],c:2,e:"St George's Day is celebrated on 23 April."},
+  {id:"cul-007",topic:"Culture & traditions",q:"On what date is St Andrew's Day celebrated in Scotland?",a:["1 March","23 April","30 November","25 January"],c:2,e:"St Andrew's Day, Scotland's national day, is celebrated on 30 November."},
+  {id:"cul-008",topic:"Culture & traditions",q:"Which saint's day is celebrated in Northern Ireland on 17 March?",a:["St David's Day","St Patrick's Day","St George's Day","St Andrew's Day"],c:1,e:"St Patrick's Day is celebrated on 17 March and is associated with Ireland."},
+  {id:"cul-009",topic:"Culture & traditions",q:"Which annual event is traditionally held on 5 November in Britain?",a:["Burns Night","Bonfire Night","Remembrance Sunday","May Day"],c:1,e:"Bonfire Night, also called Guy Fawkes Night, is marked on 5 November."},
+  {id:"cul-010",topic:"Culture & traditions",q:"What is commemorated on Remembrance Day, 11 November?",a:["The end of the Second World War","Those who died in wars and conflicts","The signing of Magna Carta","The start of the NHS"],c:1,e:"Remembrance Day honours members of the armed forces and others who died in wars and conflicts."},
+  {id:"cul-011",topic:"Culture & traditions",q:"Which flower is traditionally worn as a symbol of remembrance in November?",a:["Daffodil","Poppy","Thistle","Bluebell"],c:1,e:"The red poppy is widely worn in the UK as a symbol of remembrance."},
+  {id:"cul-012",topic:"Culture & traditions",q:"Which sport is associated with the annual Wimbledon Championships?",a:["Cricket","Rugby","Tennis","Golf"],c:2,e:"The Wimbledon Championships are a major tennis tournament held in London."},
+  {id:"cul-013",topic:"Culture & traditions",q:"Which sport is traditionally associated with Scotland and the Old Course at St Andrews?",a:["Golf","Basketball","Ice hockey","Baseball"],c:0,e:"Golf has a long history in Scotland, and St Andrews is one of its best-known historic courses."},
+  {id:"cul-014",topic:"Culture & traditions",q:"Which sport is played in the competition known as the Ashes?",a:["Rugby union","Cricket","Tennis","Football"],c:1,e:"The Ashes is a famous Test cricket series between England and Australia."},
+  {id:"cul-015",topic:"Culture & traditions",q:"What is the traditional date of Christmas Day in the UK?",a:["24 December","25 December","26 December","1 January"],c:1,e:"Christmas Day is celebrated on 25 December."},
+  {id:"cul-016",topic:"Culture & traditions",q:"Which major Christian festival celebrates the resurrection of Jesus Christ?",a:["Advent","Easter","Lent","Christmas"],c:1,e:"Easter celebrates the resurrection of Jesus Christ. Its date changes each year."},
+  {id:"cul-017",topic:"Culture & traditions",q:"Which celebration marks the beginning of a new calendar year?",a:["May Day","New Year's Day","Harvest Festival","Bonfire Night"],c:1,e:"New Year's Day is on 1 January."},
+  {id:"cul-018",topic:"Culture & traditions",q:"Which famous music festival takes place at the Royal Albert Hall each year?",a:["The Proms","Glastonbury","Edinburgh Fringe","The Last Night of Summer"],c:0,e:"The BBC Proms is a major annual classical music festival, with concerts at venues including the Royal Albert Hall."},
+  {id:"cul-019",topic:"Culture & traditions",q:"Which city is especially well known for its annual Fringe arts festival?",a:["Bristol","Edinburgh","Leeds","Norwich"],c:1,e:"The Edinburgh Festival Fringe is one of the world's largest arts festivals."},
+  {id:"cul-020",topic:"Culture & traditions",q:"What is the name of the traditional Welsh language?",a:["Gaelic","Welsh","Cornish","Manx"],c:1,e:"Welsh is a living language spoken in Wales and has official status there."},
+
+  // Science and inventions
+  {id:"sci-001",topic:"Science & inventions",q:"Who discovered penicillin in 1928?",a:["Alexander Fleming","Isaac Newton","Michael Faraday","James Watt"],c:0,e:"Alexander Fleming discovered penicillin in 1928, an important breakthrough in medicine."},
+  {id:"sci-002",topic:"Science & inventions",q:"Which scientist developed the theory of gravity and the laws of motion?",a:["Charles Darwin","Isaac Newton","Francis Crick","Stephen Hawking"],c:1,e:"Isaac Newton formulated the laws of motion and universal gravitation."},
+  {id:"sci-003",topic:"Science & inventions",q:"Which scientist is famous for the theory of evolution by natural selection?",a:["Michael Faraday","Charles Darwin","Alexander Fleming","Tim Berners-Lee"],c:1,e:"Charles Darwin published On the Origin of Species in 1859, explaining evolution by natural selection."},
+  {id:"sci-004",topic:"Science & inventions",q:"Who is credited with inventing the World Wide Web?",a:["Alan Turing","Tim Berners-Lee","John Logie Baird","Alexander Graham Bell"],c:1,e:"Tim Berners-Lee invented the World Wide Web while working at CERN."},
+  {id:"sci-005",topic:"Science & inventions",q:"Which British mathematician helped break German codes at Bletchley Park during the Second World War?",a:["Alan Turing","James Watt","Edward Jenner","Francis Drake"],c:0,e:"Alan Turing made major contributions to codebreaking at Bletchley Park during the Second World War."},
+  {id:"sci-006",topic:"Science & inventions",q:"Which scientist is associated with the discovery of electromagnetic induction?",a:["Michael Faraday","Charles Darwin","Alexander Fleming","Isaac Newton"],c:0,e:"Michael Faraday's work on electromagnetic induction helped lay the foundations for electric motors and generators."},
+  {id:"sci-007",topic:"Science & inventions",q:"Which doctor developed an early successful vaccine against smallpox?",a:["Edward Jenner","Alexander Fleming","John Snow","Joseph Lister"],c:0,e:"Edward Jenner's smallpox vaccination work in the late eighteenth century helped establish vaccination."},
+  {id:"sci-008",topic:"Science & inventions",q:"Which Scottish inventor is associated with an early practical television system?",a:["John Logie Baird","James Watt","Alexander Fleming","John Harrison"],c:0,e:"John Logie Baird demonstrated an early working television system in the 1920s."},
+  {id:"sci-009",topic:"Science & inventions",q:"Which engineer designed many famous Victorian bridges and railway structures, including the Clifton Suspension Bridge?",a:["Isambard Kingdom Brunel","James Watt","George Stephenson","Charles Babbage"],c:0,e:"Isambard Kingdom Brunel was a leading Victorian engineer; the Clifton Suspension Bridge is associated with his design."},
+  {id:"sci-010",topic:"Science & inventions",q:"Which engineer is known for developing the Rocket locomotive?",a:["George Stephenson","Tim Berners-Lee","Michael Faraday","Alexander Fleming"],c:0,e:"George Stephenson was a railway engineer; his locomotive Rocket became famous in the 1829 Rainhill Trials."},
+  {id:"sci-011",topic:"Science & inventions",q:"Which British scientist made major contributions to the discovery of the structure of DNA through X-ray diffraction images?",a:["Rosalind Franklin","Jane Goodall","Mary Anning","Dorothy Hodgkin"],c:0,e:"Rosalind Franklin's X-ray diffraction work was important to understanding the structure of DNA."},
+  {id:"sci-012",topic:"Science & inventions",q:"Which scientist is known for work on the structure of DNA and later became a prominent public advocate for science?",a:["Francis Crick","James Watt","Robert Burns","John Logie Baird"],c:0,e:"Francis Crick, with James Watson and important work by Rosalind Franklin and others, contributed to the DNA structure discovery."},
+  {id:"sci-013",topic:"Science & inventions",q:"Which British astronomer is associated with the discovery of Uranus in 1781?",a:["William Herschel","Edmond Halley","Isaac Newton","Stephen Hawking"],c:0,e:"William Herschel discovered Uranus in 1781."},
+  {id:"sci-014",topic:"Science & inventions",q:"Which scientist is known for the prediction of a comet that returns approximately every 76 years?",a:["Edmond Halley","Charles Darwin","Michael Faraday","Francis Crick"],c:0,e:"Edmond Halley calculated the orbit of the comet now known as Halley's Comet."},
+  {id:"sci-015",topic:"Science & inventions",q:"Which British computer scientist is often called a pioneer of modern computing and worked on the Colossus codebreaking computer?",a:["Tommy Flowers","James Watt","Tim Berners-Lee","John Logie Baird"],c:0,e:"Tommy Flowers designed Colossus, an early electronic computer used at Bletchley Park."},
+  {id:"sci-016",topic:"Science & inventions",q:"Which British naturalist became known for research on chimpanzees in Tanzania?",a:["Jane Goodall","Mary Anning","Rosalind Franklin","Dorothy Hodgkin"],c:0,e:"Jane Goodall is internationally known for her long-term study of chimpanzees in Gombe, Tanzania."},
+  {id:"sci-017",topic:"Science & inventions",q:"Which British chemist won the Nobel Prize for discovering the structure of penicillin?",a:["Dorothy Hodgkin","Ada Lovelace","Jane Austen","Mary Seacole"],c:0,e:"Dorothy Hodgkin used X-ray crystallography to determine the structures of important molecules, including penicillin."},
+  {id:"sci-018",topic:"Science & inventions",q:"Which nineteenth-century mathematician is often described as an early computer programmer?",a:["Ada Lovelace","Florence Nightingale","Mary Shelley","Emmeline Pankhurst"],c:0,e:"Ada Lovelace wrote notes describing how Charles Babbage's proposed Analytical Engine could be programmed."},
+  {id:"sci-019",topic:"Science & inventions",q:"Which scientist developed important ideas about black holes and the universe while living with motor neurone disease?",a:["Stephen Hawking","Isaac Newton","Charles Darwin","Michael Faraday"],c:0,e:"Stephen Hawking was a theoretical physicist whose work transformed the study of black holes and cosmology."},
+  {id:"sci-020",topic:"Science & inventions",q:"Which British palaeontologist is known for important fossil discoveries on the Dorset coast?",a:["Mary Anning","Jane Goodall","Rosalind Franklin","Ada Lovelace"],c:0,e:"Mary Anning made major fossil discoveries near Lyme Regis and helped develop the science of palaeontology."},
+
+  // Everyday life and society
+  {id:"life-001",topic:"Everyday life & society",q:"What does the NHS stand for?",a:["National Housing Service","National Health Service","National Help Scheme","Northern Health Society"],c:1,e:"NHS stands for National Health Service."},
+  {id:"life-002",topic:"Everyday life & society",q:"How is NHS hospital treatment generally funded for people who are eligible to use it?",a:["Mainly through general taxation","Only through private insurance","Only through donations","By paying a fee for every appointment"],c:0,e:"The NHS is mainly funded through taxation and is generally free at the point of use for eligible services."},
+  {id:"life-003",topic:"Everyday life & society",q:"Which number should you call for a non-emergency police matter in England and Wales?",a:["999","101","111","112 only"],c:1,e:"101 is the non-emergency police number in England and Wales. Use 999 or 112 for emergencies."},
+  {id:"life-004",topic:"Everyday life & society",q:"Which NHS number can you call for urgent medical advice when it is not a life-threatening emergency in England?",a:["101","111","999","123"],c:1,e:"NHS 111 provides urgent medical help and advice when you need help quickly but it is not a life-threatening emergency."},
+  {id:"life-005",topic:"Everyday life & society",q:"On which side of the road do vehicles normally drive in the UK?",a:["Right-hand side","Left-hand side","Either side","In the centre"],c:1,e:"Vehicles normally drive on the left-hand side of the road in the UK."},
+  {id:"life-006",topic:"Everyday life & society",q:"What is National Insurance mainly used to help fund?",a:["Some state benefits and the NHS","Local football clubs","Private schools","The monarchy's household"],c:0,e:"National Insurance contributions help fund state benefits and contribute to public services such as the NHS."},
+  {id:"life-007",topic:"Everyday life & society",q:"Which organisation collects most taxes in the UK?",a:["HM Revenue and Customs (HMRC)","The Bank of England","The House of Lords","The NHS"],c:0,e:"HM Revenue and Customs (HMRC) is responsible for administering and collecting many UK taxes."},
+  {id:"life-008",topic:"Everyday life & society",q:"What should you do if you move home and are registered to vote?",a:["Update your address on the electoral register","Wait until the next election","Tell the nearest court only","Register with the fire service"],c:0,e:"You should update your details on the electoral register when you move so you can vote at the correct address."},
+  {id:"life-009",topic:"Everyday life & society",q:"What is the purpose of a GP (general practitioner) surgery?",a:["To provide primary medical care","To issue driving licences","To decide criminal cases","To collect council tax"],c:0,e:"GPs provide primary healthcare, assess symptoms and can refer patients to specialist services."},
+  {id:"life-010",topic:"Everyday life & society",q:"Which service should you contact to report a fire?",a:["The fire and rescue service","The Electoral Commission","The local library","The Passport Office"],c:0,e:"The fire and rescue service responds to fires and other emergencies. Call 999 or 112 in an emergency."},
+  {id:"life-011",topic:"Everyday life & society",q:"What is jury service?",a:["A legal duty to serve on a jury when selected","A voluntary job in a local council","A course for new drivers","A way to register to vote"],c:0,e:"People who are selected and eligible may be required to serve on a jury and help decide court cases."},
+  {id:"life-012",topic:"Everyday life & society",q:"What should you do with household rubbish that can be recycled?",a:["Put it in the appropriate recycling collection","Leave it on the pavement","Burn it in the garden","Put it in a river"],c:0,e:"Follow your local council's recycling guidance and use the correct recycling bins or collections."},
+  {id:"life-013",topic:"Everyday life & society",q:"Which document gives someone permission to drive a motor vehicle in the UK, if they meet the relevant requirements?",a:["A driving licence","A library card","A National Insurance number","A council tax bill"],c:0,e:"A valid driving licence is required to drive on public roads, along with meeting other legal requirements."},
+  {id:"life-014",topic:"Everyday life & society",q:"What is the usual minimum age for buying alcohol in the UK?",a:["16","17","18","21"],c:2,e:"The legal minimum age to buy alcohol in the UK is 18. There are limited exceptions for some supervised consumption rules."},
+  {id:"life-015",topic:"Everyday life & society",q:"Which statement about equality in the UK is correct?",a:["People should be treated fairly and discrimination is restricted by law","Only citizens are protected by equality law","Employers can refuse anyone for any reason","Public services do not need to treat people fairly"],c:0,e:"Equality law protects people from discrimination in areas such as work, education and public services."},
+  {id:"life-016",topic:"Everyday life & society",q:"What is a common purpose of a library run by a local council?",a:["Providing access to books, information and learning resources","Issuing passports","Collecting income tax","Managing criminal trials"],c:0,e:"Public libraries provide access to books, information, learning resources and often community activities."},
+  {id:"life-017",topic:"Everyday life & society",q:"What should you do if you witness an immediate danger to life?",a:["Call 999 or 112","Wait until the next working day","Post about it online first","Call 101 only"],c:0,e:"Call 999 or 112 when there is an immediate emergency or danger to life."},
+  {id:"life-018",topic:"Everyday life & society",q:"What is the main purpose of council tax?",a:["To help fund local services","To pay for national defence only","To fund private businesses","To pay MPs' salaries only"],c:0,e:"Council tax helps local authorities pay for local services such as waste collection, social care and street cleaning."},
+  {id:"life-019",topic:"Everyday life & society",q:"Which statement best describes volunteering?",a:["Giving time to help others or a community without pay","Working only for the government","Doing paid work for a private company","Attending a court hearing"],c:0,e:"Volunteering means giving time and effort to help people, organisations or communities, usually without payment."},
+  {id:"life-020",topic:"Everyday life & society",q:"What is the purpose of a bank account?",a:["To keep and manage money and make payments","To register a person to vote","To issue a passport","To provide a court verdict"],c:0,e:"A bank account lets people keep money, receive payments and make transactions."}
+
+  ,{id:"geo-021",topic:"UK nations & places",q:"Which river is strongly associated with Glasgow?",a:["River Clyde","River Thames","River Avon","River Trent"],c:0,e:"The River Clyde flows through Glasgow and was central to the city's shipbuilding history."}
+  ,{id:"geo-022",topic:"UK nations & places",q:"Which national park includes Snowdon/Yr Wyddfa?",a:["The Lake District","Eryri (Snowdonia)","The Peak District","The Broads"],c:1,e:"Eryri (Snowdonia) National Park in north-west Wales includes Snowdon/Yr Wyddfa, the highest mountain in Wales."}
+  ,{id:"gov-021",topic:"Government & law",q:"Which independent body regulates political party and election finance in the UK?",a:["The Electoral Commission","The Bank of England","The National Audit Office","The Supreme Court"],c:0,e:"The Electoral Commission oversees elections and regulates political finance in the UK."}
+  ,{id:"gov-022",topic:"Government & law",q:"What is the monarch's constitutional role in the UK?",a:["To act as head of state","To lead the opposition","To run local councils","To decide all court cases"],c:0,e:"The monarch is the UK's head of state and carries out constitutional and ceremonial duties."}
+  ,{id:"his-031",topic:"British history",q:"In which year did the Great Fire of London take place?",a:["1485","1605","1666","1707"],c:2,e:"The Great Fire of London began in September 1666 and destroyed a large area of the City of London."}
+  ,{id:"his-032",topic:"British history",q:"Which two kingdoms were united by the Acts of Union that took effect in 1801?",a:["England and Scotland","Great Britain and Ireland","Wales and Scotland","England and France"],c:1,e:"The Acts of Union 1800 took effect on 1 January 1801, forming the United Kingdom of Great Britain and Ireland."}
+  ,{id:"his-033",topic:"British history",q:"Which event is commonly used to mark the beginning of the English Reformation under Henry VIII?",a:["The Act of Supremacy in 1534","The Battle of Hastings","The Bill of Rights","The Glorious Revolution"],c:0,e:"The Act of Supremacy 1534 declared Henry VIII to be the Supreme Head of the Church of England."}
+  ,{id:"cul-021",topic:"Culture & traditions",q:"What is a traditional British pantomime?",a:["A family stage show, often performed around Christmas","A type of parliament debate","A formal military ceremony","A traditional harvest meal"],c:0,e:"Pantomime is a family-friendly theatrical entertainment often staged during the Christmas season."}
+  ,{id:"cul-022",topic:"Culture & traditions",q:"What is the main language spoken in most of England?",a:["Welsh","English","Scottish Gaelic","Irish"],c:1,e:"English is the main language spoken in most of England, though many other languages are also used."}
+  ,{id:"cul-023",topic:"Culture & traditions",q:"What is the name of the annual celebration of Scottish poetry and culture held on 25 January?",a:["Burns Night","St David's Day","Bonfire Night","May Day"],c:0,e:"Burns Night celebrates the life and work of Robert Burns on or around his birthday, 25 January."}
+  ,{id:"sci-021",topic:"Science & inventions",q:"Which British inventor and mathematician designed the Difference Engine and Analytical Engine?",a:["Charles Babbage","George Stephenson","James Watt","John Logie Baird"],c:0,e:"Charles Babbage designed the Difference Engine and Analytical Engine, important early mechanical computing designs."}
+  ,{id:"sci-022",topic:"Science & inventions",q:"Which British scientist is associated with the discovery of the neutron in 1932?",a:["James Chadwick","Ernest Rutherford","Michael Faraday","Francis Crick"],c:0,e:"James Chadwick discovered the neutron in 1932."}
+  ,{id:"life-021",topic:"Everyday life & society",q:"What is the purpose of a National Insurance number?",a:["To record a person's National Insurance contributions and tax-related identity","To act as a passport","To register a vehicle","To replace a driving licence"],c:0,e:"A National Insurance number helps HMRC and the government record tax and National Insurance contributions."}
+  ,{id:"life-022",topic:"Everyday life & society",q:"Which organisation can help people find information about their rights and public services?",a:["Citizens Advice","The Supreme Court only","The Bank of England","The House of Lords"],c:0,e:"Citizens Advice provides free, independent information and guidance on topics such as housing, benefits, work and debt."}
+];
+
+  </script>
+  <script>
+(() => {
+  'use strict';
+  const QUESTIONS = Array.isArray(window.LIFE_UK_QUESTIONS) ? window.LIFE_UK_QUESTIONS : [];
+  const STORAGE_KEY = 'life-in-uk-test-progress-v1';
+  const PASS_MARK = 18;
+  const TEST_MINUTES = 45;
+  const TOPICS = [
+    {name:'UK nations & places',icon:'⌖',tint:'#eaf2ff',color:'#3974bc',desc:'Countries, capitals and geography'},
+    {name:'Government & law',icon:'⚖',tint:'#eaf6f0',color:'#31815e',desc:'Parliament, voting and the law'},
+    {name:'British history',icon:'◷',tint:'#fbf2e4',color:'#a77c35',desc:'Key people, events and dates'},
+    {name:'Culture & traditions',icon:'✦',tint:'#f2effc',color:'#8068b5',desc:'Literature, festivals and sport'},
+    {name:'Science & inventions',icon:'⌘',tint:'#e8f5f8',color:'#38839a',desc:'Discoveries and inventors'},
+    {name:'Everyday life & society',icon:'♡',tint:'#fcefee',color:'#b26964',desc:'Public services and daily life'}
+  ];
+  const $ = id => document.getElementById(id);
+  const clone = value => JSON.parse(JSON.stringify(value));
+  const blankState = () => ({answeredIds:[],history:[],activeTest:null,cycles:0,bestScore:null});
+  let state = loadState();
+  let selectedAnswer = null;
+  let toastTimer = null;
+  let timerInterval = null;
+
+  function loadState() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+      if (!saved || !Array.isArray(saved.answeredIds)) return blankState();
+      return {...blankState(),...saved,history:Array.isArray(saved.history)?saved.history:[]};
+    } catch { return blankState(); }
   }
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+    catch { showToast('Your browser could not save progress. Check storage settings.'); }
+    renderStats();
+  }
+  function unseenQuestions(topic = null) {
+    const answered = new Set(state.answeredIds);
+    return QUESTIONS.filter(q => !answered.has(q.id) && (!topic || q.topic === topic));
+  }
+  function shuffle(list) {
+    const copy = list.slice();
+    for (let i=copy.length-1;i>0;i--) {
+      const j = Math.floor(Math.random() * (i+1));
+      [copy[i],copy[j]] = [copy[j],copy[i]];
+    }
+    return copy;
+  }
+  function makeTest(topic = null) {
+    let pool = unseenQuestions(topic);
+    if (pool.length === 0) {
+      if (topic) { showToast('You have answered every question in this topic. Choose another topic or reset your progress.'); return; }
+      if (!confirm('You have answered every question in the bank. Start a fresh cycle? Your previous test history will stay, but the questions will become available again.')) return;
+      state.answeredIds = [];
+      state.cycles += 1;
+      saveState();
+      pool = QUESTIONS.slice();
+    }
+    const selected = shuffle(pool).slice(0, Math.min(24, pool.length));
+    const startTime = Date.now();
+    state.activeTest = {
+      ids:selected.map(q=>q.id),
+      answers:{},
+      currentIndex:0,
+      startedAt:startTime,
+      deadline:startTime + TEST_MINUTES*60*1000,
+      topic:topic || null
+    };
+    saveState();
+    showView('test');
+    renderQuestion();
+    startTimer();
+  }
+  function getActiveQuestion() {
+    const test = state.activeTest;
+    if (!test) return null;
+    const id = test.ids[test.currentIndex];
+    return QUESTIONS.find(q=>q.id===id) || null;
+  }
+  function renderQuestion() {
+    const test = state.activeTest;
+    if (!test) { showView('home'); return; }
+    const q = getActiveQuestion();
+    if (!q) { finishTest(true); return; }
+    selectedAnswer = Object.prototype.hasOwnProperty.call(test.answers,q.id) ? test.answers[q.id] : null;
+    const total = test.ids.length;
+    const answered = Object.keys(test.answers).length;
+    $('test-title').textContent = test.topic ? `${test.topic} practice` : 'Your random practice test';
+    $('question-number').textContent = `QUESTION ${test.currentIndex+1} OF ${total}`;
+    $('question-topic').textContent = q.topic;
+    $('question-progress-fill').style.width = `${((test.currentIndex+1)/total)*100}%`;
+    $('question-text').textContent = q.q;
+    $('answered-in-test').textContent = `${answered} answered in this test`;
+    $('side-count').textContent = test.currentIndex+1;
+    $('side-total').textContent = total;
+    $('side-progress-fill').style.width = `${(answered/total)*100}%`;
+    $('side-progress-text').textContent = `${answered} of ${total} answers saved.`;
+    $('answer-list').innerHTML = '';
+    q.a.forEach((answer,index)=>{
+      const button = document.createElement('button');
+      button.type='button';
+      button.className='answer-option'+(selectedAnswer===index?' selected':'');
+      button.innerHTML = `<span class="choice-letter">${String.fromCharCode(65+index)}</span><span></span>`;
+      button.querySelector('span:last-child').textContent = answer;
+      button.setAttribute('aria-pressed',selectedAnswer===index?'true':'false');
+      button.addEventListener('click',()=>{
+        selectedAnswer=index;
+        [...$('answer-list').children].forEach((el,i)=>{
+          el.classList.toggle('selected',i===index);
+          el.setAttribute('aria-pressed',i===index?'true':'false');
+        });
+        $('save-answer').disabled=false;
+        $('save-answer').textContent='Save answer →';
+      });
+      $('answer-list').appendChild(button);
+    });
+    $('save-answer').disabled=selectedAnswer===null;
+    $('save-answer').textContent = test.currentIndex === total-1 ? 'Finish test ✓' : 'Save answer →';
+    if (selectedAnswer!==null) $('save-answer').disabled=false;
+  }
+  function saveAnswer() {
+    const test = state.activeTest;
+    const q = getActiveQuestion();
+    if (!test || !q || selectedAnswer===null) return;
+    test.answers[q.id]=selectedAnswer;
+    if (!state.answeredIds.includes(q.id)) state.answeredIds.push(q.id);
+    const next = test.ids.findIndex((id,index)=>index>test.currentIndex && !Object.prototype.hasOwnProperty.call(test.answers,id));
+    if (next>=0) test.currentIndex=next;
+    else {
+      const remaining = test.ids.findIndex(id=>!Object.prototype.hasOwnProperty.call(test.answers,id));
+      if (remaining>=0) test.currentIndex=remaining;
+      else {
+        saveState();
+        finishTest(false);
+        return;
+      }
+    }
+    saveState();
+    renderQuestion();
+  }
+  function startTimer() {
+    clearInterval(timerInterval);
+    updateTimer();
+    timerInterval=setInterval(updateTimer,1000);
+  }
+  function updateTimer() {
+    const test=state.activeTest;
+    if (!test) { clearInterval(timerInterval); return; }
+    const ms=Math.max(0,test.deadline-Date.now());
+    const seconds=Math.floor(ms/1000);
+    const mm=String(Math.floor(seconds/60)).padStart(2,'0');
+    const ss=String(seconds%60).padStart(2,'0');
+    $('timer').textContent=`${mm}:${ss}`;
+    $('timer').style.color=seconds<300?'#bd6359':'';
+    if (ms<=0) finishTest(true);
+  }
+  function finishTest(timedOut) {
+    const test=state.activeTest;
+    if (!test) return;
+    clearInterval(timerInterval);
+    const answeredIds=test.ids.filter(id=>Object.prototype.hasOwnProperty.call(test.answers,id));
+    const correct=answeredIds.filter(id=>{
+      const q=QUESTIONS.find(item=>item.id===id);
+      return q && q.c===test.answers[id];
+    }).length;
+    const total=test.ids.length;
+    const percent=answeredIds.length?Math.round(correct/answeredIds.length*100):0;
+    const passed=answeredIds.length===total && correct>=Math.ceil(total*.75);
+    const attempt={date:new Date().toISOString(),total,answered:answeredIds.length,correct,percent,passed,topic:test.topic,timedOut};
+    state.history.push(attempt);
+    state.bestScore=state.bestScore===null?percent:Math.max(state.bestScore,percent);
+    const review= test.ids.map(id=>{
+      const q=QUESTIONS.find(item=>item.id===id);
+      return q?{question:q,selected:Object.prototype.hasOwnProperty.call(test.answers,id)?test.answers[id]:null}:null;
+    }).filter(Boolean);
+    state.lastReview=review;
+    state.activeTest=null;
+    saveState();
+    $('results-icon').textContent=passed?'✓':(timedOut?'◷':'↗');
+    $('results-title').textContent=passed?'Great work — you reached the target.': 'Good effort. Keep building your knowledge.';
+    $('results-summary').textContent=timedOut?'Time is up. Review the answers you completed and keep practising.':`You answered ${answeredIds.length} of ${total} questions. ${passed?'You met the 75% practice target.':'Aim for at least 75% (18 correct in a full 24-question test).'} Questions you answered have been added to your completed list.`;
+    $('score-percent').textContent=`${percent}%`;
+    $('score-fraction').textContent=`${correct} / ${answeredIds.length}`;
+    $('score-pass').textContent=passed?'Passed':'Not yet';
+    $('review-list').hidden=true;
+    $('review-list').innerHTML='';
+    showView('results');
+    $('new-test').textContent=unseenQuestions().length?'Start next random test →':'Start a fresh cycle →';
+  }
+  function renderReview() {
+    const list=$('review-list');
+    if (!state.lastReview?.length) return;
+    list.hidden=false;
+    list.innerHTML='';
+    state.lastReview.forEach((item,index)=>{
+      const q=item.question;
+      const correct=item.selected===q.c;
+      const card=document.createElement('article');
+      card.className='review-item';
+      const badge=document.createElement('span');
+      badge.className='review-badge '+(correct?'correct':'incorrect');
+      badge.textContent=item.selected===null?'Not answered':(correct?'Correct':'Incorrect');
+      const title=document.createElement('strong'); title.textContent=`${index+1}. ${q.q}`;
+      const answer=document.createElement('p');
+      answer.textContent=`Your answer: ${item.selected===null?'Not answered':q.a[item.selected]}. Correct answer: ${q.a[q.c]}. ${q.e}`;
+      card.append(badge,title,answer); list.appendChild(card);
+    });
+    list.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  function renderStats() {
+    const total=QUESTIONS.length;
+    $('stat-total').textContent=total;
+    $('stat-answered').textContent=state.answeredIds.length;
+    $('stat-remaining').textContent=Math.max(0,total-state.answeredIds.length);
+    $('stat-best').textContent=state.bestScore===null?'—':`${state.bestScore}%`;
+  }
+  function renderTopics() {
+    $('topic-grid').innerHTML='';
+    TOPICS.forEach(topic=>{
+      const total=QUESTIONS.filter(q=>q.topic===topic.name).length;
+      const answered=QUESTIONS.filter(q=>q.topic===topic.name && state.answeredIds.includes(q.id)).length;
+      const card=document.createElement('button');
+      card.className='topic-card'; card.type='button';
+      card.innerHTML=`<span class="topic-symbol" style="background:${topic.tint};color:${topic.color}">${topic.icon}</span><span class="topic-info"><strong>${topic.name}</strong><span>${total-answered} fresh · ${topic.desc}</span></span><span class="topic-arrow">›</span>`;
+      card.addEventListener('click',()=>makeTest(topic.name));
+      $('topic-grid').appendChild(card);
+    });
+  }
+  function renderProgress() {
+    const total=QUESTIONS.length;
+    const used=state.answeredIds.length;
+    const attempts=state.history.length;
+    const acc=state.history.length?Math.round(state.history.reduce((sum,h)=>sum+h.percent,0)/state.history.length):0;
+    $('progress-overview').innerHTML=`<article class="progress-tile"><strong>${used} / ${total}</strong><span>Unique questions answered</span></article><article class="progress-tile"><strong>${attempts}</strong><span>Tests completed</span></article><article class="progress-tile"><strong>${attempts?acc+'%':'—'}</strong><span>Average test score</span></article>`;
+    $('topic-progress-list').innerHTML='';
+    TOPICS.forEach(topic=>{
+      const all=QUESTIONS.filter(q=>q.topic===topic.name);
+      const done=all.filter(q=>state.answeredIds.includes(q.id)).length;
+      const row=document.createElement('div'); row.className='topic-progress';
+      row.innerHTML=`<strong>${topic.name}</strong><div class="track"><span style="width:${all.length?done/all.length*100:0}%"></span></div><small>${done} / ${all.length}</small>`;
+      $('topic-progress-list').appendChild(row);
+    });
+  }
+  function showView(name) {
+    document.querySelectorAll('.view').forEach(view=>view.classList.remove('active'));
+    const view=$(name+'-view'); if(view) view.classList.add('active');
+    document.querySelectorAll('.nav-link').forEach(link=>link.classList.toggle('active',link.dataset.nav===name));
+    if(name==='progress') renderProgress();
+    if(name==='home') { renderTopics(); renderStats(); }
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  function showToast(message) {
+    const toast=$('toast'); toast.textContent=message; toast.classList.add('show');
+    clearTimeout(toastTimer); toastTimer=setTimeout(()=>toast.classList.remove('show'),3000);
+  }
+
+  $('start-test').addEventListener('click',()=>{
+    if (state.activeTest) { showView('test'); renderQuestion(); startTimer(); }
+    else makeTest();
+  });
+  $('browse-topics').addEventListener('click',()=>$('topics-section').scrollIntoView({behavior:'smooth'}));
+  $('save-answer').addEventListener('click',saveAnswer);
+  $('leave-test').addEventListener('click',()=>{
+    const dialog=$('leave-dialog');
+    if (typeof dialog.showModal==='function') dialog.showModal();
+    else if (confirm('Leave this test? Your progress is saved.')) showView('home');
+  });
+  $('leave-dialog').addEventListener('close',()=>{ if ($('leave-dialog').returnValue==='leave') showView('home'); });
+  $('new-test').addEventListener('click',()=>{ if (state.activeTest) return; makeTest(); });
+  $('review-answers').addEventListener('click',renderReview);
+  $('reset-progress').addEventListener('click',()=>{
+    if (!confirm('Reset all saved progress, answered questions and test history on this device? This cannot be undone.')) return;
+    state=blankState(); saveState(); renderProgress(); renderTopics(); showToast('Your progress has been reset.');
+  });
+  document.querySelectorAll('.nav-link').forEach(link=>link.addEventListener('click',event=>{
+    event.preventDefault();
+    const name=link.dataset.nav;
+    if (state.activeTest && name!=='test') {
+      $('leave-dialog').showModal?.();
+      return;
+    }
+    showView(name);
+  }));
+  window.addEventListener('beforeunload',()=>{ if(state.activeTest) saveState(); });
+
+  if (state.activeTest) {
+    const test=state.activeTest;
+    const valid=test.ids.every(id=>QUESTIONS.some(q=>q.id===id));
+    if (!valid || !test.ids.length) state.activeTest=null;
+    else { showView('test'); renderQuestion(); startTimer(); }
+  }
+  renderTopics(); renderStats();
 })();
-</script></body></html>
+
+  </script>
+</body>
+</html>
