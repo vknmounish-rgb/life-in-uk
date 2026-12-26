@@ -296,7 +296,7 @@ window.LIFE_UK_QUESTIONS = [
 (() => {
   'use strict';
   const QUESTIONS = Array.isArray(window.LIFE_UK_QUESTIONS) ? window.LIFE_UK_QUESTIONS : [];
-  const STORAGE_KEY = 'life-uk-practice-v2-' + (window.LIFE_UK_USER_ID || sessionStorage.getItem('lifeuk-user-id') || 'guest');
+  const storageKey = () => 'life-uk-practice-v2-' + (window.LIFE_UK_USER_ID || sessionStorage.getItem('lifeuk-user-id') || 'guest');
   const PASS_MARK = 18;
   const TEST_MINUTES = 45;
   const TOPICS = [
@@ -309,7 +309,7 @@ window.LIFE_UK_QUESTIONS = [
   ];
   const $ = id => document.getElementById(id);
   const blankState = () => ({answeredIds:[],history:[],activeTest:null,cycles:0,bestScore:null,lastReview:[]});
-  let state = loadState();
+  let state = blankState();
   let selectedAnswer = null;
   let timerInterval = null;
   let toastTimeout = null;
@@ -317,13 +317,13 @@ window.LIFE_UK_QUESTIONS = [
 
   function loadState() {
     try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+      const saved = JSON.parse(localStorage.getItem(storageKey()) || 'null');
       if (!saved || !Array.isArray(saved.answeredIds)) return blankState();
       return {...blankState(), ...saved, history:Array.isArray(saved.history)?saved.history:[]};
     } catch { return blankState(); }
   }
   function saveState() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+    try { localStorage.setItem(storageKey(), JSON.stringify(state)); }
     catch { toast('Your browser could not save progress. Check its storage settings.'); }
     renderStats();
   }
