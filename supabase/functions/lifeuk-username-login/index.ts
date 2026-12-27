@@ -25,8 +25,11 @@ Deno.serve(async (req) => {
     const publishableKeys = JSON.parse(Deno.env.get("SUPABASE_PUBLISHABLE_KEYS") ?? "{}");
     const anonKey = publishableKeys.default ?? Deno.env.get("SUPABASE_ANON_KEY") ?? Deno.env.get("SUPABASE_PUBLISHABLE_KEY");
     if (!serviceKey || !anonKey) return json({ error: "Sign-in service is not configured." }, 503);
+    const privilegedHeaders: Record<string, string> = { apikey: serviceKey };
+    // Legacy service_role keys are JWTs; new sb_secret keys must be sent only as apikey.
+    if (serviceKey.startsWith("eyJ")) privilegedHeaders.Authorization = "Bearer " + serviceKey;
     const lookupResponse = await fetch(url + "/rest/v1/lifeuk_profiles?select=user_id&username=eq." + encodeURIComponent(normalized) + "&limit=1", {
-      headers: { apikey: serviceKey, Authorization: "Bearer " + serviceKey },
+      headers: privilegedHeaders,
     });
     if (!lookupResponse.ok) return json({ error: "Invalid username or password." }, 401);
     const profiles = await lookupResponse.json();
@@ -34,7 +37,7 @@ Deno.serve(async (req) => {
     if (!userId) return json({ error: "Invalid username or password." }, 401);
 
     const userResponse = await fetch(url + "/auth/v1/admin/users/" + encodeURIComponent(userId), {
-      headers: { apikey: serviceKey, Authorization: "Bearer " + serviceKey },
+      headers: privilegedHeaders,
     });
     if (!userResponse.ok) return json({ error: "Invalid username or password." }, 401);
     const userData = await userResponse.json();
