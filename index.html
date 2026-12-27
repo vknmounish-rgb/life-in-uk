@@ -37,7 +37,7 @@
         <div class="side-exam-top"><span class="side-exam-icon">✦</span><span class="live-label"><i></i> PRACTICE MODE</span></div>
         <strong>Ready for the real test?</strong>
         <p>Build your knowledge one focused session at a time.</p>
-        <button class="side-start" data-action="start-test">Start a test <span>↗</span></button>
+        <button type="button" class="side-start" data-action="start-test" onclick="window.startLifeUKPractice && window.startLifeUKPractice()">Start a test <span>↗</span></button>
       </div>
       <div class="sidebar-bottom">
         <span class="avatar-mini">UK</span>
@@ -59,7 +59,7 @@
       </header>
 
       <section class="view active" id="view-home">
-        <div class="welcome-row"><div><div class="eyebrow"><span class="eyebrow-dot"></span> YOUR PERSONAL STUDY DASHBOARD</div><h1>Make every answer<br><em>move you forward.</em></h1><p class="welcome-copy">Build the knowledge and confidence to take your Life in the UK test. Every new session brings questions you have not answered before.</p><div class="welcome-actions"><button class="btn btn-primary" data-action="start-test">Start 24-question test <span>→</span></button><button class="btn btn-secondary" data-view="bank">Explore question bank <span>↗</span></button></div><div class="welcome-trust"><span>✓</span> No account. No subscription. No AI tokens used during practice.</div></div>
+        <div class="welcome-row"><div><div class="eyebrow"><span class="eyebrow-dot"></span> YOUR PERSONAL STUDY DASHBOARD</div><h1>Make every answer<br><em>move you forward.</em></h1><p class="welcome-copy">Build the knowledge and confidence to take your Life in the UK test. Every new session brings questions you have not answered before.</p><div class="welcome-actions"><button type="button" class="btn btn-primary" data-action="start-test" onclick="window.startLifeUKPractice && window.startLifeUKPractice()">Start 24-question test <span>→</span></button><button class="btn btn-secondary" data-view="bank">Explore question bank <span>↗</span></button></div><div class="welcome-trust"><span>✓</span> No account. No subscription. No AI tokens used during practice.</div></div>
           <div class="hero-visual" aria-label="Example of a practice question">
             <div class="hero-orbit orbit-a"></div><div class="hero-orbit orbit-b"></div>
             <div class="visual-glow"></div>
@@ -76,7 +76,7 @@
         </div>
 
         <section class="section-block"><div class="section-heading"><div><div class="section-kicker">PICK UP WHERE YOU LEFT OFF</div><h2>Choose your next session</h2><p>Practice the full format or focus on one subject area.</p></div><button class="text-button" data-view="bank">View all questions <span>→</span></button></div>
-          <div class="session-grid"><button class="session-card featured-session" data-action="start-test"><span class="session-symbol">◷</span><span class="session-chip">REAL TEST FORMAT</span><strong>Full mock test</strong><small>24 random questions · 45 minutes</small><span class="session-bottom">Start practice <b>↗</b></span></button><button class="session-card" data-action="quick-practice"><span class="session-symbol symbol-soft-blue">⚡</span><span class="session-chip muted-chip">QUICK SESSION</span><strong>10-question warm-up</strong><small>A shorter session to build momentum.</small><span class="session-bottom">Start warm-up <b>↗</b></span></button><button class="session-card" data-view="progress"><span class="session-symbol symbol-soft-green">◔</span><span class="session-chip muted-chip">YOUR LEARNING</span><strong>Track your progress</strong><small>See your scores and subject strengths.</small><span class="session-bottom">View progress <b>↗</b></span></button></div>
+          <div class="session-grid"><button type="button" class="session-card featured-session" data-action="start-test" onclick="window.startLifeUKPractice && window.startLifeUKPractice()"><span class="session-symbol">◷</span><span class="session-chip">REAL TEST FORMAT</span><strong>Full mock test</strong><small>24 random questions · 45 minutes</small><span class="session-bottom">Start practice <b>↗</b></span></button><button type="button" class="session-card" data-action="quick-practice" onclick="window.startLifeUKPractice && window.startLifeUKPractice()"><span class="session-symbol symbol-soft-blue">⚡</span><span class="session-chip muted-chip">QUICK SESSION</span><strong>10-question warm-up</strong><small>A shorter session to build momentum.</small><span class="session-bottom">Start warm-up <b>↗</b></span></button><button class="session-card" data-view="progress"><span class="session-symbol symbol-soft-green">◔</span><span class="session-chip muted-chip">YOUR LEARNING</span><strong>Track your progress</strong><small>See your scores and subject strengths.</small><span class="session-bottom">View progress <b>↗</b></span></button></div>
         </section>
 
         <section class="section-block topics-section"><div class="section-heading"><div><div class="section-kicker">STUDY BY SUBJECT</div><h2>Explore the six topic areas</h2><p>Focus your revision where it matters most.</p></div><div class="topic-total" id="topic-total">6 TOPICS</div></div><div class="topic-grid" id="topic-grid"></div></section>
