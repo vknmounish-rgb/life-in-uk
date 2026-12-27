@@ -29,7 +29,7 @@ $$;
 
 drop trigger if exists on_auth_user_lifeuk_profile on auth.users;
 create trigger on_auth_user_lifeuk_profile
-after insert or update of raw_user_meta_data on auth.users
+after insert or update on auth.users
 for each row execute procedure public.sync_lifeuk_profile();
 
 -- Backfill usernames already present in auth user metadata, without exposing email addresses.
