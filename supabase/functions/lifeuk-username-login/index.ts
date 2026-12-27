@@ -25,24 +25,37 @@ Deno.serve(async (req) => {
     const publishableKeys = JSON.parse(Deno.env.get("SUPABASE_PUBLISHABLE_KEYS") ?? "{}");
     const anonKey = publishableKeys.default ?? Deno.env.get("SUPABASE_ANON_KEY") ?? Deno.env.get("SUPABASE_PUBLISHABLE_KEY");
     if (!serviceKey || !anonKey) return json({ error: "Sign-in service is not configured." }, 503);
-    const admin = createClient(url, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } });
-    const { data: profile, error: lookupError } = await admin
-      .from("lifeuk_profiles").select("user_id").eq("username", normalized).maybeSingle();
-    if (lookupError || !profile) return json({ error: "Invalid username or password." }, 401);
+    const lookupResponse = await fetch(url + "/rest/v1/lifeuk_profiles?select=user_id&username=eq." + encodeURIComponent(normalized) + "&limit=1", {
+      headers: { apikey: serviceKey, Authorization: "Bearer " + serviceKey },
+    });
+    if (!lookupResponse.ok) return json({ error: "Invalid username or password." }, 401);
+    const profiles = await lookupResponse.json();
+    const userId = profiles?.[0]?.user_id;
+    if (!userId) return json({ error: "Invalid username or password." }, 401);
 
-    const { data: userData, error: userError } = await admin.auth.admin.getUserById(profile.user_id);
-    const email = userData.user?.email;
-    if (userError || !email) return json({ error: "Invalid username or password." }, 401);
+    const userResponse = await fetch(url + "/auth/v1/admin/users/" + encodeURIComponent(userId), {
+      headers: { apikey: serviceKey, Authorization: "Bearer " + serviceKey },
+    });
+    if (!userResponse.ok) return json({ error: "Invalid username or password." }, 401);
+    const userData = await userResponse.json();
+    const email = userData.user?.email ?? userData.email;
+    if (!email) return json({ error: "Invalid username or password." }, 401);
 
-    const publicClient = createClient(url, anonKey, { auth: { persistSession: false, autoRefreshToken: false } });
-    const { data, error } = await publicClient.auth.signInWithPassword({ email, password });
-    if (error || !data.session) return json({ error: "Invalid username or password." }, 401);
+    const signInResponse = await fetch(url + "/auth/v1/token?grant_type=password", {
+      method: "POST",
+      headers: { apikey: anonKey, "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password }),
+    });
+    const session = await signInResponse.json().catch(() => ({}));
+    if (!signInResponse.ok || !session.access_token || !session.refresh_token) {
+      return json({ error: "Invalid username or password." }, 401);
+    }
 
     return json({
-      access_token: data.session.access_token,
-      refresh_token: data.session.refresh_token,
-      token_type: data.session.token_type,
-      expires_in: data.session.expires_in,
+      access_token: session.access_token,
+      refresh_token: session.refresh_token,
+      token_type: session.token_type,
+      expires_in: session.expires_in,
     });
   } catch {
     return json({ error: "Could not sign in. Please try again." }, 400);
