@@ -29,6 +29,12 @@
 <div class="field" id="confirm-wrap" hidden><label for="confirm-password">CONFIRM PASSWORD</label><input id="confirm-password" type="password" autocomplete="new-password" minlength="8" placeholder="Enter your password again"></div>
 <button class="primary" id="submit" type="submit">Sign in</button>
 </form>
+<div id="otp-panel" hidden>
+  <p class="sub" style="margin:16px 0 8px">We sent a 6-digit confirmation code to <strong id="otp-email"></strong>. Enter it below to verify your email.</p>
+  <div class="field"><label for="otp-code">EMAIL VERIFICATION CODE</label><input id="otp-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="123456"></div>
+  <button class="primary" id="verify-otp" type="button">Verify email</button>
+  <button class="link" id="resend-otp" type="button">Send a new code</button>
+</div>
 <button class="link" id="reset" type="button">Forgot your password?</button>
 <div class="message" id="message" role="status" aria-live="polite" hidden></div>
 <p class="fine">By continuing, you agree to use this practice service responsibly. Your password is handled by Supabase Authentication and is not stored in this website's code. <a href="https://www.gov.uk/life-in-the-uk-test" target="_blank" rel="noopener">Official test information</a>.</p>
@@ -40,7 +46,7 @@
   const SUPABASE_KEY='sb_publishable_aKn5YLJHPcbgRk8YujDRgg_ZbfeK2w2';
   const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
   const $=id=>document.getElementById(id);
-  let mode='signin';
+  let mode='signin';\n  let pendingEmail='';
   function message(text,error=false){$('message').textContent=text;$('message').classList.toggle('error',error);$('message').hidden=!text;}
   function setMode(next){
     mode=next;const signup=mode==='signup';
@@ -53,7 +59,7 @@
     $('email').placeholder=signup?'you@example.com':'Email address or username';
     $('signin-tab').classList.toggle('active',!signup);$('signup-tab').classList.toggle('active',signup);
     $('submit').textContent=signup?'Create account':'Sign in';$('password').autocomplete=signup?'new-password':'current-password';
-    $('reset').hidden=signup;message('');
+    $('reset').hidden=signup;$('otp-panel').hidden=true;message('');
   }
   async function enter(user){if(!user)return;sessionStorage.setItem('lifeuk-user-id',user.id);window.location.replace('index.html');}
   $('signin-tab').addEventListener('click',()=>setMode('signin'));$('signup-tab').addEventListener('click',()=>setMode('signup'));
@@ -84,6 +90,26 @@
         }
       }
     }catch(error){message(error.message||'We could not complete sign-in. Please try again.',true);}
+    finally{button.disabled=false;}
+  });
+  $('verify-otp').addEventListener('click',async()=>{
+    const token=$('otp-code').value.trim();
+    if(!pendingEmail){message('Create your account again or enter the email address you registered with.',true);return;}
+    if(!/^\\d{6}$/.test(token)){message('Enter the 6-digit code from your email.',true);return;}
+    const button=$('verify-otp');button.disabled=true;message('');
+    try{
+      const {data,error}=await client.auth.verifyOtp({email:pendingEmail,token,type:'signup'});
+      if(error)throw error;
+      if(data.session&&data.user)await enter(data.user);
+      else {setMode('signin');$('email').value=pendingEmail;message('Email verified. You can now sign in with your username or email and password.');}
+    }catch(error){message(error.message||'That code could not be verified. Check it and try again.',true);}
+    finally{button.disabled=false;}
+  });
+  $('resend-otp').addEventListener('click',async()=>{
+    if(!pendingEmail){message('No pending confirmation email was found.',true);return;}
+    const button=$('resend-otp');button.disabled=true;
+    try{const {error}=await client.auth.resend({type:'signup',email:pendingEmail});if(error)throw error;message('A new confirmation code has been sent. Check your inbox.');}
+    catch(error){message(error.message||'Could not resend the code.',true);}
     finally{button.disabled=false;}
   });
   $('reset').addEventListener('click',async()=>{
