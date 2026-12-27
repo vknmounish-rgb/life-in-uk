@@ -76,7 +76,7 @@
           const {data,error}=await client.auth.signInWithPassword({email:identity.toLowerCase(),password});
           if(error)throw error;await enter(data.user);
         }else{
-          const response=await fetch(SUPABASE_URL+'/functions/v1/lifeuk-username-login',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY},body:JSON.stringify({username:identity.toLowerCase(),password})});
+          const response=await fetch(SUPABASE_URL+'/functions/v1/lifeuk-username-login',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY},body:JSON.stringify({username:identity.toLowerCase(),password})});
           const result=await response.json().catch(()=>({}));
           if(!response.ok||!result.access_token||!result.refresh_token)throw new Error(result.error||'Invalid username or password, or username sign-in is not configured yet.');
           const {data,error}=await client.auth.setSession({access_token:result.access_token,refresh_token:result.refresh_token});
