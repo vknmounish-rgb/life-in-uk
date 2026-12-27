@@ -8,7 +8,40 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{color-scheme:light;--navy:#101d36;--blue:#4779ce;--muted:#77859a;--line:#e5eaf2}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 12%,#dce9ff 0,transparent 38%),radial-gradient(ellipse at 90% 90%,#e7effb 0,transparent 35%),#f5f7fb;color:#17243b;font:14px 'DM Sans',sans-serif;display:grid;place-items:center;padding:24px}.layout{width:min(960px,100%);min-height:600px;display:grid;grid-template-columns:1fr 420px;background:#fff;border:1px solid #e7ecf4;border-radius:25px;overflow:hidden;box-shadow:0 28px 90px #152b4b18}.story{position:relative;padding:55px 48px;background:linear-gradient(150deg,#101d36,#1b355a 70%,#284b7d);color:#fff;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}.story:before,.story:after{content:'';position:absolute;border:1px solid #ffffff18;border-radius:50%;width:440px;height:440px;right:-190px;top:50px}.story:after{width:330px;height:330px;right:-135px;top:105px}.brand{display:flex;align-items:center;gap:12px;position:relative;z-index:1}.mark{width:44px;height:44px;border:1px solid #ffffff40;border-radius:13px;display:grid;place-items:center;background:#ffffff12;font:800 13px Manrope}.brand strong,.brand small{display:block}.brand strong{font:800 14px Manrope}.brand small{font-size:8px;letter-spacing:1.5px;color:#a8bddb;margin-top:5px}.story-copy{position:relative;z-index:1;max-width:390px}.eyebrow{font-size:9px;letter-spacing:2px;color:#a9c8fa;font-weight:800}.story h1{font:800 clamp(35px,4vw,48px)/1.12 Manrope;letter-spacing:-2px;margin:17px 0}.story h1 em{font-style:normal;color:#91b9ff}.story p{max-width:355px;color:#bdcbe0;font-size:12px;line-height:1.9}.trust{position:relative;z-index:1;color:#a9bad2;font-size:10px}.form-panel{padding:55px 42px;display:flex;flex-direction:column;justify-content:center}.form-panel h2{font:800 26px Manrope;letter-spacing:-.8px;color:var(--navy);margin:0 0 8px}.sub{font-size:11px;color:var(--muted);line-height:1.7;margin:0 0 26px}.switch{display:grid;grid-template-columns:1fr 1fr;background:#f1f4f9;padding:4px;border-radius:10px;margin-bottom:22px}.switch button{border:0;background:transparent;padding:10px;border-radius:7px;color:#7b899d;font:700 10px 'DM Sans';cursor:pointer}.switch button.active{background:#fff;color:#294a78;box-shadow:0 2px 8px #142b4a12}.field{display:grid;gap:7px;margin:14px 0}.field label{font-size:9px;font-weight:800;letter-spacing:.7px;color:#52647e}.field input{width:100%;height:45px;border:1px solid #dfe6f0;border-radius:9px;padding:0 13px;font:12px 'DM Sans';outline:none;background:#fff}.field input:focus{border-color:#6d95d8;box-shadow:0 0 0 3px #4779ce18}.primary{width:100%;height:46px;border:0;border-radius:9px;background:linear-gradient(110deg,#315fae,#4d80d7);color:#fff;font:700 11px 'DM Sans';cursor:pointer;box-shadow:0 8px 18px #3d71c52b;margin-top:9px}.primary:disabled{opacity:.6;cursor:wait}.link{border:0;background:none;color:#4a76b8;font:700 10px 'DM Sans';cursor:pointer;padding:13px 0 0}.message{font-size:10px;line-height:1.7;padding:10px 12px;border-radius:9px;background:#eef5ff;color:#365d94;margin:14px 0 0}.message.error{background:#fff0ef;color:#a44d48}.message[hidden]{display:none}.fine{font-size:9px;line-height:1.7;color:#9aa5b5;margin-top:24px}.fine a{color:#587eb9;text-decoration:none}@media(max-width:760px){.layout{grid-template-columns:1fr;max-width:450px;min-height:0}.story{padding:28px 27px;min-height:235px}.story-copy{margin:34px 0 18px}.story h1{font-size:33px}.story p{margin-bottom:0}.trust{display:none}.form-panel{padding:32px 27px 36px}}
+:root{color-scheme:light;--navy:#051a3a;--blue:#0b63f6;--muted:#60708c;--line:#dbe7ff;--ink:#0f1e35;--surface:#fff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(180deg,#f4f7fc 0%,#edf4ff 100%);color:var(--ink);font:14px Inter,system-ui,-apple-system,sans-serif;display:grid;place-items:center;padding:24px}
+.layout{width:min(960px,100%);min-height:600px;display:grid;grid-template-columns:1fr 420px;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 18px 40px rgba(6,37,86,.12)}
+.story{position:relative;padding:55px 48px;background:linear-gradient(145deg,#051a3a 0%,#0b3674 72%,#0b63f6 150%);color:#fff;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.story:before,.story:after{content:'';position:absolute;border:1px solid #ffffff20;border-radius:50%;width:440px;height:440px;right:-190px;top:50px}
+.story:after{width:330px;height:330px;right:-135px;top:105px}
+.brand{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
+.mark{width:44px;height:44px;border:1px solid #ffffff45;border-radius:12px;display:grid;place-items:center;background:#ffffff12;font:800 13px Inter}
+.brand strong,.brand small{display:block}.brand strong{font:800 14px Inter}.brand small{font-size:8px;letter-spacing:1.5px;color:#b8d1f8;margin-top:5px}
+.story-copy{position:relative;z-index:1;max-width:390px}
+.eyebrow{font-size:9px;letter-spacing:2px;color:#8fcaff;font-weight:800}
+.story h1{font:800 clamp(35px,4vw,48px)/1.12 Inter,system-ui,sans-serif;letter-spacing:-2px;margin:17px 0}
+.story h1 em{font-style:normal;color:#7fc4ff}
+.story p{max-width:355px;color:#d3e2f8;font-size:12px;line-height:1.9}
+.trust{position:relative;z-index:1;color:#b8cbe5;font-size:10px}
+.form-panel{padding:55px 42px;display:flex;flex-direction:column;justify-content:center}
+.form-panel h2{font:800 26px Inter,system-ui,sans-serif;letter-spacing:-.8px;color:var(--navy);margin:0 0 8px}
+.sub{font-size:11px;color:var(--muted);line-height:1.7;margin:0 0 26px}
+.switch{display:grid;grid-template-columns:1fr 1fr;background:#f0f5ff;padding:4px;border-radius:10px;margin-bottom:22px}
+.switch button{border:0;background:transparent;padding:10px;border-radius:7px;color:#60708c;font:700 10px Inter,system-ui,sans-serif;cursor:pointer}
+.switch button.active{background:#fff;color:#0649b5;box-shadow:0 1px 4px rgba(6,37,86,.12)}
+.field{display:grid;gap:7px;margin:14px 0}
+.field label{font-size:9px;font-weight:800;letter-spacing:.7px;color:#334e75}
+.field input{width:100%;height:45px;border:1px solid #c7d8f7;border-radius:9px;padding:0 13px;font:12px Inter,system-ui,sans-serif;outline:none;background:#fff}
+.field input:focus{border-color:#0b63f6;box-shadow:0 0 0 3px rgba(11,99,246,.15)}
+.primary{width:100%;height:46px;border:0;border-radius:9px;background:linear-gradient(135deg,#0b63f6,#0649b5);color:#fff;font:700 11px Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 10px 20px rgba(11,99,246,.26);margin-top:9px;transition:transform .2s ease,box-shadow .2s ease}
+.primary:hover{transform:translateY(-1px);box-shadow:0 14px 26px rgba(11,99,246,.3)}
+.primary:disabled{opacity:.6;cursor:wait;transform:none}
+.link{border:0;background:none;color:#0b63f6;font:700 10px Inter,system-ui,sans-serif;cursor:pointer;padding:13px 0 0}
+.message{font-size:10px;line-height:1.7;padding:10px 12px;border-radius:9px;background:#eef5ff;color:#20406f;margin:14px 0 0}
+.message.error{background:#fdecea;color:#c62828}.message[hidden]{display:none}
+.fine{font-size:9px;line-height:1.7;color:#8795aa;margin-top:24px}.fine a{color:#0b63f6;text-decoration:none}
+@media(max-width:760px){body{padding:14px}.layout{grid-template-columns:1fr;max-width:450px;min-height:0}.story{padding:28px 27px;min-height:235px}.story-copy{margin:34px 0 18px}.story h1{font-size:33px}.story p{margin-bottom:0}.trust{display:none}.form-panel{padding:32px 27px 36px}}
 </style>
 </head>
 <body>
@@ -24,7 +57,7 @@
 <form id="auth-form">
 <div class="field" id="name-wrap" hidden><label for="name">YOUR NAME</label><input id="name" type="text" autocomplete="name" maxlength="70" placeholder="Your full name"></div>
 <div class="field" id="username-wrap" hidden><label for="username">USERNAME</label><input id="username" type="text" autocomplete="username" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]+" placeholder="Choose a username"></div>
-<div class="field"><label id="identity-label" for="email">EMAIL OR USERNAME</label><input id="email" type="text" autocomplete="username" required placeholder="Email address or username"></div>
+<div class="field"><label id="identity-label" for="email">USERNAME OR EMAIL</label><input id="email" type="text" autocomplete="username" required placeholder="Enter username or email"></div>
 <div class="field"><label for="password">PASSWORD</label><input id="password" type="password" autocomplete="current-password" minlength="8" required placeholder="At least 8 characters"></div>
 <div class="field" id="confirm-wrap" hidden><label for="confirm-password">CONFIRM PASSWORD</label><input id="confirm-password" type="password" autocomplete="new-password" minlength="8" placeholder="Enter your password again"></div>
 <button class="primary" id="submit" type="submit">Sign in</button>
@@ -46,7 +79,8 @@
   const SUPABASE_KEY='sb_publishable_aKn5YLJHPcbgRk8YujDRgg_ZbfeK2w2';
   const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
   const $=id=>document.getElementById(id);
-  let mode='signin';\n  let pendingEmail='';
+  let mode='signin';
+  let pendingEmail='';
   function message(text,error=false){$('message').textContent=text;$('message').classList.toggle('error',error);$('message').hidden=!text;}
   function setMode(next){
     mode=next;const signup=mode==='signup';
@@ -76,7 +110,14 @@
         const {data,error}=await client.auth.signUp({email:identity.toLowerCase(),password,options:{data:{display_name:displayName,username},emailRedirectTo:window.location.origin+'/login.html'}});
         if(error){if(/username|duplicate key/i.test(error.message))throw new Error('That username is already in use. Please choose another.');throw error;}
         if(data.session)await enter(data.user);
-        else message('Account created. Open the confirmation email, confirm your address, then return here and sign in with your username or email and password.');
+        else {
+          pendingEmail=identity.toLowerCase();
+          $('otp-email').textContent=pendingEmail;
+          $('otp-panel').hidden=false;
+          $('otp-code').value='';
+          $('otp-code').focus();
+          message('Account created. Enter the 6-digit code from your confirmation email. If no email arrives, check spam or use “Send a new code”.');
+        }
       }else{
         if(identity.includes('@')){
           const {data,error}=await client.auth.signInWithPassword({email:identity.toLowerCase(),password});
@@ -95,7 +136,7 @@
   $('verify-otp').addEventListener('click',async()=>{
     const token=$('otp-code').value.trim();
     if(!pendingEmail){message('Create your account again or enter the email address you registered with.',true);return;}
-    if(!/^\\d{6}$/.test(token)){message('Enter the 6-digit code from your email.',true);return;}
+    if(!/^[0-9]{6}$/.test(token)){message('Enter the 6-digit code from your email.',true);return;}
     const button=$('verify-otp');button.disabled=true;message('');
     try{
       const {data,error}=await client.auth.verifyOtp({email:pendingEmail,token,type:'signup'});
