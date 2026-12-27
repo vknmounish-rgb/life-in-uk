@@ -38,13 +38,16 @@
   const SUPABASE_KEY='sb_publishable_aKn5YLJHPcbgRk8YujDRgg_ZbfeK2w2';
   const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
   const $=id=>document.getElementById(id);
+  // Confirmation links return here so Supabase can exchange the callback URL
+  // and establish the session before the protected study dashboard is opened.
+
   let mode='signin';
   function message(text,error=false){$('message').textContent=text;$('message').classList.toggle('error',error);$('message').hidden=!text;}
   function setMode(next){mode=next;const signup=mode==='signup';$('heading').textContent=signup?'Create your account':'Welcome back';$('subtitle').textContent=signup?'Your own account keeps your learning history separate.':'Sign in to continue your personal learning journey.';$('name-wrap').hidden=!signup;$('name').required=signup;$('signin-tab').classList.toggle('active',!signup);$('signup-tab').classList.toggle('active',signup);$('submit').textContent=signup?'Create account':'Sign in';$('password').autocomplete=signup?'new-password':'current-password';$('reset').hidden=signup;message('');}
   async function enter(user){if(!user)return;sessionStorage.setItem('lifeuk-user-id',user.id);window.location.replace('index.html');}
   $('signin-tab').addEventListener('click',()=>setMode('signin'));$('signup-tab').addEventListener('click',()=>setMode('signup'));
   $('auth-form').addEventListener('submit',async event=>{event.preventDefault();const button=$('submit');button.disabled=true;message('');const email=$('email').value.trim().toLowerCase(),password=$('password').value;try{
-    if(mode==='signup'){const displayName=$('name').value.trim();if(!displayName)throw new Error('Please enter your name.');const {data,error}=await client.auth.signUp({email,password,options:{data:{display_name:displayName},emailRedirectTo:window.location.origin+'/index.html'}});if(error)throw error;if(data.session)await enter(data.user);else message('Your account has been created. Check your inbox for the confirmation email, then return here and sign in.');}
+    if(mode==='signup'){const displayName=$('name').value.trim();if(!displayName)throw new Error('Please enter your name.');const {data,error}=await client.auth.signUp({email,password,options:{data:{display_name:displayName},emailRedirectTo:window.location.origin+'/login.html'}});if(error)throw error;if(data.session)await enter(data.user);else message('Your account has been created. Check your inbox for the confirmation email, then return here and sign in.');}
     else{const {data,error}=await client.auth.signInWithPassword({email,password});if(error)throw error;await enter(data.user);}
   }catch(error){message(error.message||'We could not complete sign-in. Please try again.',true);}finally{button.disabled=false;}});
   $('reset').addEventListener('click',async()=>{const email=$('email').value.trim().toLowerCase();if(!email){message('Enter your email address first.',true);return;}try{const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+'/login.html'});if(error)throw error;message('If an account exists for this email, password reset instructions have been sent.');}catch(error){message(error.message||'Could not request a password reset.',true);}});
