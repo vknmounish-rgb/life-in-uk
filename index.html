@@ -482,25 +482,50 @@ window.LIFE_UK_QUESTIONS = [
     const labels={home:'Dashboard',test:'Practice session',results:'Your results',progress:'My progress',bank:'Question bank',sources:'Sources & updates'};$('topbar-page').textContent=labels[name]||'Dashboard';
     if(name==='progress')renderProgress();if(name==='bank')renderBank();window.scrollTo({top:0,behavior:'smooth'});
   }
+  function runPracticeAction(action='start-test'){
+    try {
+      if (!QUESTIONS.length) {
+        toast('The question bank is still loading. Refresh the page and try again.');
+        return;
+      }
+      startTest(null, action==='quick-practice' ? 10 : 24);
+    } catch(error) {
+      console.error('Could not start practice session:', error);
+      toast('The test could not start. Please refresh the page and try again.');
+    }
+  }
+  // Expose a direct, synchronous entry point for the primary Start buttons.
+  window.startLifeUKPractice = () => runPracticeAction('start-test');
+
   function bindNavigation(){
     document.querySelectorAll('[data-view]').forEach(el=>el.addEventListener('click',()=>showView(el.dataset.view)));
-    // Delegate action clicks so buttons added or re-rendered later still work.
-    document.addEventListener('click',event=>{
-      const el=event.target.closest('[data-action]');
-      if(!el)return;
-      const action=el.dataset.action;
-      if(action==='start-test'||action==='quick-practice'){
-        event.preventDefault();
-        try{
-          startTest(null,action==='quick-practice'?10:24);
-        }catch(error){
-          console.error('Could not start practice session:',error);
-          toast('The test could not start. Please refresh the page and try again.');
-        }
+    // Use direct listeners on the actual buttons; this also works when a child
+    // span or icon inside a button receives the tap on mobile.
+    document.querySelectorAll('[data-action]').forEach(el=>{
+      el.dataset.boundDirectly='true';
+      if(el.dataset.action==='start-test'||el.dataset.action==='quick-practice'){
+        el.addEventListener('click',event=>{
+          event.preventDefault();
+          event.stopPropagation();
+          runPracticeAction(el.dataset.action);
+        });
+      } else if(el.dataset.action==='leave-test'){
+        el.addEventListener('click',event=>{
+          event.preventDefault();
+          const dialog=$('leave-dialog');
+          if(dialog && typeof dialog.showModal==='function')dialog.showModal();
+          else if(confirm('Leave this session? Your progress is saved.'))showView('home');
+        });
       }
-      if(action==='leave-test'){
+    });
+    // Keep a delegated fallback for any future dynamically-created action buttons.
+    document.addEventListener('click',event=>{
+      const target=event.target;
+      const el=target && target.closest ? target.closest('[data-action]') : null;
+      if(!el || el.dataset.boundDirectly==='true')return;
+      if(el.dataset.action==='start-test'||el.dataset.action==='quick-practice'){
         event.preventDefault();
-        const dialog=$('leave-dialog');if(typeof dialog.showModal==='function')dialog.showModal();else if(confirm('Leave this session? Your progress is saved.'))showView('home');
+        runPracticeAction(el.dataset.action);
       }
     },true);
     $('leave-dialog').addEventListener('close',()=>{if($('leave-dialog').returnValue==='leave')showView('home');});
@@ -560,7 +585,8 @@ window.LIFE_UK_QUESTIONS = [
     refreshSources(false);
   }
   window.addEventListener('beforeunload',()=>{if(state.activeTest)saveState();});
-  document.addEventListener('DOMContentLoaded',init);
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init,{once:true});
+  else init();
 })();
 
   </script>
