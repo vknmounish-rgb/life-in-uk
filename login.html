@@ -22,11 +22,19 @@
 <h2 id="heading">Welcome back</h2><p class="sub" id="subtitle">Sign in to continue your personal learning journey.</p>
 <div class="switch"><button type="button" id="signin-tab" class="active">Sign in</button><button type="button" id="signup-tab">Create account</button></div>
 <form id="auth-form">
-<div class="field" id="name-wrap" hidden><label for="name">YOUR NAME</label><input id="name" type="text" autocomplete="name" maxlength="70" placeholder="Your name"></div>
-<div class="field"><label for="email">EMAIL ADDRESS</label><input id="email" type="email" autocomplete="email" required placeholder="you@example.com"></div>
+<div class="field" id="name-wrap" hidden><label for="name">YOUR NAME</label><input id="name" type="text" autocomplete="name" maxlength="70" placeholder="Your full name"></div>
+<div class="field" id="username-wrap" hidden><label for="username">USERNAME</label><input id="username" type="text" autocomplete="username" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]+" placeholder="Choose a username"></div>
+<div class="field"><label id="identity-label" for="email">EMAIL OR USERNAME</label><input id="email" type="text" autocomplete="username" required placeholder="Email address or username"></div>
 <div class="field"><label for="password">PASSWORD</label><input id="password" type="password" autocomplete="current-password" minlength="8" required placeholder="At least 8 characters"></div>
+<div class="field" id="confirm-wrap" hidden><label for="confirm-password">CONFIRM PASSWORD</label><input id="confirm-password" type="password" autocomplete="new-password" minlength="8" placeholder="Enter your password again"></div>
 <button class="primary" id="submit" type="submit">Sign in</button>
 </form>
+<div id="otp-panel" hidden>
+  <p class="sub" style="margin:16px 0 8px">We sent a 6-digit confirmation code to <strong id="otp-email"></strong>. Enter it below to verify your email.</p>
+  <div class="field"><label for="otp-code">EMAIL VERIFICATION CODE</label><input id="otp-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="123456"></div>
+  <button class="primary" id="verify-otp" type="button">Verify email</button>
+  <button class="link" id="resend-otp" type="button">Send a new code</button>
+</div>
 <button class="link" id="reset" type="button">Forgot your password?</button>
 <div class="message" id="message" role="status" aria-live="polite" hidden></div>
 <p class="fine">By continuing, you agree to use this practice service responsibly. Your password is handled by Supabase Authentication and is not stored in this website's code. <a href="https://www.gov.uk/life-in-the-uk-test" target="_blank" rel="noopener">Official test information</a>.</p>
@@ -38,16 +46,77 @@
   const SUPABASE_KEY='sb_publishable_aKn5YLJHPcbgRk8YujDRgg_ZbfeK2w2';
   const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
   const $=id=>document.getElementById(id);
-  let mode='signin';
+  let mode='signin';\n  let pendingEmail='';
   function message(text,error=false){$('message').textContent=text;$('message').classList.toggle('error',error);$('message').hidden=!text;}
-  function setMode(next){mode=next;const signup=mode==='signup';$('heading').textContent=signup?'Create your account':'Welcome back';$('subtitle').textContent=signup?'Your own account keeps your learning history separate.':'Sign in to continue your personal learning journey.';$('name-wrap').hidden=!signup;$('name').required=signup;$('signin-tab').classList.toggle('active',!signup);$('signup-tab').classList.toggle('active',signup);$('submit').textContent=signup?'Create account':'Sign in';$('password').autocomplete=signup?'new-password':'current-password';$('reset').hidden=signup;message('');}
+  function setMode(next){
+    mode=next;const signup=mode==='signup';
+    $('heading').textContent=signup?'Create your account':'Welcome back';
+    $('subtitle').textContent=signup?'Choose a username and create your personal learning account.':'Sign in with your username or email address.';
+    $('name-wrap').hidden=!signup;$('username-wrap').hidden=!signup;$('confirm-wrap').hidden=!signup;
+    $('name').required=signup;$('username').required=signup;$('confirm-password').required=signup;
+    $('identity-label').textContent=signup?'EMAIL ADDRESS':'EMAIL OR USERNAME';
+    $('email').type=signup?'email':'text';$('email').autocomplete=signup?'email':'username';
+    $('email').placeholder=signup?'you@example.com':'Email address or username';
+    $('signin-tab').classList.toggle('active',!signup);$('signup-tab').classList.toggle('active',signup);
+    $('submit').textContent=signup?'Create account':'Sign in';$('password').autocomplete=signup?'new-password':'current-password';
+    $('reset').hidden=signup;$('otp-panel').hidden=true;message('');
+  }
   async function enter(user){if(!user)return;sessionStorage.setItem('lifeuk-user-id',user.id);window.location.replace('index.html');}
   $('signin-tab').addEventListener('click',()=>setMode('signin'));$('signup-tab').addEventListener('click',()=>setMode('signup'));
-  $('auth-form').addEventListener('submit',async event=>{event.preventDefault();const button=$('submit');button.disabled=true;message('');const email=$('email').value.trim().toLowerCase(),password=$('password').value;try{
-    if(mode==='signup'){const displayName=$('name').value.trim();if(!displayName)throw new Error('Please enter your name.');const {data,error}=await client.auth.signUp({email,password,options:{data:{display_name:displayName},emailRedirectTo:window.location.origin+'/index.html'}});if(error)throw error;if(data.session)await enter(data.user);else message('Your account has been created. Check your inbox for the confirmation email, then return here and sign in.');}
-    else{const {data,error}=await client.auth.signInWithPassword({email,password});if(error)throw error;await enter(data.user);}
-  }catch(error){message(error.message||'We could not complete sign-in. Please try again.',true);}finally{button.disabled=false;}});
-  $('reset').addEventListener('click',async()=>{const email=$('email').value.trim().toLowerCase();if(!email){message('Enter your email address first.',true);return;}try{const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+'/login.html'});if(error)throw error;message('If an account exists for this email, password reset instructions have been sent.');}catch(error){message(error.message||'Could not request a password reset.',true);}});
+  $('auth-form').addEventListener('submit',async event=>{
+    event.preventDefault();const button=$('submit');button.disabled=true;message('');
+    const identity=$('email').value.trim(),password=$('password').value;
+    try{
+      if(mode==='signup'){
+        const displayName=$('name').value.trim(),username=$('username').value.trim().toLowerCase(),confirmPassword=$('confirm-password').value;
+        if(!displayName)throw new Error('Please enter your name.');
+        if(!/^[a-z0-9_]{3,24}$/.test(username))throw new Error('Username must be 3–24 characters and use only letters, numbers or underscores.');
+        if(password!==confirmPassword)throw new Error('The passwords do not match.');
+        if(!identity.includes('@'))throw new Error('Please enter a valid email address.');
+        const {data,error}=await client.auth.signUp({email:identity.toLowerCase(),password,options:{data:{display_name:displayName,username},emailRedirectTo:window.location.origin+'/login.html'}});
+        if(error){if(/username|duplicate key/i.test(error.message))throw new Error('That username is already in use. Please choose another.');throw error;}
+        if(data.session)await enter(data.user);
+        else message('Account created. Open the confirmation email, confirm your address, then return here and sign in with your username or email and password.');
+      }else{
+        if(identity.includes('@')){
+          const {data,error}=await client.auth.signInWithPassword({email:identity.toLowerCase(),password});
+          if(error)throw error;await enter(data.user);
+        }else{
+          const response=await fetch(SUPABASE_URL+'/functions/v1/lifeuk-username-login',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY},body:JSON.stringify({username:identity.toLowerCase(),password})});
+          const result=await response.json().catch(()=>({}));
+          if(!response.ok||!result.access_token||!result.refresh_token)throw new Error(result.error||'Invalid username or password, or username sign-in is not configured yet.');
+          const {data,error}=await client.auth.setSession({access_token:result.access_token,refresh_token:result.refresh_token});
+          if(error)throw error;await enter(data.user);
+        }
+      }
+    }catch(error){message(error.message||'We could not complete sign-in. Please try again.',true);}
+    finally{button.disabled=false;}
+  });
+  $('verify-otp').addEventListener('click',async()=>{
+    const token=$('otp-code').value.trim();
+    if(!pendingEmail){message('Create your account again or enter the email address you registered with.',true);return;}
+    if(!/^\\d{6}$/.test(token)){message('Enter the 6-digit code from your email.',true);return;}
+    const button=$('verify-otp');button.disabled=true;message('');
+    try{
+      const {data,error}=await client.auth.verifyOtp({email:pendingEmail,token,type:'signup'});
+      if(error)throw error;
+      if(data.session&&data.user)await enter(data.user);
+      else {setMode('signin');$('email').value=pendingEmail;message('Email verified. You can now sign in with your username or email and password.');}
+    }catch(error){message(error.message||'That code could not be verified. Check it and try again.',true);}
+    finally{button.disabled=false;}
+  });
+  $('resend-otp').addEventListener('click',async()=>{
+    if(!pendingEmail){message('No pending confirmation email was found.',true);return;}
+    const button=$('resend-otp');button.disabled=true;
+    try{const {error}=await client.auth.resend({type:'signup',email:pendingEmail});if(error)throw error;message('A new confirmation code has been sent. Check your inbox.');}
+    catch(error){message(error.message||'Could not resend the code.',true);}
+    finally{button.disabled=false;}
+  });
+  $('reset').addEventListener('click',async()=>{
+    const identity=$('email').value.trim();if(!identity.includes('@')){message('Enter your email address to reset your password.',true);return;}
+    try{const {error}=await client.auth.resetPasswordForEmail(identity.toLowerCase(),{redirectTo:window.location.origin+'/login.html'});if(error)throw error;message('If an account exists for this email, password reset instructions have been sent.');}
+    catch(error){message(error.message||'Could not request a password reset.',true);}
+  });
   client.auth.getSession().then(({data,error})=>{if(!error&&data.session?.user)enter(data.session.user);});
   setMode('signin');
 })();

@@ -1,0 +1,1 @@
+revoke all on function public.sync_lifeuk_username() from public, anon, authenticated;
