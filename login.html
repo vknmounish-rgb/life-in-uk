@@ -46,7 +46,8 @@
   const SUPABASE_KEY='sb_publishable_aKn5YLJHPcbgRk8YujDRgg_ZbfeK2w2';
   const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
   const $=id=>document.getElementById(id);
-  let mode='signin';\n  let pendingEmail='';
+  let mode='signin';
+  let pendingEmail='';
   function message(text,error=false){$('message').textContent=text;$('message').classList.toggle('error',error);$('message').hidden=!text;}
   function setMode(next){
     mode=next;const signup=mode==='signup';
