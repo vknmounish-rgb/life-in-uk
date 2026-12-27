@@ -28,7 +28,7 @@
       <div class="side-label">WORKSPACE</div>
       <nav class="side-nav" aria-label="Main navigation">
         <button class="nav-item active" data-view="home"><span class="nav-ico">⌂</span> Dashboard</button>
-        <button class="nav-item" data-view="bank"><span class="nav-ico">▤</span> Question bank <span class="nav-count" id="nav-bank-count">144</span></button>
+        <button class="nav-item" data-view="bank"><span class="nav-ico">▤</span> Question bank <span class="nav-count" id="nav-bank-count">164</span></button>
         <button class="nav-item" data-view="progress"><span class="nav-ico">◔</span> My progress</button>
         <button class="nav-item" data-view="sources"><span class="nav-ico">◎</span> Sources & updates <span class="nav-live"></span></button>
       </nav>
@@ -484,14 +484,25 @@ window.LIFE_UK_QUESTIONS = [
   }
   function bindNavigation(){
     document.querySelectorAll('[data-view]').forEach(el=>el.addEventListener('click',()=>showView(el.dataset.view)));
-    document.querySelectorAll('[data-action]').forEach(el=>el.addEventListener('click',()=>{
+    // Delegate action clicks so buttons added or re-rendered later still work.
+    document.addEventListener('click',event=>{
+      const el=event.target.closest('[data-action]');
+      if(!el)return;
       const action=el.dataset.action;
-      if(action==='start-test')startTest(null,24);
-      if(action==='quick-practice')startTest(null,10);
+      if(action==='start-test'||action==='quick-practice'){
+        event.preventDefault();
+        try{
+          startTest(null,action==='quick-practice'?10:24);
+        }catch(error){
+          console.error('Could not start practice session:',error);
+          toast('The test could not start. Please refresh the page and try again.');
+        }
+      }
       if(action==='leave-test'){
+        event.preventDefault();
         const dialog=$('leave-dialog');if(typeof dialog.showModal==='function')dialog.showModal();else if(confirm('Leave this session? Your progress is saved.'))showView('home');
       }
-    }));
+    },true);
     $('leave-dialog').addEventListener('close',()=>{if($('leave-dialog').returnValue==='leave')showView('home');});
     $('mobile-menu').addEventListener('click',()=>$('sidebar').classList.toggle('open'));
     document.querySelectorAll('.nav-item').forEach(el=>el.addEventListener('click',()=>$('sidebar').classList.remove('open')));
