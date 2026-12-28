@@ -1,13 +1,12 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-26T16:13:40.065Z",
-  "publicUpdatedAt": "2024-12-04T15:54:02Z",
+  "checkedAt": "2026-12-28T17:43:07.869Z",
+  "publicUpdatedAt": "2024-12-04T15:54:02+00:00",
   "apiUpdatedAt": "2026-12-09T15:12:06+00:00",
   "sourceUrl": "https://www.gov.uk/life-in-the-uk-test",
   "apiUrl": "https://www.gov.uk/api/content/life-in-the-uk-test",
   "title": "Life in the UK Test",
-  "note": "Source metadata only; this does not contain the live exam question bank.",
   "sourceChangedSinceLastCheck": false,
-  "reviewNote": "Official GOV.UK metadata was checked during the site build. Weekly automated checks continue. This status is not a live exam question feed.",
-  "important": "The Home Office does not publish the live exam question bank. Use the official Guide for New Residents; this practice bank is independently written."
+  "reviewNote": "No change detected in the official GOV.UK content record. This is a source check, not a question-bank feed.",
+  "important": "The Home Office does not publish the live exam question bank. This API checks official guidance metadata only."
 }
